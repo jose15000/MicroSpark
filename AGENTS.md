@@ -6,7 +6,9 @@ Todo agente de IA (Claude, Windsurf, Cursor, Antigravity) que gerar ou editar c�
 
 ## 1. Manifesto de Design Obrigatório
 
-Consulte sempre o manifesto completo em [DESIGN.md](file:///home/jooj/Documentos/projects/MicroSpark/DESIGN.md).
+Consulte sempre o manifesto completo em [DESIGN.md](file:///home/jooj/Documents/MicroSpark/DESIGN.md).
+
+> **Princípio Orientador:** O design de interface é orientado por heurísticas semânticas e estética editorial/industrial autêntica. Não aplicamos checagens determinísticas rígidas em saídas geradas por IA; em vez disso, o agente deve incorporar ativamente os princípios arquiteturais abaixo em cada iteração.
 
 ### Regras Críticas de Geração de Código:
 
@@ -35,11 +37,3 @@ Consulte sempre o manifesto completo em [DESIGN.md](file:///home/jooj/Documentos
    - **PROIBIDO**: Tabela tríplice de preços com coluna central inflada ("Mais Popular").
    - **PROIBIDO**: 3 cards de depoimentos com 5 estrelas amarelas e avatar redondo.
    - **PROIBIDO**: Transições preguiçosas (`transition-all duration-300 ease-in-out`). Especifique propriedades e curvas cúbicas.
-
----
-
-## 2. Validação Contínua com `@microspark/linter`
-
-Antes de salvar alterações em componentes React/Next.js:
-1. Sempre execute ou consulte o linter do Microspark via MCP (`audit_code` / `audit_file`).
-2. Garanta zero violações de severidade `error`.

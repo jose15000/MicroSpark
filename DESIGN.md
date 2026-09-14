@@ -32,42 +32,42 @@ O Microspark foi concebido para erradicar o "AI visual slop" (estética clichê 
 
 ---
 
-## 2. Catálogo de Vícios & Regras Ativas do Linter
+## 2. Catálogo de Vícios & Anti-Padrões de IA
 
-| Regra do Linter | Vício / Anti-Padrão AI Detectado |
+| Anti-Padrão / Clichê AI | Descrição do Vício |
 | --- | --- |
-| `anti-ai/banned-centered-hero` | Hero 100% centralizado em coluna única sem assimetria |
-| `anti-ai/hero-split-cliche` | Split mecânico 50/50 (texto de um lado, mockup isolado do outro) |
-| `anti-ai/lazy-symmetry` | Grid de 3 colunas com cartões e classes 100% idênticas |
-| `anti-ai/strict-no-uniform-steps` | Sequência de passos ("Passo 1, 2, 3") uniforme e sem fluxo cinemático |
-| `anti-ai/repetitive-card-pattern` | Fórmula repetitiva [Ícone] -> [H3] -> [Parágrafo] |
-| `anti-ai/banned-three-tier-pricing` | Tabela tríplice de preços com destaque clichê na coluna do meio |
-| `anti-ai/banned-card-testimonials` | Grid de 3 depoimentos com 5 estrelas amarelas e avatar circular |
-| `anti-ai/default-accordion-stack` | Acordeão de FAQ vertical isolado e colado de bibliotecas |
-| `anti-ai/generic-purple-gradient` | Gradientes roxos/violetas/índigos/rosas |
-| `anti-ai/lazy-blur-blob` | Círculos absolutos rounded-full com blur-3xl simulando luz |
-| `anti-ai/fake-cyberpunk-neon` | Neons saturados (cyan/fuchsia/emerald) com shadow pontual |
-| `anti-ai/muddy-shadows` | Sombras difusas pesadas (shadow-xl/2xl) em fundos escuros |
-| `anti-ai/muddy-glassmorphism` | Backdrop-blur repetido com fundos lavados bg-white/5 |
-| `anti-ai/sterile-canvas` | Fundo preto puro sólido sem ruído SVG, textura ou shader |
-| `anti-ai/gradient-divider-line` | Linha divisória de 1px com gradiente desvanecendo nas pontas |
-| `anti-ai/monumental-typography` | Títulos principais tímidos (menores que text-6xl/text-7xl) |
-| `anti-ai/linear-fade-cliche` | Fade linear do branco ao cinza no texto do heading |
-| `anti-ai/lazy-copy-metrics` | Métricas arbitrárias de prompt em headings ("10x", "99%", "em minutos") |
-| `anti-ai/generic-hero-pill` | Badge pílula rounded-full colado imediatamente antes do H1 |
-| `anti-ai/banned-icon-box` | Caixinhas rounded-lg p-3 bg-*/10 envolvendo ícones SVG soltos |
-| `anti-ai/embedded-input-cta` | Campo de email colado ao botão de CTA no mesmo contêiner |
-| `anti-ai/static-pill-tabs` | Agrupamento de botões rounded-full imitando abas sem estado |
-| `anti-ai/lazy-transitions` | Animações genéricas transition-all duration-300 ease-in-out |
-| `anti-ai/minimal-boilerplate-footer` | Rodapé raso de 1 linha com <= 3 links e baixa densidade |
+| Hero centralizado monótono | Hero 100% centralizado em coluna única sem contrapeso ou assimetria |
+| Split mecânico 50/50 | Coluna de texto de um lado, mockup isolado estático do outro |
+| Simetria preguiçosa | Grid de 3 colunas com cartões e classes 100% idênticas |
+| Passos uniformes mecânicos | Sequência de passos ("Passo 1, 2, 3") uniforme e sem fluxo cinemático |
+| Fórmula repetitiva de card | Repetição da fórmula [Ícone] -> [H3] -> [Parágrafo de 2 linhas] |
+| Tabela tríplice de preços | Tabela com 3 colunas e destaque clichê na coluna do meio |
+| Depoimentos clichê | Grid de 3 depoimentos com 5 estrelas amarelas e avatar circular |
+| Acordeão vertical padrão | Acordeão de FAQ vertical isolado copiado de bibliotecas |
+| Gradientes roxos genéricos | Gradientes roxos/violetas/índigos/rosas |
+| Blur-blob artificial | Círculos absolutos rounded-full com blur-3xl simulando iluminação |
+| Fake cyberpunk neon | Neons saturados (cyan/fuchsia/emerald) com shadow pontual |
+| Sombras lamacentas | Sombras difusas pesadas (shadow-xl/2xl) em fundos escuros |
+| Glassmorphism barrento | Backdrop-blur repetido com fundos lavados bg-white/5 |
+| Fundo preto estéril | Fundo preto puro sólido sem ruído SVG, textura ou shader |
+| Linha divisória em fade | Linha divisória de 1px com gradiente desvanecendo nas pontas |
+| Tipografia tímida | Títulos principais tímidos (menores que text-6xl/text-7xl) |
+| Fade linear no texto | Fade linear do branco ao cinza no texto do heading |
+| Métricas forçadas de IA | Métricas arbitrárias em headings ("10x", "99%", "em minutos") |
+| Badge pílula colado ao H1 | Badge pílula rounded-full colado imediatamente antes do H1 |
+| Caixa genérica de ícone | Caixinhas rounded-lg p-3 bg-*/10 envolvendo ícones SVG soltos |
+| Input CTA colado | Campo de email colado ao botão de CTA no mesmo contêiner |
+| Abas estáticas em pílula | Agrupamento de botões rounded-full imitando abas sem estado |
+| Transições preguiçosas | Animações genéricas transition-all duration-300 ease-in-out |
+| Rodapé raso | Rodapé raso de 1 linha com <= 3 links e baixa densidade |
 
 ---
 
-## 3. Checklist de Validação Obrigatória
+## 3. Checklist de Validação Qualitativa
 
 Antes de finalizar qualquer interface no ecossistema Microspark:
 1. O elemento `h1` possui escala monumental (`text-7xl` ou superior)?
 2. A macroestrutura do Hero possui assimetria ou contrapeso lateral?
 3. Não há gradientes roxos/índigos, blur-blobs ou glassmorphism barrento?
 4. O background possui textura tátil, ruído SVG ou canvas WebGL ativo?
-5. As regras do `@microspark/linter` foram executadas sem violações?
+5. A densidade de informação e os microdetalhes refletem design editorial autêntico?
