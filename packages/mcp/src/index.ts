@@ -7,6 +7,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { auditFile, auditFiles } from "./utils/auditFile.js";
+import { takeScreenshot } from "./utils/takeScreenshot.js";
+import { analyseUrl } from "./utils/analyseUrl.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,24 +58,42 @@ server.resource(
 // Tools
 server.tool(
   "audit_file",
-  "Gera as diretrizes e instruções do MicroSpark Design Analyst para revisar criticamente a implementação de front-end contra clichês de IA e direcionar melhorias estéticas.",
+  "Tira um screenshot do site e gera as diretrizes e instruções do MicroSpark Design Analyst para revisar criticamente a implementação de front-end contra clichês de IA e direcionar melhorias estéticas.",
   {
+    url: z
+      .string()
+      .default("http://localhost:3000")
+      .describe("URL da página a ser capturada e auditada."),
     paths: z
       .array(z.string())
       .optional()
       .describe("Nomes ou caminhos relativos dos arquivos a serem auditados (ex: ['Hero.tsx'])."),
   },
-  async ({ paths }) => {
+  async ({ url, paths }) => {
     try {
-      const prompt = auditFile(paths);
+      const screenshot = await takeScreenshot(url);
+      const prompt = auditFile(paths, { url, hasScreenshot: Boolean(screenshot) });
+
+      const content: Array<
+        | { type: "text"; text: string }
+        | { type: "image"; data: string; mimeType: string }
+      > = [
+        {
+          type: "text" as const,
+          text: prompt,
+        },
+      ];
+
+      if (screenshot) {
+        content.push({
+          type: "image" as const,
+          data: screenshot.base64,
+          mimeType: screenshot.mimeType,
+        });
+      }
 
       return {
-        content: [
-          {
-            type: "text" as const,
-            text: prompt,
-          },
-        ],
+        content,
       };
     } catch (error: unknown) {
       return {
@@ -89,7 +109,32 @@ server.tool(
   }
 );
 
-export { server, auditFile, auditFiles };
+
+server.tool(
+  "analyze_url",
+  "Captura screenshot em alta resolução de uma URL de referência visual, envia a imagem para o agente analisar suas características estéticas (paleta de cores, arquétipo visual, tipografia e disposição de elementos) e instrui a salvar o contexto estruturado em REFERENCES.md.",
+  {
+    url: z.string().describe("URL do site de referência a ser capturado e analisado (ex: https://linear.app)."),
+    siteName: z.string().optional().describe("Nome opcional do site ou marca de referência (ex: 'Linear')."),
+  },
+  async ({ url, siteName }) => {
+    return analyseUrl(url, siteName);
+  }
+);
+
+server.tool(
+  "ref",
+  "Atalho para analyze_url: tira screenshot da URL de referência e instrui o agente a analisar o estilo visual e salvar em REFERENCES.md.",
+  {
+    url: z.string().describe("URL do site de referência (ex: https://linear.app)."),
+    siteName: z.string().optional().describe("Nome opcional do site de referência."),
+  },
+  async ({ url, siteName }) => {
+    return analyseUrl(url, siteName);
+  }
+);
+
+export { server, auditFile, auditFiles, takeScreenshot, analyseUrl };
 
 export async function startMcpServer(): Promise<void> {
   const transport = new StdioServerTransport();

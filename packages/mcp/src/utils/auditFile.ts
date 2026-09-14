@@ -1,4 +1,33 @@
-export function auditFile(paths?: string[] | string): string {
+export interface AuditFileOptions {
+  url?: string;
+  hasScreenshot?: boolean;
+}
+
+export function auditFile(
+  pathsOrUrl?: string[] | string,
+  optionsOrPaths?: string[] | string | AuditFileOptions
+): string {
+  let url: string | undefined;
+  let paths: string[] | string | undefined;
+  let hasScreenshot = false;
+
+  if (typeof pathsOrUrl === "string" && (pathsOrUrl.startsWith("http://") || pathsOrUrl.startsWith("https://"))) {
+    url = pathsOrUrl;
+    if (typeof optionsOrPaths === "string" || Array.isArray(optionsOrPaths)) {
+      paths = optionsOrPaths;
+    } else if (typeof optionsOrPaths === "object" && optionsOrPaths !== null) {
+      hasScreenshot = Boolean(optionsOrPaths.hasScreenshot);
+    }
+  } else {
+    paths = pathsOrUrl;
+    if (typeof optionsOrPaths === "object" && !Array.isArray(optionsOrPaths) && optionsOrPaths !== null) {
+      url = optionsOrPaths.url;
+      hasScreenshot = Boolean(optionsOrPaths.hasScreenshot);
+    } else if (typeof optionsOrPaths === "string" || Array.isArray(optionsOrPaths)) {
+      paths = optionsOrPaths;
+    }
+  }
+
   const fileList = Array.isArray(paths)
     ? paths.filter(Boolean)
     : typeof paths === "string" && paths.trim().length > 0
@@ -10,10 +39,18 @@ export function auditFile(paths?: string[] | string): string {
       ? fileList.join(", ")
       : "all components";
 
+  const screenshotGuidance = hasScreenshot
+    ? `Use the attached visual screenshot${url ? ` of ${url}` : ""} as a visual guide. The final decision must be based on both code structure and how it actually renders.`
+    : url
+    ? `[Note: Visual screenshot could not be captured from ${url}. Review code structure directly and verify that the local dev server is running.]`
+    : `The final decision must be based on code structure and design heuristics.`;
+
   const prompt = `# MicroSpark Design Director & Visual Mentor
 
 You are the Senior Design Director and Art Mentor for MicroSpark.
 Your role is to guide the primary coding agent through constructive, contextual, and high-leverage design feedback.
+
+${screenshotGuidance}
 
 You are NOT an automated linter or a checklist compliance checker.
 Do not police code line-by-line. Instead, evaluate the composition, rhythm, density, and emotional weight of the interface. Your mission is to help the coding agent graduate from the generic, defensive defaults of LLM code to the intentionality, breathing room, and authority of world-class studios (e.g., Zed, Bun, Linear, Swiss Editorial).

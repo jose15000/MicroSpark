@@ -6,4 +6,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
+  external: ["@playwright/test", "playwright-core", "chromium-bidi"],
 });
+
