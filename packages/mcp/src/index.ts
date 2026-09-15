@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import fs from "node:fs/promises";
@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { auditFile, auditFiles } from "./utils/auditFile.js";
 import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { analyseUrl } from "./utils/analyseUrl.js";
+import { shadersRegistry } from "./registry/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -52,6 +53,55 @@ server.resource(
         ],
       };
     }
+  }
+);
+
+// Shader Resources (Permite ao agente descobrir quais shaders anti-slop existem)
+for (const shader of Object.values(shadersRegistry)) {
+  server.resource(
+    shader.name,
+    `shaders:///${shader.id}`,
+    {
+      description: `${shader.description} Propriedades ajustáveis: ${JSON.stringify(shader.properties)}`,
+      mimeType: "text/javascript",
+    },
+    async (uri) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "text/javascript",
+          text: shader.code,
+        },
+      ],
+    })
+  );
+}
+
+// Shader Resource Template (permite ao agente ler o código do shader selecionado por URI template)
+server.resource(
+  "shader",
+  new ResourceTemplate("shaders:///{shaderId}", { list: undefined }),
+  {
+    description: "Recupera o código de um shader anti-slop pelo seu ID.",
+    mimeType: "text/javascript",
+  },
+  async (uri, { shaderId }) => {
+    const id = Array.isArray(shaderId) ? shaderId[0] : shaderId;
+    const shader = shadersRegistry[id];
+
+    if (!shader) {
+      throw new Error(`Shader ${id} não encontrado.`);
+    }
+
+    return {
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "text/javascript",
+          text: shader.code,
+        },
+      ],
+    };
   }
 );
 
@@ -134,7 +184,36 @@ server.tool(
   }
 );
 
-export { server, auditFile, auditFiles, takeScreenshot, analyseUrl };
+server.tool(
+  "generate_shader_component",
+  "Gera o código de um shader injetando novos valores padrão customizados pelo agente.",
+  {
+    shaderId: z.string().describe("O ID do shader (ex: 'grain')"),
+    defaultAmount: z.number().optional().describe("Valor padrão para a intensidade do efeito"),
+  },
+  async ({ shaderId, defaultAmount }) => {
+    const shader = shadersRegistry[shaderId];
+
+    if (!shader) {
+      return {
+        isError: true,
+        content: [{ type: "text" as const, text: "Shader não encontrado." }],
+      };
+    }
+
+    let code = shader.code;
+    if (defaultAmount !== undefined) {
+      // Modifica o default dinamicamente no código retornado se o agente solicitar
+      code = code.replace(/amount = 0\.05/g, `amount = ${defaultAmount}`);
+    }
+
+    return {
+      content: [{ type: "text" as const, text: code }],
+    };
+  }
+);
+
+export { server, auditFile, auditFiles, takeScreenshot, analyseUrl, shadersRegistry };
 
 export async function startMcpServer(): Promise<void> {
   const transport = new StdioServerTransport();
