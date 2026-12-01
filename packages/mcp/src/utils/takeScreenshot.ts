@@ -2,7 +2,7 @@ import { chromium } from "@playwright/test";
 
 export interface ScreenshotResult {
   base64: string;
-  mimeType: "image/png";
+  mimeType: "image/jpeg" | "image/png";
 }
 
 export async function takeScreenshot(url: string): Promise<ScreenshotResult | null> {
@@ -22,16 +22,34 @@ export async function takeScreenshot(url: string): Promise<ScreenshotResult | nu
       await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 20000 });
       await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(1500);
+
+      // Scroll gradual para acionar lazy-loading sem travar infinitamente
+      let scrollAttempts = 0;
+      const maxScrollAttempts = 8;
+      while (scrollAttempts < maxScrollAttempts) {
+        const prevHeight = await page.evaluate(() => document.body.scrollHeight);
+        await page.evaluate(() => window.scrollBy(0, window.innerHeight));
+        await page.waitForTimeout(500);
+        const currHeight = await page.evaluate(() => document.body.scrollHeight);
+        const currentScroll = await page.evaluate(() => window.scrollY + window.innerHeight);
+        if (currentScroll >= currHeight && currHeight === prevHeight) {
+          break;
+        }
+        scrollAttempts++;
+      }
+      // Retorna ao topo para o screenshot
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(400);
     } catch {
       // Se estourar timeout parcial, tenta capturar o que já foi renderizado
     }
 
-    const screenshotBuffer = await page.screenshot({ type: "png", fullPage: true });
+    const screenshotBuffer = await page.screenshot({ type: "jpeg", quality: 75, fullPage: true });
     const base64 = screenshotBuffer.toString("base64");
 
     return {
       base64,
-      mimeType: "image/png",
+      mimeType: "image/jpeg",
     };
   } catch (error) {
     console.error(`[takeScreenshot] Falha ao capturar screenshot de ${url}:`, error);
