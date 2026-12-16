@@ -98,7 +98,19 @@ export async function startAgency(
       ? `\nContexto / Intenção declarada da marca: ${options.intent}\n`
       : "";
 
-    const userText = `Audite: ${url}${intentLine}
+    const overlayWarning = shot.telemetry.blockingOverlay
+      ? `\nALERTA DE CAPTURA: \`DOM_TELEMETRY.blockingOverlay\` detectou um overlay bloqueando ${Math.round(
+          shot.telemetry.blockingOverlay.viewportCoverage * 100
+        )}% da primeira dobra (${shot.telemetry.blockingOverlay.selector}, zIndex=${
+          shot.telemetry.blockingOverlay.zIndex
+        }${
+          shot.telemetry.blockingOverlay.textSample
+            ? `, texto="${shot.telemetry.blockingOverlay.textSample}"`
+            : ""
+        }). Siga o protocolo RECAPTURE: faça no máximo 1 tentativa controlada se houver ação clara de dispensa; se o bloqueio persistir, retorne Status: RECAPTURE imediatamente sem entrar em loop.\n`
+      : "";
+
+    const userText = `Audite: ${url}${intentLine}${overlayWarning}
 Captura inicial anexa (screenshot + DOM_TELEMETRY + ANIMATION_TELEMETRY compactos). A sessão Stagehand continua aberta com tools interativas; se a página for estática responda direto, ou faça no máximo 3-4 chamadas de ferramentas para testar interações/animações relevantes antes de concluir.
 
 DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${
@@ -107,25 +119,71 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${
     : ""
 }`;
 
-    const result = await agent.invoke(
-      {
-        messages: [
-          new HumanMessage({
-            content: [
-              { type: "text", text: userText },
-              {
-                type: "image_url",
-                image_url: {
-                  url: `data:${shot.mimeType};base64,${shot.base64}`,
+    try {
+      const result = await agent.invoke(
+        {
+          messages: [
+            new HumanMessage({
+              content: [
+                { type: "text", text: userText },
+                {
+                  type: "image_url",
+                  image_url: {
+                    url: `data:${shot.mimeType};base64,${shot.base64}`,
+                  },
                 },
-              },
-            ],
-          }),
-        ],
-      },
-      { recursionLimit: 14 }
-    );
-    return lastMessageText(result);
+              ],
+            }),
+          ],
+        },
+        { recursionLimit: 14 }
+      );
+      return lastMessageText(result);
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : String(error);
+      const isRecursionError =
+        (error instanceof Error && error.name === "GraphRecursionError") ||
+        msg.includes("Recursion limit");
+
+      if (isRecursionError) {
+        const overlay = shot.telemetry.blockingOverlay;
+        const overlayDetails = overlay
+          ? `Foi detectado um overlay bloqueando ${Math.round(
+              overlay.viewportCoverage * 100
+            )}% da primeira dobra (\`${overlay.selector}\`, \`position: ${overlay.position}\`, \`z-index: ${overlay.zIndex}\`${
+              overlay.textSample ? `, texto: "${overlay.textSample}"` : ""
+            }, \`bodyOverflowHidden: ${overlay.bodyOverflowHidden}\`).`
+          : "A página exigiu mais interações do que o orçamento de auditoria (limite de recursão atingido sem condição de parada).";
+
+        return `# Auditoria MicroSpark
+
+## 1. Veredito Geral
+- **Status:** \`RECAPTURE\`
+- **Resumo:** Não foi possível concluir a auditoria visual de \`${url}\` porque a captura ficou bloqueada ou entrou em loop de interação. ${overlayDetails}
+
+## 2. Identidade e Pontos Fortes a Preservar
+- N/A (bloqueado para captura).
+
+## 3. Rubrica MicroSpark (1–5)
+| Dimensão | Nota | Evidência Observada |
+| --- | --- | --- |
+| Tipografia & Escala Monumental | N/A | Bloqueado para captura |
+| Assimetria & Ritmo de Layout | N/A | Bloqueado para captura |
+| Superfícies, Contraste & Iluminação | N/A | Bloqueado para captura |
+| Autenticidade (Anti-Slop) | N/A | Bloqueado para captura |
+| Densidade & Acabamento Editorial | N/A | Bloqueado para captura |
+
+## 4. Evidências de Interação e Movimento
+- A sessão atingiu o limite máximo de passos (\`recursionLimit\`) tentando liberar o estado inicial da página.
+
+## 5. Refinamentos Cirúrgicos Recomendados
+- **[Severidade: Alta] Onde:** Carregamento inicial / primeira dobra (\`${overlay?.selector ?? "viewport inicial"}\`)
+- **Evidência:** ${overlayDetails}
+- **Ajuste sugerido:** Verifique se há preloader travado, erro de hidratação/runtime no console ou modal/overlay bloqueando o conteúdo principal e rode a auditoria novamente após liberar a primeira dobra.`;
+      }
+
+      throw error;
+    }
   } finally {
     await session.close();
   }

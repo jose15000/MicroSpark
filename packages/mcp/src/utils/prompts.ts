@@ -29,6 +29,10 @@ A mesma sessão do browser local permanece aberta na URL auditada com ferramenta
 - Se a página tiver interações ou movimento relevantes (menus, drawers, modais, tabs, FAQ/acordeões, formulários, carrosséis, hover/focus, scroll reveals, transições, canvas/WebGL), use as ferramentas para testar esses estados antes de concluir.
 - Abra/fechar estados, teste hover/focus e trocas de tab/modal quando existirem; capture evidência antes/depois via screenshot, telemetria ou animações.
 - Baseie cada achado de interação/animação em comportamento realmente observado. Se uma ferramenta falhar, relate a falha e não invente o resultado.
+- **Protocolo \`RECAPTURE\` (anti-loop para overlays/preloaders):** se \`DOM_TELEMETRY.blockingOverlay\` estiver presente (ex.: preloader travado, splash screen, cookie wall ou modal opaco cobrindo a dobra) ou se o screenshot estiver obstruído/em branco/incompleto:
+  - Faça no máximo **1 tentativa controlada** (ex.: 1 clique em botão explícito de fechar/aceitar, ou 1 \`take_screenshot\` se houver evidência de carregamento em andamento).
+  - **NUNCA** repita \`take_screenshot\` ou cliques genéricos em loop esperando um preloader sumir.
+  - Se o bloqueio persistir, interrompa imediatamente a avaliação estética e retorne **Status: \`RECAPTURE\`**, citando o seletor, cobertura do viewport, \`zIndex\`, \`textSample\` e \`bodyOverflowHidden\` observados, marcando a rubrica como \`N/A (bloqueado para captura)\` e informando o que impede a captura limpa.
 
 ## Manifesto Oficial MicroSpark (Fonte da Verdade)
 Avalie exclusivamente com base nos princípios reais abaixo — nunca invente regras que contradigam este documento:
@@ -50,8 +54,8 @@ ${manifesto.trim()}${referenceBlock}
 # Auditoria MicroSpark
 
 ## 1. Veredito Geral
-- **Status:** \`APROVADO\` | \`APROVADO COM AJUSTES PONTUAIS\` | \`PRECISA DE REFINAMENTO\`
-- **Resumo (2–3 frases):** Avaliação honesta do equilíbrio entre identidade da marca e aderência ao manifesto.
+- **Status:** \`APROVADO\` | \`APROVADO COM AJUSTES PONTUAIS\` | \`PRECISA DE REFINAMENTO\` | \`RECAPTURE\`
+- **Resumo (2–3 frases):** Avaliação honesta do equilíbrio entre identidade da marca e aderência ao manifesto (ou explicação objetiva do bloqueio de captura, caso \`RECAPTURE\`).
 
 ## 2. Identidade e Pontos Fortes a Preservar
 - Liste explicitamente os elementos que funcionam bem e **não devem ser removidos** (ex.: paleta da marca, shaders/canvas, escala tipográfica, densidade editorial).

@@ -29,6 +29,18 @@ export interface InteractiveElementHint {
   ariaHasPopup?: string;
 }
 
+export interface BlockingOverlayInfo {
+  selector: string;
+  tag: string;
+  position: string;
+  zIndex: number;
+  viewportCoverage: number;
+  opacity: number;
+  backgroundColor: string;
+  textSample?: string;
+  bodyOverflowHidden: boolean;
+}
+
 export interface PageTelemetry {
   url: string;
   title: string;
@@ -38,6 +50,7 @@ export interface PageTelemetry {
   canvasCount: number;
   svgCount: number;
   loadedFonts: string[];
+  blockingOverlay: BlockingOverlayInfo | null;
   interactiveElements: InteractiveElementHint[];
   elements: Record<string, ElementStyleSample | null>;
 }
@@ -413,6 +426,101 @@ export class BrowserSession {
           elements[selector] = pick(selector);
         }
 
+        const hasOpaqueBackground = (bg: string): boolean => {
+          const normalized = bg.trim().toLowerCase();
+          if (!normalized || normalized === "transparent" || normalized === "rgba(0, 0, 0, 0)") {
+            return false;
+          }
+          const rgbaMatch = normalized.match(/^rgba?\(([^)]+)\)$/);
+          if (rgbaMatch) {
+            const parts = rgbaMatch[1]
+              .split(/[\s,/]+/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+            if (parts.length >= 4) {
+              const alpha = parseFloat(parts[3]);
+              return Number.isFinite(alpha) ? alpha >= 0.4 : true;
+            }
+            return true;
+          }
+          const slashAlpha = normalized.match(/\/\s*([0-9.]+%?)\s*\)$/);
+          if (slashAlpha) {
+            const raw = slashAlpha[1];
+            const alpha = raw.endsWith("%") ? parseFloat(raw) / 100 : parseFloat(raw);
+            return Number.isFinite(alpha) ? alpha >= 0.4 : true;
+          }
+          return true;
+        };
+
+        const vpArea = window.innerWidth * window.innerHeight;
+        const bodyOverflowHidden =
+          window.getComputedStyle(document.body).overflow === "hidden" ||
+          window.getComputedStyle(document.body).overflowY === "hidden" ||
+          document.body.style.overflow === "hidden";
+
+        let blockingOverlay: BlockingOverlayInfo | null = null;
+        if (vpArea > 0) {
+          const ignoredTags = new Set(["html", "body", "main", "header", "nav", "footer", "canvas", "svg"]);
+          const candidates = Array.from(document.querySelectorAll("body *")).slice(0, 1500);
+          for (const el of candidates) {
+            const tag = el.tagName.toLowerCase();
+            if (ignoredTags.has(tag)) continue;
+
+            const s = window.getComputedStyle(el);
+            if (s.display === "none" || s.visibility === "hidden" || s.pointerEvents === "none") {
+              continue;
+            }
+
+            const pos = s.position;
+            if (pos !== "fixed" && pos !== "sticky" && pos !== "absolute") continue;
+
+            const zIndex = Number.parseInt(s.zIndex, 10);
+            if (!Number.isFinite(zIndex) || zIndex < (pos === "absolute" ? 50 : 10)) {
+              continue;
+            }
+
+            const opacity = Number.parseFloat(s.opacity);
+            if (!Number.isFinite(opacity) || opacity < 0.5) continue;
+
+            const rect = el.getBoundingClientRect();
+            const interW = Math.max(
+              0,
+              Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0)
+            );
+            const interH = Math.max(
+              0,
+              Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)
+            );
+            const coverage = (interW * interH) / vpArea;
+            if (coverage < 0.65) continue;
+
+            const isOpaqueOrBlur =
+              hasOpaqueBackground(s.backgroundColor) ||
+              (s.backdropFilter && s.backdropFilter !== "none") ||
+              tag === "dialog";
+            if (!isOpaqueOrBlur) continue;
+
+            if (
+              !blockingOverlay ||
+              zIndex > blockingOverlay.zIndex ||
+              (zIndex === blockingOverlay.zIndex && coverage > blockingOverlay.viewportCoverage)
+            ) {
+              const rawText = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+              blockingOverlay = {
+                selector: selectorFor(el),
+                tag,
+                position: pos,
+                zIndex,
+                viewportCoverage: Number(coverage.toFixed(2)),
+                opacity: Number(opacity.toFixed(2)),
+                backgroundColor: s.backgroundColor,
+                ...(rawText ? { textSample: rawText } : {}),
+                bodyOverflowHidden,
+              };
+            }
+          }
+        }
+
         return {
           url: currentUrl,
           title: document.title || "",
@@ -422,6 +530,7 @@ export class BrowserSession {
           canvasCount: document.querySelectorAll("canvas").length,
           svgCount: document.querySelectorAll("svg").length,
           loadedFonts: Array.from(new Set(loadedFonts)).slice(0, 12),
+          blockingOverlay,
           interactiveElements,
           elements,
         };
