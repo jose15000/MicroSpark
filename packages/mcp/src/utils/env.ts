@@ -5,17 +5,21 @@ import * as dotenv from "dotenv";
 
 let envLoaded = false;
 
+function hasApiKey(): boolean {
+  return Boolean(process.env.NVIDIA_API_KEY || process.env.GROQ_API_KEY);
+}
+
 export function loadEnv(): void {
-  if (envLoaded && process.env.OPENROUTER_API_KEY) return;
+  if (envLoaded && hasApiKey()) return;
   envLoaded = true;
 
-  if (process.env.OPENROUTER_API_KEY) {
+  if (hasApiKey()) {
     return;
   }
 
   // 1. Standard cwd attempt
   dotenv.config();
-  if (process.env.OPENROUTER_API_KEY) {
+  if (hasApiKey()) {
     return;
   }
 
@@ -31,7 +35,7 @@ export function loadEnv(): void {
           const envPath = path.join(dir, envFile);
           if (fs.existsSync(envPath)) {
             dotenv.config({ path: envPath });
-            if (process.env.OPENROUTER_API_KEY) {
+            if (hasApiKey()) {
               return;
             }
           }

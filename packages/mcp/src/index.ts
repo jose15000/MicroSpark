@@ -10,7 +10,6 @@ import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { shadersRegistry } from "./registry/index.js";
 import { startAgency } from "./utils/designAgency.js";
 import { analyzeReference } from "./utils/referenceAgency.js";
-import { saveScreenshot } from "./utils/saveScreenshot.js";
 import { loadEnv } from "./utils/env.js";
 
 loadEnv();
@@ -112,21 +111,43 @@ server.resource(
 // Tools
 server.tool(
   "audit",
-  "Tira um screenshot do site e gera as diretrizes e instruções do MicroSpark Design Analyst para revisar criticamente a implementação de front-end contra clichês de IA e direcionar melhorias estéticas.",
+  "Captura um screenshot em alta nitidez + telemetria real de estilos computados (DOM) do site e executa uma auditoria visual baseada no Manifesto MicroSpark (DESIGN.md), sugerindo refinamentos cirúrgicos sem descaracterizar a identidade da marca.",
   {
     url: z
       .string()
       .default("http://localhost:3000")
       .describe("URL da página a ser capturada e auditada."),
+    referencePath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho para um REFERENCE.md usado como referência visual do projeto."),
+    intent: z
+      .string()
+      .optional()
+      .describe("Opcional: breve descrição da identidade/objetivo do site para evitar sugestões que descaracterizem a marca."),
+    screenshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho onde salvar o screenshot capturado para inspeção."),
+    device: z
+      .enum(["desktop", "mobile"])
+      .optional()
+      .default("desktop")
+      .describe("Viewport da auditoria: 'desktop' (1440x900) ou 'mobile' (390x844)."),
   },
-  async ({ url }) => {
+  async ({ url, referencePath, intent, screenshotPath, device }) => {
     try {
-      const agent = await startAgency(url);
+      const report = await startAgency(url, {
+        referencePath,
+        intent,
+        screenshotPath,
+        device,
+      });
       return {
         content: [
           {
             type: "text" as const,
-            text: typeof agent === "string" ? agent : JSON.stringify(agent, null, 2),
+            text: typeof report === "string" ? report : JSON.stringify(report, null, 2),
           },
         ],
       };
@@ -157,11 +178,7 @@ server.tool(
   },
   async ({ url, screenshotPath }) => {
     try {
-      const shot = await takeScreenshot(url);
-      if (!shot) throw new Error(`Não foi possível capturar ${url}.`);
-      if (screenshotPath) await saveScreenshot(shot, screenshotPath);
-
-      const referenceMd = await analyzeReference(url, shot);
+      const referenceMd = await analyzeReference(url, { screenshotPath });
       return { content: [{ type: "text" as const, text: referenceMd }] };
     } catch (error: unknown) {
       return {

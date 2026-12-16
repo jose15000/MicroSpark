@@ -1,31 +1,82 @@
 import { createAgent } from "langchain";
+import { HumanMessage } from "@langchain/core/messages";
 import { REFERENCE_ANALYST_SYSTEM_PROMPT } from "./prompts.js";
 import { getAgencyModel, lastMessageText } from "./model.js";
-import type { ScreenshotResult } from "./takeScreenshot.js";
+import {
+  BrowserSession,
+  compactAnimationsForPrompt,
+  compactTelemetryForPrompt,
+} from "./browserSession.js";
+import { createBrowserTools } from "./screenshotTool.js";
+import { saveScreenshot } from "./saveScreenshot.js";
 
-let referenceAgent: any = null;
-function getReferenceAgent() {
-  referenceAgent ??= createAgent({
-    name: "UX Designer",
-    model: getAgencyModel(),
-    tools: [],
-    systemPrompt: REFERENCE_ANALYST_SYSTEM_PROMPT,
-  });
-  return referenceAgent;
+export interface ReferenceOptions {
+  screenshotPath?: string;
 }
 
-/** Recebe o screenshot já capturado e devolve o REFERENCE.md preenchido. */
-export async function analyzeReference(url: string, shot: ScreenshotResult): Promise<string> {
-  const result = await getReferenceAgent().invoke({
-    messages: [
+/**
+ * Abre uma sessão Stagehand local, faz a captura estruturada inicial da
+ * referência e entrega ao agente ferramentas interativas para testar estados,
+ * interações e animações antes de preencher o REFERENCE.md.
+ */
+export async function analyzeReference(
+  url: string,
+  options: ReferenceOptions = {}
+): Promise<string> {
+  const session = await BrowserSession.open();
+
+  try {
+    const shot = await session.captureStructured(url);
+
+    if (options.screenshotPath) {
+      await saveScreenshot(shot, options.screenshotPath);
+    }
+
+    const animations = await session.collectAnimations().catch(() => undefined);
+    const tools = createBrowserTools(session, {
+      screenshotCaption:
+        "Screenshot of the design reference after the interaction/state you tested. Use it as visual evidence.",
+    });
+    const agent = createAgent({
+      name: "UX Designer",
+      model: getAgencyModel(),
+      tools,
+      systemPrompt: REFERENCE_ANALYST_SYSTEM_PROMPT,
+    });
+
+    const userText = `Design reference: ${url}
+
+Initial capture attached (screenshot + compact DOM_TELEMETRY + ANIMATION_TELEMETRY). Stagehand session is open with tools: take_screenshot, browser_navigate, browser_observe, browser_act, browser_extract, inspect_dom_telemetry, inspect_animations.
+If static/simple, fill REFERENCE.md directly. If interactive/animated, run at most 3-4 focused tool calls to test key states, then return ONLY the filled REFERENCE.md.
+
+DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${
+  animations
+    ? `\nANIMATION_TELEMETRY:${JSON.stringify(compactAnimationsForPrompt(animations))}`
+    : ""
+}
+
+Return ONLY the filled REFERENCE.md.`;
+
+    const result = await agent.invoke(
       {
-        role: "user",
-        content: [
-          { type: "text", text: `Screenshot of the design reference ${url}. Fill in the REFERENCE.md.` },
-          { type: "image_url", image_url: { url: `data:${shot.mimeType};base64,${shot.base64}` } },
+        messages: [
+          new HumanMessage({
+            content: [
+              { type: "text", text: userText },
+              {
+                type: "image_url",
+                image_url: {
+                  url: `data:${shot.mimeType};base64,${shot.base64}`,
+                },
+              },
+            ],
+          }),
         ],
       },
-    ],
-  });
-  return lastMessageText(result);
+      { recursionLimit: 14 }
+    );
+    return lastMessageText(result);
+  } finally {
+    await session.close();
+  }
 }

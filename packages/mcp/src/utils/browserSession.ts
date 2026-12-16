@@ -1,0 +1,680 @@
+import { localBrowser, Stagehand, type Page } from "@browserbasehq/stagehand";
+import { getStagehandModelConfig } from "./model.js";
+
+export interface ElementStyleSample {
+  selector: string;
+  textSample?: string;
+  fontFamily: string;
+  fontSize: string;
+  fontWeight: string;
+  color: string;
+  backgroundColor: string;
+  borderRadius: string;
+  border: string;
+  boxShadow: string;
+  textAlign: string;
+  backdropFilter: string;
+  transition: string;
+  animation: string;
+}
+
+export interface InteractiveElementHint {
+  selector: string;
+  tag: string;
+  role?: string;
+  type?: string;
+  textSample?: string;
+  ariaExpanded?: string;
+  ariaControls?: string;
+  ariaHasPopup?: string;
+}
+
+export interface PageTelemetry {
+  url: string;
+  title: string;
+  viewport: { width: number; height: number };
+  documentHeight: number;
+  sectionCount: number;
+  canvasCount: number;
+  svgCount: number;
+  loadedFonts: string[];
+  interactiveElements: InteractiveElementHint[];
+  elements: Record<string, ElementStyleSample | null>;
+}
+
+export interface ScreenshotResult {
+  base64: string;
+  mimeType: "image/jpeg" | "image/png";
+  telemetry: PageTelemetry;
+}
+
+export interface AnimationTelemetry {
+  url: string;
+  title: string;
+  reducedMotion: boolean;
+  animatedElementCount: number;
+  webAnimations: Array<{
+    selector: string | null;
+    animationName: string | null;
+    playState: string;
+    currentTime: number | null;
+    durationMs: number | null;
+    iterations: number | null;
+    easing: string | null;
+    targetTag: string | null;
+  }>;
+  cssAnimations: Array<{
+    selector: string;
+    name: string;
+    duration: string;
+    delay: string;
+    timingFunction: string;
+    iterationCount: string;
+    direction: string;
+    fillMode: string;
+    playState: string;
+  }>;
+  cssTransitions: Array<{
+    selector: string;
+    properties: string;
+    durations: string;
+    delays: string;
+    timingFunctions: string;
+  }>;
+  canvases: Array<{ selector: string; width: number; height: number }>;
+}
+
+export interface BrowserSessionOptions {
+  viewport?: { width: number; height: number };
+  deviceScaleFactor?: number;
+  headless?: boolean;
+}
+
+export interface NavigateOptions {
+  waitForAssets?: boolean;
+  scroll?: boolean;
+  settleMs?: number;
+  focusHash?: boolean;
+}
+
+export interface NavigateResult {
+  url: string;
+  title: string;
+  status: number | null;
+  focusedHash: boolean;
+}
+
+export interface CaptureScreenshotOptions {
+  viewportOnly?: boolean;
+}
+
+type BrowserHandle = Awaited<ReturnType<typeof localBrowser.launch>>;
+
+const DEFAULT_VIEWPORT = { width: 1440, height: 900 };
+const DEFAULT_DEVICE_SCALE_FACTOR = 2;
+const MAX_CSS_HEIGHT = 22000;
+
+export function normalizeUrl(url: string): string {
+  const trimmed = url.trim();
+  return trimmed.startsWith("http://") || trimmed.startsWith("https://")
+    ? trimmed
+    : `https://${trimmed}`;
+}
+
+function isNetworkError(msg: string): boolean {
+  return (
+    msg.includes("ERR_CONNECTION_REFUSED") ||
+    msg.includes("ERR_NAME_NOT_RESOLVED") ||
+    msg.includes("ERR_CONNECTION_RESET") ||
+    msg.includes("ERR_ADDRESS_UNREACHABLE")
+  );
+}
+
+export class BrowserSession {
+  readonly browser: BrowserHandle;
+  readonly stagehand: Stagehand;
+  readonly page: Page;
+  private closed = false;
+
+  private constructor(browser: BrowserHandle, stagehand: Stagehand, page: Page) {
+    this.browser = browser;
+    this.stagehand = stagehand;
+    this.page = page;
+  }
+
+  static async open(options: BrowserSessionOptions = {}): Promise<BrowserSession> {
+    const browser = await localBrowser.launch({
+      headless: options.headless ?? true,
+      viewport: options.viewport ?? DEFAULT_VIEWPORT,
+      deviceScaleFactor: options.deviceScaleFactor ?? DEFAULT_DEVICE_SCALE_FACTOR,
+    });
+
+    let stagehand: Stagehand | undefined;
+    try {
+      stagehand = await Stagehand.create({
+        browser,
+        model: getStagehandModelConfig(),
+        logging: { level: "off" },
+      });
+
+      const pages = await browser.context.pages();
+      const page = pages[0] ?? (await browser.context.newPage());
+      await browser.context.setActivePage(page).catch(() => {});
+      return new BrowserSession(browser, stagehand, page);
+    } catch (error) {
+      if (stagehand) {
+        await stagehand.close().catch(() => {});
+      }
+      await browser.close().catch(() => {});
+      throw error;
+    }
+  }
+
+  async navigate(url: string, options: NavigateOptions = {}): Promise<NavigateResult> {
+    const targetUrl = normalizeUrl(url);
+    const waitForAssets = options.waitForAssets ?? true;
+    const shouldScroll = options.scroll ?? false;
+    const settleMs = options.settleMs ?? 1200;
+    const shouldFocusHash = options.focusHash ?? true;
+
+    let response;
+    try {
+      response = await this.page.goto(targetUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 20000,
+      });
+    } catch (gotoError: unknown) {
+      const msg = gotoError instanceof Error ? gotoError.message : String(gotoError);
+      if (isNetworkError(msg)) {
+        throw new Error(
+          `Não foi possível conectar em ${targetUrl} (${msg.split("\n")[0]}). Verifique se o servidor está ativo e escutando em IPv4/0.0.0.0.`
+        );
+      }
+      throw new Error(`Falha ao navegar para ${targetUrl}: ${msg.split("\n")[0]}`);
+    }
+
+    if (response && response.status() >= 400) {
+      throw new Error(`Servidor retornou HTTP ${response.status()} ao acessar ${targetUrl}.`);
+    }
+
+    await this.page.waitForLoadState("load", 10000).catch(() => {});
+
+    if (waitForAssets) {
+      await this.waitForFonts();
+      if (settleMs > 0) {
+        await this.page.waitForTimeout(settleMs);
+      }
+    }
+
+    const targetHash = (() => {
+      try {
+        const h = new URL(targetUrl).hash;
+        return h && h.length > 1 ? decodeURIComponent(h.slice(1)) : "";
+      } catch {
+        return "";
+      }
+    })();
+
+    let focusedHash = false;
+
+    if (shouldScroll) {
+      if (!targetHash) {
+        await this.gradualScroll();
+      }
+
+      await this.page.evaluate(() => window.scrollTo(0, 0));
+      await this.page.waitForTimeout(700);
+
+      if (targetHash && shouldFocusHash) {
+        focusedHash = await this.focusHashSection(targetHash);
+        if (focusedHash) {
+          await this.page.waitForTimeout(1100);
+        }
+      }
+    } else if (targetHash && shouldFocusHash) {
+      focusedHash = await this.focusHashSection(targetHash);
+      if (focusedHash) {
+        await this.page.waitForTimeout(700);
+      }
+    }
+
+    const [finalUrl, title] = await Promise.all([this.page.url(), this.page.title()]);
+    if (finalUrl.startsWith("chrome-error://")) {
+      throw new Error(
+        `Não foi possível conectar em ${targetUrl} (navegador retornou ${finalUrl}). Verifique se o servidor está ativo e escutando em IPv4/0.0.0.0.`
+      );
+    }
+
+    return {
+      url: finalUrl,
+      title,
+      status: response ? response.status() : null,
+      focusedHash,
+    };
+  }
+
+  private async waitForFonts(): Promise<void> {
+    await this.page
+      .evaluate(() =>
+        Promise.race([
+          document.fonts ? document.fonts.ready : Promise.resolve(),
+          new Promise((resolve) => setTimeout(resolve, 4000)),
+        ])
+      )
+      .catch(() => {});
+  }
+
+  private async gradualScroll(): Promise<void> {
+    let scrollAttempts = 0;
+    const maxScrollAttempts = 8;
+    while (scrollAttempts < maxScrollAttempts) {
+      const prevHeight = await this.page.evaluate(() => document.body?.scrollHeight ?? 0);
+      await this.page.evaluate(() => window.scrollBy(0, window.innerHeight));
+      await this.page.waitForTimeout(450);
+      const currHeight = await this.page.evaluate(() => document.body?.scrollHeight ?? 0);
+      const currentScroll = await this.page.evaluate(
+        () => window.scrollY + window.innerHeight
+      );
+      if (currentScroll >= currHeight && currHeight === prevHeight) {
+        break;
+      }
+      scrollAttempts++;
+    }
+  }
+
+  private async focusHashSection(id: string): Promise<boolean> {
+    return await this.page.evaluate<boolean, string>((targetId) => {
+      const el = document.getElementById(targetId);
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const targetY =
+        window.scrollY + rect.top - Math.max(16, (window.innerHeight - rect.height) / 2);
+      window.scrollTo({ top: Math.max(0, targetY), behavior: "instant" });
+      return true;
+    }, id);
+  }
+
+  async collectTelemetry(selectors: string[] = []): Promise<PageTelemetry> {
+    const pageUrl = await this.page.url();
+    return await this.page.evaluate<
+      PageTelemetry,
+      { pageUrl: string; customSelectors: string[] }
+    >(
+      ({ pageUrl: currentUrl, customSelectors }): PageTelemetry => {
+        const cssEscape = (value: string): string =>
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(value)
+            : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+        const selectorFor = (el: Element): string => {
+          if (el.id) return `#${cssEscape(el.id)}`;
+          const parts: string[] = [];
+          let node: Element | null = el;
+          while (node && node.nodeType === 1 && parts.length < 4) {
+            let part = node.tagName.toLowerCase();
+            if (node.parentElement) {
+              const current = node;
+              const siblings = Array.from(node.parentElement.children).filter(
+                (child) => child.tagName === current.tagName
+              );
+              if (siblings.length > 1) {
+                part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+              }
+            }
+            parts.unshift(part);
+            node = node.parentElement;
+          }
+          return parts.join(" > ");
+        };
+
+        const pick = (selector: string): ElementStyleSample | null => {
+          const el = document.querySelector(selector);
+          if (!el) return null;
+          const s = window.getComputedStyle(el);
+          const text = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+          return {
+            selector,
+            ...(text ? { textSample: text } : {}),
+            fontFamily: s.fontFamily,
+            fontSize: s.fontSize,
+            fontWeight: s.fontWeight,
+            color: s.color,
+            backgroundColor: s.backgroundColor,
+            borderRadius: s.borderRadius,
+            border: `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}`,
+            boxShadow: s.boxShadow,
+            textAlign: s.textAlign,
+            backdropFilter: s.backdropFilter || "none",
+            transition: s.transition,
+            animation: s.animation,
+          };
+        };
+
+        const loadedFonts: string[] = [];
+        document.fonts?.forEach((f) => {
+          if (f.status === "loaded") {
+            loadedFonts.push(`${f.family} (${f.weight})`);
+          }
+        });
+
+        const interactiveElements: InteractiveElementHint[] = [];
+        const interactiveNodes = document.querySelectorAll(
+          'a[href], button, [role="button"], [role="tab"], [role="menuitem"], summary, [aria-expanded], [aria-controls], [data-state], input:not([type="hidden"]), select, textarea'
+        );
+        for (const node of Array.from(interactiveNodes)) {
+          if (interactiveElements.length >= 40) break;
+          const el = node as HTMLElement;
+          const s = window.getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          if (
+            s.display === "none" ||
+            s.visibility === "hidden" ||
+            rect.width <= 0 ||
+            rect.height <= 0
+          ) {
+            continue;
+          }
+          const rawText =
+            el.getAttribute("aria-label") ||
+            el.getAttribute("title") ||
+            el.textContent ||
+            "";
+          const textSample = rawText.trim().replace(/\s+/g, " ").slice(0, 60);
+          const hint: InteractiveElementHint = {
+            selector: selectorFor(el),
+            tag: el.tagName.toLowerCase(),
+          };
+          const role = el.getAttribute("role");
+          const type = el.getAttribute("type");
+          const ariaExpanded = el.getAttribute("aria-expanded");
+          const ariaControls = el.getAttribute("aria-controls");
+          const ariaHasPopup = el.getAttribute("aria-haspopup");
+          if (role) hint.role = role;
+          if (type) hint.type = type;
+          if (textSample) hint.textSample = textSample;
+          if (ariaExpanded !== null) hint.ariaExpanded = ariaExpanded;
+          if (ariaControls !== null) hint.ariaControls = ariaControls;
+          if (ariaHasPopup !== null) hint.ariaHasPopup = ariaHasPopup;
+          interactiveElements.push(hint);
+        }
+
+        const elements: Record<string, ElementStyleSample | null> = {
+          body: pick("body"),
+          header: pick("header"),
+          h1: pick("h1"),
+          h2: pick("h2"),
+          primaryButton: pick("main a, main button"),
+          searchInput: pick("header input, header button"),
+          footer: pick("footer"),
+        };
+
+        for (const selector of customSelectors) {
+          if (!selector.trim()) continue;
+          elements[selector] = pick(selector);
+        }
+
+        return {
+          url: currentUrl,
+          title: document.title || "",
+          viewport: { width: window.innerWidth, height: window.innerHeight },
+          documentHeight: document.body?.scrollHeight ?? 0,
+          sectionCount: document.querySelectorAll("section").length,
+          canvasCount: document.querySelectorAll("canvas").length,
+          svgCount: document.querySelectorAll("svg").length,
+          loadedFonts: Array.from(new Set(loadedFonts)).slice(0, 12),
+          interactiveElements,
+          elements,
+        };
+      },
+      { pageUrl, customSelectors: selectors }
+    );
+  }
+
+  async collectAnimations(): Promise<AnimationTelemetry> {
+    const pageUrl = await this.page.url();
+    return await this.page.evaluate<AnimationTelemetry, { pageUrl: string }>(
+      ({ pageUrl: currentUrl }): AnimationTelemetry => {
+        const cssEscape = (value: string): string =>
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(value)
+            : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+        const selectorFor = (el: Element): string => {
+          if (el.id) return `#${cssEscape(el.id)}`;
+          const parts: string[] = [];
+          let node: Element | null = el;
+          while (node && node.nodeType === 1 && parts.length < 4) {
+            let part = node.tagName.toLowerCase();
+            if (node.parentElement) {
+              const current = node;
+              const siblings = Array.from(node.parentElement.children).filter(
+                (child) => child.tagName === current.tagName
+              );
+              if (siblings.length > 1) {
+                part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+              }
+            }
+            parts.unshift(part);
+            node = node.parentElement;
+          }
+          return parts.join(" > ");
+        };
+
+        const parseDurationMs = (value: string): number => {
+          const trimmed = value.trim();
+          if (trimmed.endsWith("ms")) return parseFloat(trimmed);
+          if (trimmed.endsWith("s")) return parseFloat(trimmed) * 1000;
+          return 0;
+        };
+
+        const hasPositiveDuration = (value: string): boolean =>
+          value
+            .split(",")
+            .map((part) => parseDurationMs(part))
+            .some((ms) => Number.isFinite(ms) && ms > 0);
+
+        const rawAnimations =
+          typeof document.getAnimations === "function"
+            ? document.getAnimations().slice(0, 30)
+            : [];
+
+        const webAnimations = rawAnimations.map((animation) => {
+          const effect = animation.effect as KeyframeEffect | null;
+          const target = effect?.target ?? null;
+          const timing = effect?.getTiming?.();
+          const computed = effect?.getComputedTiming?.();
+          const animationWithName = animation as Animation & { animationName?: string };
+          const rawDuration = timing?.duration;
+          return {
+            selector: target ? selectorFor(target) : null,
+            animationName:
+              typeof animationWithName.animationName === "string"
+                ? animationWithName.animationName
+                : null,
+            playState: animation.playState,
+            currentTime:
+              typeof animation.currentTime === "number" ? animation.currentTime : null,
+            durationMs:
+              typeof rawDuration === "number" && Number.isFinite(rawDuration)
+                ? rawDuration
+                : null,
+            iterations:
+              computed && typeof computed.iterations === "number"
+                ? computed.iterations
+                : null,
+            easing: timing?.easing ?? null,
+            targetTag: target ? target.tagName.toLowerCase() : null,
+          };
+        });
+
+        const cssAnimations: AnimationTelemetry["cssAnimations"] = [];
+        const cssTransitions: AnimationTelemetry["cssTransitions"] = [];
+        let animatedElementCount = 0;
+
+        const allElements = Array.from(document.querySelectorAll("*")).slice(0, 2500);
+        for (const el of allElements) {
+          const s = window.getComputedStyle(el);
+          const animationName = s.animationName || "none";
+          if (
+            animationName !== "none" &&
+            hasPositiveDuration(s.animationDuration || "0s")
+          ) {
+            animatedElementCount++;
+            if (cssAnimations.length < 25) {
+              cssAnimations.push({
+                selector: selectorFor(el),
+                name: animationName,
+                duration: s.animationDuration,
+                delay: s.animationDelay,
+                timingFunction: s.animationTimingFunction,
+                iterationCount: s.animationIterationCount,
+                direction: s.animationDirection,
+                fillMode: s.animationFillMode,
+                playState: s.animationPlayState,
+              });
+            }
+          }
+
+          const transitionProperty = s.transitionProperty || "none";
+          if (
+            transitionProperty !== "none" &&
+            hasPositiveDuration(s.transitionDuration || "0s")
+          ) {
+            animatedElementCount++;
+            if (cssTransitions.length < 25) {
+              cssTransitions.push({
+                selector: selectorFor(el),
+                properties: transitionProperty,
+                durations: s.transitionDuration,
+                delays: s.transitionDelay,
+                timingFunctions: s.transitionTimingFunction,
+              });
+            }
+          }
+        }
+
+        const canvases = Array.from(document.querySelectorAll("canvas"))
+          .slice(0, 10)
+          .map((canvas) => ({
+            selector: selectorFor(canvas),
+            width: canvas.width,
+            height: canvas.height,
+          }));
+
+        return {
+          url: currentUrl,
+          title: document.title || "",
+          reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          animatedElementCount,
+          webAnimations,
+          cssAnimations,
+          cssTransitions,
+          canvases,
+        };
+      },
+      { pageUrl }
+    );
+  }
+
+  async captureScreenshot(options: CaptureScreenshotOptions = {}): Promise<ScreenshotResult> {
+    const viewportOnly = options.viewportOnly ?? false;
+    const telemetry = await this.collectTelemetry();
+
+    const hasContent = await this.page.evaluate(() => {
+      const textLen = (document.body?.innerText ?? "").trim().length;
+      const visualEls = document.querySelectorAll("canvas, svg, img").length;
+      return textLen > 0 || visualEls > 0;
+    });
+
+    if (!hasContent) {
+      throw new Error(
+        `A página em ${telemetry.url} renderizou vazia (sem texto ou elementos visuais no DOM). Verifique erros de console/runtime antes de auditar.`
+      );
+    }
+
+    // Respect Groq vision limits and keep vision token footprint low (1440px CSS width)
+    const docHeight = Math.max(telemetry.documentHeight || 900, 900);
+    const clipWidth = telemetry.viewport.width || DEFAULT_VIEWPORT.width;
+
+    let screenshotBuffer = await this.page.screenshot({
+      type: "jpeg",
+      quality: 82,
+      scale: "css",
+      ...(viewportOnly
+        ? { fullPage: false }
+        : docHeight > MAX_CSS_HEIGHT
+          ? { clip: { x: 0, y: 0, width: clipWidth, height: MAX_CSS_HEIGHT } }
+          : { fullPage: true }),
+    });
+
+    if (screenshotBuffer.length > 2_850_000) {
+      screenshotBuffer = await this.page.screenshot({
+        type: "jpeg",
+        quality: 65,
+        scale: "css",
+        ...(viewportOnly
+          ? { fullPage: false }
+          : docHeight > MAX_CSS_HEIGHT
+            ? { clip: { x: 0, y: 0, width: clipWidth, height: MAX_CSS_HEIGHT } }
+            : { fullPage: true }),
+      });
+    }
+
+    return {
+      base64: Buffer.from(screenshotBuffer).toString("base64"),
+      mimeType: "image/jpeg",
+      telemetry,
+    };
+  }
+
+  /** Captura estruturada rápida: navegação, espera de fontes, scroll gradual, telemetria e screenshot. */
+  async captureStructured(url: string): Promise<ScreenshotResult> {
+    const nav = await this.navigate(url, {
+      waitForAssets: true,
+      scroll: true,
+      settleMs: 1200,
+      focusHash: true,
+    });
+    return await this.captureScreenshot({
+      viewportOnly: nav.focusedHash,
+    });
+  }
+
+  async close(): Promise<void> {
+    if (this.closed) return;
+    this.closed = true;
+    try {
+      await this.stagehand.close();
+    } catch {
+      // session already closed or browser unreachable
+    }
+    await this.browser.close().catch(() => {});
+  }
+}
+
+export function compactTelemetryForPrompt(telemetry: PageTelemetry) {
+  return {
+    ...telemetry,
+    interactiveElements: telemetry.interactiveElements.slice(0, 4),
+    totalInteractiveElements: telemetry.interactiveElements.length,
+  };
+}
+
+export function compactAnimationsForPrompt(animations: AnimationTelemetry) {
+  return {
+    url: animations.url,
+    reducedMotion: animations.reducedMotion,
+    animatedElementCount: animations.animatedElementCount,
+    webAnimationsCount: animations.webAnimations.length,
+    webAnimationsSample: animations.webAnimations.slice(0, 2),
+    cssAnimationsSample: animations.cssAnimations.slice(0, 3),
+    cssTransitionsSample: animations.cssTransitions.slice(0, 3),
+    canvases: animations.canvases.slice(0, 3),
+  };
+}
+
+export async function openBrowserSession(
+  options: BrowserSessionOptions = {}
+): Promise<BrowserSession> {
+  return await BrowserSession.open(options);
+}
