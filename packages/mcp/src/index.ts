@@ -175,10 +175,14 @@ server.tool(
       .string()
       .optional()
       .describe("Opcional: caminho onde salvar o screenshot capturado."),
+    focus: z
+      .string()
+      .optional()
+      .describe("Opcional: seção, interação ou detalhe específico que o agente deve navegar e analisar."),
   },
-  async ({ url, screenshotPath }) => {
+  async ({ url, screenshotPath, focus }) => {
     try {
-      const referenceMd = await analyzeReference(url, { screenshotPath });
+      const referenceMd = await analyzeReference(url, { screenshotPath, focus });
       return { content: [{ type: "text" as const, text: referenceMd }] };
     } catch (error: unknown) {
       return {

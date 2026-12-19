@@ -12,6 +12,7 @@ import { saveScreenshot } from "./saveScreenshot.js";
 
 export interface ReferenceOptions {
   screenshotPath?: string;
+  focus?: string;
 }
 
 /**
@@ -44,10 +45,14 @@ export async function analyzeReference(
       systemPrompt: REFERENCE_ANALYST_SYSTEM_PROMPT,
     });
 
-    const userText = `Design reference: ${url}
+    const focusBlock = options.focus
+      ? `\n\nSPECIFIC FOCUS REQUESTED BY USER:\n${options.focus}\nUse your interactive Stagehand tools (browser_act, browser_observe, browser_extract, take_screenshot, inspect_dom_telemetry, inspect_animations) to scroll/navigate to that exact section, interact with it across states, and document the exact visual, DOM, layout, and motion mechanics you observe in detail (especially under Motion & Interaction and Microdetails).\n`
+      : "";
+
+    const userText = `Design reference: ${url}${focusBlock}
 
 Initial capture attached (screenshot + compact DOM_TELEMETRY + ANIMATION_TELEMETRY). Stagehand session is open with tools: take_screenshot, browser_navigate, browser_observe, browser_act, browser_extract, inspect_dom_telemetry, inspect_animations.
-If static/simple, fill REFERENCE.md directly. If interactive/animated, run at most 3-4 focused tool calls to test key states, then return ONLY the filled REFERENCE.md.
+If static/simple and no specific focus requires navigation, fill REFERENCE.md directly. Otherwise, use the tools (up to 5-6 focused calls) to navigate/scroll to the target interaction and observe before/during/after states, then return ONLY the filled REFERENCE.md.
 
 DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${
   animations
