@@ -8,14 +8,25 @@ export type {
   ContrastRole,
   ContrastSample,
   ElementStyleSample,
+  FunctionalSnapshot,
+  InteractionCheckResult,
   InteractiveElementHint,
+  MultiViewportCapture,
   NavigateOptions,
   NavigateResult,
   PageTelemetry,
+  ResponsiveChecks,
   ScreenshotResult,
+  ViewportCaptureSpec,
+  ViewportPresetName,
 } from "./browserSession.js";
 
-export { BrowserSession, normalizeUrl, openBrowserSession } from "./browserSession.js";
+export {
+  BrowserSession,
+  MULTI_VIEWPORT_PRESETS,
+  normalizeUrl,
+  openBrowserSession,
+} from "./browserSession.js";
 
 /**
  * Captura rápida/estruturada de uma página usando uma sessão local do Stagehand.

@@ -175,6 +175,72 @@
         "description": "Documentado uso obrigatório de DOM_TELEMETRY.realContrast no grounding do Design Director (Issue #12).",
         "timestamp": "2026-12-21T03:18:34.839Z"
       }
+    },
+    {
+      "graphType": "Code",
+      "id": "12cf50fb-c6b7-497f-bf01-7f086dcfe2b4",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/functionalSnapshot.ts",
+        "agentThought": "decision",
+        "description": "Criado módulo puro de inventário funcional, normalização same-origin, diff com expectedChanges, guarda read-only e formatação de relatório (Issue #15).",
+        "timestamp": "2026-12-21T05:47:12.732Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "f8b2b36e-67e7-49b5-90e6-907f7102a3f0",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/qaAgency.ts",
+        "agentThought": "decision",
+        "description": "Criada qaAgency.ts com persona MicroSpark QA Tester (baseline sem LLM, verify com Stagehand read-only máx. 5 ações e fallback determinístico) (Issue #15).",
+        "timestamp": "2026-12-21T05:47:12.747Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "d4620042-5e98-463c-a50b-4d7eb82179a9",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "decision",
+        "description": "Adicionados ResponsiveChecks, setViewport(), captureMultiViewport() (#14), collectFunctionalSnapshot() e runSafeInteractiveChecks() (#15) em BrowserSession.",
+        "timestamp": "2026-12-21T05:47:12.764Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "f81b0816-d6bf-4931-9c58-f4083fecb24b",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/designAgency.ts",
+        "agentThought": "decision",
+        "description": "Integrado modo multi-viewport ('all' default, 1440/1280/375) e injeção opcional de FUNCTIONAL_INTEGRITY_DIFF na agência de design (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.774Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "a30b7c6c-6ce0-473d-987b-fff03237f638",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Adicionado QA_TESTER_SYSTEM_PROMPT e atualizadas instruções de MULTI_VIEWPORT_TELEMETRY e FUNCTIONAL_INTEGRITY_DIFF no Design Director (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.784Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "1c39014c-9508-4df4-a4dd-45caca1dee02",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/index.ts",
+        "agentThought": "decision",
+        "description": "Estendida tool audit (device='all', snapshots opcionais) e registrada nova tool verify_integrity (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.797Z"
+      }
     }
   ],
   "edges": [
@@ -256,6 +322,36 @@
     {
       "from": "422cfde6-cb50-41ed-9093-b08ad6160968",
       "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "12cf50fb-c6b7-497f-bf01-7f086dcfe2b4",
+      "to": "packages/mcp/src/utils/functionalSnapshot.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "f8b2b36e-67e7-49b5-90e6-907f7102a3f0",
+      "to": "packages/mcp/src/utils/qaAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "d4620042-5e98-463c-a50b-4d7eb82179a9",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "f81b0816-d6bf-4931-9c58-f4083fecb24b",
+      "to": "packages/mcp/src/utils/designAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "a30b7c6c-6ce0-473d-987b-fff03237f638",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "1c39014c-9508-4df4-a4dd-45caca1dee02",
+      "to": "packages/mcp/src/index.ts",
       "type": "MODIFIES"
     }
   ]

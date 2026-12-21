@@ -10,6 +10,7 @@ import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { shadersRegistry } from "./registry/index.js";
 import { startAgency } from "./utils/designAgency.js";
 import { analyzeReference } from "./utils/referenceAgency.js";
+import { verifyFunctionalIntegrity } from "./utils/qaAgency.js";
 import { loadEnv } from "./utils/env.js";
 
 loadEnv();
@@ -130,18 +131,44 @@ server.tool(
       .optional()
       .describe("Opcional: caminho onde salvar o screenshot capturado para inspeção."),
     device: z
-      .enum(["desktop", "mobile"])
+      .enum(["desktop", "mobile", "all"])
       .optional()
-      .default("desktop")
-      .describe("Viewport da auditoria: 'desktop' (1440x900) ou 'mobile' (390x844)."),
+      .default("all")
+      .describe(
+        "Viewport da auditoria: 'all' (1440x900 + dobra 1280x800 + mobile 375x844 na mesma sessão), 'desktop' (1440x900) ou 'mobile' (375x844)."
+      ),
+    saveSnapshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho JSON para salvar o inventário funcional atual (baseline antes de um redesign)."),
+    compareSnapshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho JSON de um baseline anterior para injetar FUNCTIONAL_INTEGRITY_DIFF na auditoria."),
+    expectedChanges: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: termos de itens removidos intencionalmente para não gerar alerta de remoção."),
   },
-  async ({ url, referencePath, intent, screenshotPath, device }) => {
+  async ({
+    url,
+    referencePath,
+    intent,
+    screenshotPath,
+    device,
+    saveSnapshotPath,
+    compareSnapshotPath,
+    expectedChanges,
+  }) => {
     try {
       const report = await startAgency(url, {
         referencePath,
         intent,
         screenshotPath,
         device,
+        saveSnapshotPath,
+        compareSnapshotPath,
+        expectedChanges,
       });
       return {
         content: [
@@ -165,6 +192,62 @@ server.tool(
   }
 );
 
+
+server.tool(
+  "verify_integrity",
+  "Valida integridade funcional antes/depois de redesigns (persona MicroSpark QA Tester): salva inventário leve em modo 'baseline' ou compara diff + executa testes interativos read-only via Stagehand em modo 'verify'.",
+  {
+    url: z.string().describe("URL da página a ser verificada."),
+    mode: z
+      .enum(["baseline", "verify"])
+      .optional()
+      .default("verify")
+      .describe("'baseline' salva o inventário funcional em JSON; 'verify' compara e testa interações read-only."),
+    snapshotPath: z
+      .string()
+      .optional()
+      .describe("Caminho do arquivo JSON de baseline (obrigatório em 'baseline'; opcional em 'verify')."),
+    expectedChanges: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: termos de remoções intencionais justificadas no redesign."),
+    runInteractions: z
+      .boolean()
+      .optional()
+      .default(true)
+      .describe("Executar verificações interativas read-only no modo 'verify'."),
+    maxInteractions: z
+      .number()
+      .int()
+      .min(1)
+      .max(5)
+      .optional()
+      .default(5)
+      .describe("Máximo de interações read-only (1 a 5)."),
+  },
+  async ({ url, mode, snapshotPath, expectedChanges, runInteractions, maxInteractions }) => {
+    try {
+      const report = await verifyFunctionalIntegrity(url, {
+        mode,
+        snapshotPath,
+        expectedChanges,
+        runInteractions,
+        maxInteractions,
+      });
+      return { content: [{ type: "text" as const, text: report }] };
+    } catch (error: unknown) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: `Erro ao verificar integridade funcional: ${error instanceof Error ? error.message : String(error)}`,
+          },
+        ],
+      };
+    }
+  }
+);
 
 server.tool(
   "references",
@@ -231,6 +314,7 @@ export {
   server,
   takeScreenshot,
   shadersRegistry,
+  verifyFunctionalIntegrity,
 };
 
 export {

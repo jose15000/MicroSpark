@@ -5,8 +5,22 @@ import {
   type ContrastRole,
   type ContrastSample,
 } from "./contrast.js";
+import {
+  isSafeInteractiveCandidate,
+  type FunctionalButton,
+  type FunctionalForm,
+  type FunctionalHeading,
+  type FunctionalLink,
+  type FunctionalSnapshot,
+  type InteractionCheckResult,
+} from "./functionalSnapshot.js";
 
-export type { ContrastRole, ContrastSample };
+export type {
+  ContrastRole,
+  ContrastSample,
+  FunctionalSnapshot,
+  InteractionCheckResult,
+};
 
 export interface ElementStyleSample {
   selector: string;
@@ -48,6 +62,36 @@ export interface BlockingOverlayInfo {
   bodyOverflowHidden: boolean;
 }
 
+export interface ResponsiveChecks {
+  horizontalOverflowPx: number;
+  hasHorizontalOverflow: boolean;
+  h1AboveFold: boolean | null;
+  h1Rect?: { top: number; bottom: number; height: number };
+}
+
+export type ViewportPresetName = "desktop" | "laptop" | "mobile";
+
+export interface ViewportCaptureSpec {
+  name: ViewportPresetName;
+  width: number;
+  height: number;
+  viewportOnly: boolean;
+}
+
+export interface MultiViewportCapture {
+  name: ViewportPresetName;
+  width: number;
+  height: number;
+  viewportOnly: boolean;
+  shot: ScreenshotResult;
+}
+
+export const MULTI_VIEWPORT_PRESETS: ViewportCaptureSpec[] = [
+  { name: "desktop", width: 1440, height: 900, viewportOnly: false },
+  { name: "laptop", width: 1280, height: 800, viewportOnly: true },
+  { name: "mobile", width: 375, height: 844, viewportOnly: false },
+];
+
 export interface PageTelemetry {
   url: string;
   title: string;
@@ -61,6 +105,7 @@ export interface PageTelemetry {
   interactiveElements: InteractiveElementHint[];
   elements: Record<string, ElementStyleSample | null>;
   contrastSamples?: ContrastSample[];
+  responsiveChecks?: ResponsiveChecks;
 }
 
 export interface ScreenshotResult {
@@ -531,6 +576,34 @@ export class BrowserSession {
           }
         }
 
+        const horizontalOverflowPx = Math.max(
+          0,
+          Math.round((document.documentElement?.scrollWidth ?? 0) - window.innerWidth)
+        );
+        const h1El = document.querySelector("h1");
+        let h1AboveFold: boolean | null = null;
+        let h1Rect: ResponsiveChecks["h1Rect"] | undefined;
+        if (h1El) {
+          const r = h1El.getBoundingClientRect();
+          h1Rect = {
+            top: Math.round(r.top),
+            bottom: Math.round(r.bottom),
+            height: Math.round(r.height),
+          };
+          h1AboveFold =
+            r.width > 0 &&
+            r.height > 0 &&
+            r.top >= 0 &&
+            r.top < window.innerHeight &&
+            r.bottom <= window.innerHeight * 1.15;
+        }
+        const responsiveChecks: ResponsiveChecks = {
+          horizontalOverflowPx,
+          hasHorizontalOverflow: horizontalOverflowPx > 2,
+          h1AboveFold,
+          ...(h1Rect ? { h1Rect } : {}),
+        };
+
         return {
           url: currentUrl,
           title: document.title || "",
@@ -543,6 +616,7 @@ export class BrowserSession {
           blockingOverlay,
           interactiveElements,
           elements,
+          responsiveChecks,
         };
       },
       { pageUrl, customSelectors: selectors }
@@ -1034,6 +1108,439 @@ export class BrowserSession {
     return await this.captureScreenshot({
       viewportOnly: nav.focusedHash,
     });
+  }
+
+  /** Redimensiona o viewport na mesma sessão e aguarda o layout assentar. */
+  async setViewport(width: number, height: number): Promise<void> {
+    await this.page.setViewportSize(width, height);
+    await this.page.evaluate(() => {
+      window.scrollTo(0, 0);
+      return new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
+    await this.page.waitForTimeout(350);
+  }
+
+  /** Captura múltiplos viewports sequencialmente reutilizando a mesma sessão Stagehand. */
+  async captureMultiViewport(
+    url: string,
+    presets: ViewportCaptureSpec[] = MULTI_VIEWPORT_PRESETS
+  ): Promise<MultiViewportCapture[]> {
+    const list = presets.length > 0 ? presets : MULTI_VIEWPORT_PRESETS;
+    const first = list[0];
+    await this.setViewport(first.width, first.height).catch(() => {});
+
+    const nav = await this.navigate(url, {
+      waitForAssets: true,
+      scroll: true,
+      settleMs: 1200,
+      focusHash: true,
+    });
+
+    const firstShot = await this.captureScreenshot({
+      viewportOnly: nav.focusedHash ? true : first.viewportOnly,
+    });
+
+    const captures: MultiViewportCapture[] = [
+      {
+        name: first.name,
+        width: first.width,
+        height: first.height,
+        viewportOnly: nav.focusedHash ? true : first.viewportOnly,
+        shot: firstShot,
+      },
+    ];
+
+    if (firstShot.telemetry.blockingOverlay) {
+      return captures;
+    }
+
+    for (let i = 1; i < list.length; i++) {
+      const preset = list[i];
+      await this.setViewport(preset.width, preset.height);
+      const shot = await this.captureScreenshot({
+        viewportOnly: preset.viewportOnly,
+      });
+      captures.push({
+        name: preset.name,
+        width: preset.width,
+        height: preset.height,
+        viewportOnly: preset.viewportOnly,
+        shot,
+      });
+    }
+
+    await this.setViewport(first.width, first.height).catch(() => {});
+    return captures;
+  }
+
+  /** Coleta inventário funcional leve (links, botões, formulários e headings visíveis). */
+  async collectFunctionalSnapshot(): Promise<FunctionalSnapshot> {
+    const pageUrl = await this.page.url();
+    return await this.page.evaluate<FunctionalSnapshot, { pageUrl: string; capturedAt: string }>(
+      ({ pageUrl: currentUrl, capturedAt }): FunctionalSnapshot => {
+        const cssEscape = (value: string): string =>
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(value)
+            : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+        const selectorFor = (el: Element): string => {
+          if (el.id) return `#${cssEscape(el.id)}`;
+          const parts: string[] = [];
+          let node: Element | null = el;
+          while (node && node.nodeType === 1 && parts.length < 4) {
+            let part = node.tagName.toLowerCase();
+            if (node.parentElement) {
+              const current = node;
+              const siblings = Array.from(node.parentElement.children).filter(
+                (child) => child.tagName === current.tagName
+              );
+              if (siblings.length > 1) {
+                part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+              }
+            }
+            parts.unshift(part);
+            node = node.parentElement;
+          }
+          return parts.join(" > ");
+        };
+
+        const isVisible = (el: Element): boolean => {
+          const s = window.getComputedStyle(el);
+          if (s.display === "none" || s.visibility === "hidden") return false;
+          const opacity = Number.parseFloat(s.opacity);
+          if (Number.isFinite(opacity) && opacity === 0) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 || rect.height > 0;
+        };
+
+        const cleanText = (value: string | null | undefined, max = 100): string =>
+          (value ?? "").trim().replace(/\s+/g, " ").slice(0, max);
+
+        const links: FunctionalLink[] = [];
+        const seenLinks = new Set<string>();
+        for (const el of Array.from(document.querySelectorAll("a[href]"))) {
+          if (!isVisible(el)) continue;
+          const href = (el.getAttribute("href") ?? "").trim();
+          const text = cleanText(
+            el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent
+          );
+          const key = `${href}|${text.toLowerCase()}`;
+          if (!href || seenLinks.has(key)) continue;
+          seenLinks.add(key);
+          links.push({ href, text });
+        }
+
+        const buttons: FunctionalButton[] = [];
+        const seenButtons = new Set<string>();
+        for (const el of Array.from(
+          document.querySelectorAll(
+            'button, [role="button"], [role="tab"], summary, input[type="submit"], input[type="button"]'
+          )
+        )) {
+          if (!isVisible(el)) continue;
+          const inputEl = el as HTMLInputElement;
+          const text = cleanText(
+            el.getAttribute("aria-label") ||
+              el.getAttribute("title") ||
+              (el.tagName.toLowerCase() === "input" ? inputEl.value : el.textContent)
+          );
+          const selector = selectorFor(el);
+          const key = `${text.toLowerCase()}|${el.getAttribute("type") ?? ""}|${el.getAttribute("role") ?? ""}`;
+          if (seenButtons.has(key)) continue;
+          seenButtons.add(key);
+
+          const entry: FunctionalButton = { text, selector };
+          const type = el.getAttribute("type");
+          const role = el.getAttribute("role");
+          const ariaExpanded = el.getAttribute("aria-expanded");
+          const ariaControls = el.getAttribute("aria-controls");
+          const ariaHasPopup = el.getAttribute("aria-haspopup");
+          if (type) entry.type = type;
+          if (role) entry.role = role;
+          if (ariaExpanded !== null) entry.ariaExpanded = ariaExpanded;
+          if (ariaControls !== null) entry.ariaControls = ariaControls;
+          if (ariaHasPopup !== null) entry.ariaHasPopup = ariaHasPopup;
+          buttons.push(entry);
+        }
+
+        const forms: FunctionalForm[] = [];
+        for (const formEl of Array.from(document.querySelectorAll("form"))) {
+          if (!isVisible(formEl)) continue;
+          const fields = Array.from(
+            formEl.querySelectorAll('input:not([type="hidden"]), textarea, select')
+          ).map((field) => {
+            const id = field.getAttribute("id");
+            const labelEl = id ? document.querySelector(`label[for="${cssEscape(id)}"]`) : null;
+            const type = field.getAttribute("type") ?? undefined;
+            const name = field.getAttribute("name") ?? undefined;
+            const label = cleanText(
+              field.getAttribute("aria-label") ||
+                labelEl?.textContent ||
+                field.getAttribute("placeholder"),
+              60
+            );
+            return {
+              tag: field.tagName.toLowerCase(),
+              ...(type ? { type } : {}),
+              ...(name ? { name } : {}),
+              ...(label ? { label } : {}),
+            };
+          });
+          forms.push({
+            action: (formEl.getAttribute("action") ?? "").trim(),
+            method: (formEl.getAttribute("method") ?? "get").trim().toLowerCase(),
+            fields,
+          });
+        }
+
+        const headings: FunctionalHeading[] = [];
+        const seenHeadings = new Set<string>();
+        for (const h of Array.from(document.querySelectorAll("h1, h2, h3"))) {
+          if (!isVisible(h)) continue;
+          const level = h.tagName.toLowerCase() as "h1" | "h2" | "h3";
+          const text = cleanText(h.textContent, 120);
+          if (!text) continue;
+          const key = `${level}|${text.toLowerCase()}`;
+          if (seenHeadings.has(key)) continue;
+          seenHeadings.add(key);
+          headings.push({ level, text });
+        }
+
+        return {
+          url: currentUrl,
+          capturedAt,
+          title: document.title || "",
+          links,
+          buttons,
+          forms,
+          headings,
+        };
+      },
+      { pageUrl, capturedAt: new Date().toISOString() }
+    );
+  }
+
+  /**
+   * Executa até `maxInteractions` (máx. 5) verificações interativas read-only determinísticas
+   * via DOM, bloqueando submits/ações destrutivas e registrando evidência observável.
+   */
+  async runSafeInteractiveChecks(
+    options: { maxInteractions?: number } = {}
+  ): Promise<InteractionCheckResult[]> {
+    const limit = Math.max(1, Math.min(5, options.maxInteractions ?? 5));
+    const baseUrl = await this.page.url();
+
+    interface Candidate {
+      selector: string;
+      tag: string;
+      role?: string;
+      type?: string;
+      text: string;
+      kind: "toggle" | "tab" | "summary" | "button" | "input";
+    }
+
+    const candidates = await this.page.evaluate<Candidate[]>(() => {
+      const cssEscape = (value: string): string =>
+        typeof CSS !== "undefined" && typeof CSS.escape === "function"
+          ? CSS.escape(value)
+          : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+      const selectorFor = (el: Element): string => {
+        if (el.id) return `#${cssEscape(el.id)}`;
+        const parts: string[] = [];
+        let node: Element | null = el;
+        while (node && node.nodeType === 1 && parts.length < 4) {
+          let part = node.tagName.toLowerCase();
+          if (node.parentElement) {
+            const current = node;
+            const siblings = Array.from(node.parentElement.children).filter(
+              (child) => child.tagName === current.tagName
+            );
+            if (siblings.length > 1) {
+              part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+            }
+          }
+          parts.unshift(part);
+          node = node.parentElement;
+        }
+        return parts.join(" > ");
+      };
+
+      const isVisible = (el: Element): boolean => {
+        const s = window.getComputedStyle(el);
+        if (s.display === "none" || s.visibility === "hidden") return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0;
+      };
+
+      const clean = (s: string | null | undefined): string =>
+        (s ?? "").trim().replace(/\s+/g, " ").slice(0, 60);
+
+      const list: Candidate[] = [];
+      const seen = new Set<Element>();
+      const push = (el: Element, kind: Candidate["kind"]) => {
+        if (seen.has(el) || !isVisible(el)) return;
+        seen.add(el);
+        list.push({
+          selector: selectorFor(el),
+          tag: el.tagName.toLowerCase(),
+          role: el.getAttribute("role") ?? undefined,
+          type: el.getAttribute("type") ?? undefined,
+          text: clean(
+            el.getAttribute("aria-label") ||
+              el.getAttribute("title") ||
+              el.getAttribute("placeholder") ||
+              el.textContent
+          ),
+          kind,
+        });
+      };
+
+      document.querySelectorAll("[aria-expanded], [aria-haspopup]").forEach((el) => push(el, "toggle"));
+      document.querySelectorAll('[role="tab"]').forEach((el) => push(el, "tab"));
+      document.querySelectorAll("summary").forEach((el) => push(el, "summary"));
+      document.querySelectorAll('button, [role="button"]').forEach((el) => push(el, "button"));
+      const firstInput = Array.from(
+        document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), textarea')
+      ).find((el) => isVisible(el));
+      if (firstInput) push(firstInput, "input");
+
+      return list;
+    });
+
+    const results: InteractionCheckResult[] = [];
+    let executed = 0;
+
+    for (const candidate of candidates) {
+      if (executed >= limit) break;
+      if (
+        candidate.kind !== "input" &&
+        !isSafeInteractiveCandidate({
+          text: candidate.text,
+          type: candidate.type,
+          baseUrl,
+        })
+      ) {
+        results.push({
+          target: candidate.text || candidate.selector,
+          action: candidate.kind,
+          engine: "dom",
+          status: "SKIPPED",
+          evidence: "Bloqueado pela guarda read-only (submit ou ação potencialmente destrutiva).",
+        });
+        continue;
+      }
+
+      executed++;
+      const label = candidate.text || candidate.selector;
+
+      if (candidate.kind === "input") {
+        const focused = await this.page
+          .evaluate<boolean, string>((sel) => {
+            const el = document.querySelector(sel) as HTMLElement | null;
+            if (!el) return false;
+            el.focus();
+            return document.activeElement === el;
+          }, candidate.selector)
+          .catch(() => false);
+        results.push({
+          target: label,
+          action: "focus",
+          engine: "dom",
+          status: focused ? "PASS" : "BROKEN",
+          evidence: focused
+            ? "Campo recebeu foco corretamente (sem submit)."
+            : "Não foi possível focar o campo.",
+        });
+        continue;
+      }
+
+      const outcome = await this.page
+        .evaluate<
+          { clicked: boolean; changed: boolean; evidence: string },
+          { selector: string; kind: Candidate["kind"] }
+        >(
+          async ({ selector, kind }) => {
+            const el = document.querySelector(selector) as HTMLElement | null;
+            if (!el) return { clicked: false, changed: false, evidence: "Elemento não encontrado." };
+
+            const snap = () => ({
+              hash: window.location.hash,
+              ariaExpanded: el.getAttribute("aria-expanded"),
+              ariaSelected: el.getAttribute("aria-selected"),
+              detailsOpen: el.closest("details")?.open ?? null,
+              openDialogs: document.querySelectorAll("dialog[open], [role='dialog']:not([hidden])").length,
+              textLen: (document.body?.innerText ?? "").length,
+            });
+
+            const before = snap();
+            el.click();
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            const after = snap();
+
+            const changes: string[] = [];
+            if (before.ariaExpanded !== after.ariaExpanded) {
+              changes.push(`aria-expanded: ${before.ariaExpanded} → ${after.ariaExpanded}`);
+            }
+            if (before.ariaSelected !== after.ariaSelected) {
+              changes.push(`aria-selected: ${before.ariaSelected} → ${after.ariaSelected}`);
+            }
+            if (before.detailsOpen !== after.detailsOpen) {
+              changes.push(`details.open: ${before.detailsOpen} → ${after.detailsOpen}`);
+            }
+            if (before.openDialogs !== after.openDialogs) {
+              changes.push(`dialogs: ${before.openDialogs} → ${after.openDialogs}`);
+            }
+            if (before.hash !== after.hash) {
+              changes.push(`hash: ${before.hash || "(vazio)"} → ${after.hash || "(vazio)"}`);
+            }
+            if (before.textLen !== after.textLen) {
+              changes.push(`texto visível alterado (${before.textLen} → ${after.textLen} chars)`);
+            }
+
+            // Restaurar toggle/details ao estado inicial para manter sessão limpa
+            if (
+              (kind === "summary" && before.detailsOpen !== after.detailsOpen) ||
+              (kind === "toggle" && before.ariaExpanded !== after.ariaExpanded)
+            ) {
+              el.click();
+              await new Promise((resolve) => setTimeout(resolve, 80));
+            }
+
+            return {
+              clicked: true,
+              changed: changes.length > 0,
+              evidence:
+                changes.length > 0
+                  ? changes.join("; ")
+                  : "Clique executado sem mudança de estado observável.",
+            };
+          },
+          { selector: candidate.selector, kind: candidate.kind }
+        )
+        .catch((err: unknown) => ({
+          clicked: false,
+          changed: false,
+          evidence: err instanceof Error ? err.message : String(err),
+        }));
+
+      const requiresChange =
+        candidate.kind === "toggle" || candidate.kind === "tab" || candidate.kind === "summary";
+      const status: InteractionCheckResult["status"] =
+        !outcome.clicked || (requiresChange && !outcome.changed) ? "BROKEN" : "PASS";
+
+      results.push({
+        target: label,
+        action: `click (${candidate.kind})`,
+        engine: "dom",
+        status,
+        evidence: outcome.evidence,
+      });
+    }
+
+    return results;
   }
 
   async close(): Promise<void> {
