@@ -18,7 +18,7 @@ export function loadEnv(): void {
   }
 
   // 1. Standard cwd attempt
-  dotenv.config();
+  dotenv.config({ quiet: true });
   if (hasApiKey()) {
     return;
   }
@@ -34,7 +34,7 @@ export function loadEnv(): void {
         for (const envFile of [".env.local", ".env"]) {
           const envPath = path.join(dir, envFile);
           if (fs.existsSync(envPath)) {
-            dotenv.config({ path: envPath });
+            dotenv.config({ path: envPath, quiet: true });
             if (hasApiKey()) {
               return;
             }

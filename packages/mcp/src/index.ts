@@ -218,7 +218,7 @@ server.tool(
     let code = shader.code;
     if (defaultAmount !== undefined) {
       // Modifica o default dinamicamente no código retornado se o agente solicitar
-      code = code.replace(/amount = 0\.05/g, `amount = ${defaultAmount}`);
+      code = code.replace(/(amount\s*=\s*)-?\d+(?:\.\d+)?/g, `$1${defaultAmount}`);
     }
 
     return {

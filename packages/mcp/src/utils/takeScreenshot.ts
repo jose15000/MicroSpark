@@ -5,6 +5,8 @@ export type {
   AnimationTelemetry,
   BrowserSessionOptions,
   CaptureScreenshotOptions,
+  ContrastRole,
+  ContrastSample,
   ElementStyleSample,
   InteractiveElementHint,
   NavigateOptions,

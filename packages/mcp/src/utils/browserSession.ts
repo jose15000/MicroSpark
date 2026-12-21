@@ -1,5 +1,12 @@
 import { localBrowser, Stagehand, type Page } from "@browserbasehq/stagehand";
 import { getStagehandModelConfig } from "./model.js";
+import {
+  buildContrastSample,
+  type ContrastRole,
+  type ContrastSample,
+} from "./contrast.js";
+
+export type { ContrastRole, ContrastSample };
 
 export interface ElementStyleSample {
   selector: string;
@@ -53,6 +60,7 @@ export interface PageTelemetry {
   blockingOverlay: BlockingOverlayInfo | null;
   interactiveElements: InteractiveElementHint[];
   elements: Record<string, ElementStyleSample | null>;
+  contrastSamples?: ContrastSample[];
 }
 
 export interface ScreenshotResult {
@@ -129,9 +137,11 @@ const MAX_CSS_HEIGHT = 22000;
 
 export function normalizeUrl(url: string): string {
   const trimmed = url.trim();
-  return trimmed.startsWith("http://") || trimmed.startsWith("https://")
-    ? trimmed
-    : `https://${trimmed}`;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::|\/|$)/i.test(trimmed);
+  return `${isLocalHost ? "http" : "https"}://${trimmed}`;
 }
 
 function isNetworkError(msg: string): boolean {
@@ -685,6 +695,279 @@ export class BrowserSession {
     );
   }
 
+  async measurePixelContrast(maxElements = 8): Promise<ContrastSample[]> {
+    interface ContrastTarget {
+      idx: number;
+      selector: string;
+      tag: string;
+      role: ContrastRole;
+      textSample: string;
+      fgColor: string;
+      fontSize: string;
+      fontWeight: string;
+      rect: { x: number; y: number; width: number; height: number };
+    }
+
+    const targets = await this.page.evaluate<ContrastTarget[], { maxElements: number }>(
+      ({ maxElements: limit }): ContrastTarget[] => {
+        const cssEscape = (value: string): string =>
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(value)
+            : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+
+        const selectorFor = (el: Element): string => {
+          if (el.id) return `#${cssEscape(el.id)}`;
+          const parts: string[] = [];
+          let node: Element | null = el;
+          while (node && node.nodeType === 1 && parts.length < 4) {
+            let part = node.tagName.toLowerCase();
+            if (node.parentElement) {
+              const current = node;
+              const siblings = Array.from(node.parentElement.children).filter(
+                (child) => child.tagName === current.tagName
+              );
+              if (siblings.length > 1) {
+                part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
+              }
+            }
+            parts.unshift(part);
+            node = node.parentElement;
+          }
+          return parts.join(" > ");
+        };
+
+        const getClippedTextRect = (
+          el: HTMLElement
+        ): { x: number; y: number; width: number; height: number } | null => {
+          let rect: DOMRect | null = null;
+          try {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let minX = Infinity;
+            let minY = Infinity;
+            let maxX = -Infinity;
+            let maxY = -Infinity;
+            let found = false;
+            let textNode = walker.nextNode();
+            while (textNode) {
+              if ((textNode.textContent ?? "").trim().length > 0) {
+                const range = document.createRange();
+                range.selectNodeContents(textNode);
+                const r = range.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) {
+                  minX = Math.min(minX, r.left);
+                  minY = Math.min(minY, r.top);
+                  maxX = Math.max(maxX, r.right);
+                  maxY = Math.max(maxY, r.bottom);
+                  found = true;
+                }
+              }
+              textNode = walker.nextNode();
+            }
+            if (found) {
+              rect = new DOMRect(minX, minY, maxX - minX, maxY - minY);
+            }
+          } catch {
+            rect = null;
+          }
+
+          const fallback = rect ?? el.getBoundingClientRect();
+          const left = Math.max(0, fallback.left);
+          const top = Math.max(0, fallback.top);
+          const right = Math.min(window.innerWidth, fallback.right);
+          const bottom = Math.min(window.innerHeight, fallback.bottom);
+          const width = right - left;
+          const height = bottom - top;
+          if (width < 8 || height < 8) return null;
+          return { x: left, y: top, width, height };
+        };
+
+        const buckets: Array<{
+          selector: string;
+          max: number;
+          role: (el: HTMLElement) => ContrastRole;
+        }> = [
+          { selector: "h1, h2, h3", max: 3, role: () => "heading" },
+          {
+            selector: 'main a[href], main button, header a[href], header button, [role="button"]',
+            max: 3,
+            role: (el) =>
+              el.tagName.toLowerCase() === "button" || el.getAttribute("role") === "button"
+                ? "cta"
+                : "link",
+          },
+          { selector: "main p, article p, section p, p", max: 2, role: () => "body" },
+        ];
+
+        const seen = new Set<Element>();
+        const selected: ContrastTarget[] = [];
+
+        for (const bucket of buckets) {
+          let count = 0;
+          const nodes = Array.from(document.querySelectorAll(bucket.selector));
+          for (const node of nodes) {
+            if (count >= bucket.max || selected.length >= limit) break;
+            if (seen.has(node)) continue;
+            const el = node as HTMLElement;
+            const s = window.getComputedStyle(el);
+            if (s.display === "none" || s.visibility === "hidden") continue;
+            const opacity = Number.parseFloat(s.opacity);
+            if (Number.isFinite(opacity) && opacity <= 0.1) continue;
+            const text = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
+            if (!text) continue;
+            const rect = getClippedTextRect(el);
+            if (!rect) continue;
+
+            const idx = selected.length;
+            el.setAttribute("data-microspark-contrast-id", String(idx));
+            seen.add(el);
+            selected.push({
+              idx,
+              selector: selectorFor(el),
+              tag: el.tagName.toLowerCase(),
+              role: bucket.role(el),
+              textSample: text,
+              fgColor: s.color,
+              fontSize: s.fontSize,
+              fontWeight: s.fontWeight,
+              rect,
+            });
+            count++;
+          }
+        }
+
+        return selected;
+      },
+      { maxElements }
+    );
+
+    if (targets.length === 0) return [];
+
+    let pngBase64: string;
+    try {
+      await this.page.evaluate(() => {
+        const existing = document.getElementById("__microspark_pixel_behind__");
+        if (existing) existing.remove();
+        const style = document.createElement("style");
+        style.id = "__microspark_pixel_behind__";
+        style.textContent = `
+          [data-microspark-contrast-id], [data-microspark-contrast-id] * {
+            color: transparent !important;
+            -webkit-text-fill-color: transparent !important;
+            text-shadow: none !important;
+            -webkit-text-stroke-color: transparent !important;
+            caret-color: transparent !important;
+          }
+        `;
+        document.head.appendChild(style);
+        return new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => resolve());
+          });
+        });
+      });
+
+      const pngBuffer = await this.page.screenshot({
+        type: "png",
+        fullPage: false,
+        scale: "css",
+      });
+      pngBase64 = Buffer.from(pngBuffer).toString("base64");
+    } finally {
+      await this.page
+        .evaluate(() => {
+          const style = document.getElementById("__microspark_pixel_behind__");
+          if (style) style.remove();
+          document
+            .querySelectorAll("[data-microspark-contrast-id]")
+            .forEach((el) => el.removeAttribute("data-microspark-contrast-id"));
+          return new Promise<void>((resolve) => {
+            requestAnimationFrame(() => resolve());
+          });
+        })
+        .catch(() => {});
+    }
+
+    const pixelSamplesByIdx = await this.page.evaluate<
+      Array<{ idx: number; pixels: Array<[number, number, number]> }>,
+      {
+        pngBase64: string;
+        rects: Array<{
+          idx: number;
+          rect: { x: number; y: number; width: number; height: number };
+        }>;
+      }
+    >(
+      async ({ pngBase64: encoded, rects }) => {
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const blob = new Blob([bytes], { type: "image/png" });
+        const bitmap = await createImageBitmap(blob);
+
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return [];
+          ctx.drawImage(bitmap, 0, 0);
+
+          const sx = bitmap.width / (window.innerWidth || bitmap.width);
+          const sy = bitmap.height / (window.innerHeight || bitmap.height);
+          const maxSamplesPerRect = 256;
+
+          return rects.map(({ idx, rect }) => {
+            const x = Math.max(0, Math.floor(rect.x * sx));
+            const y = Math.max(0, Math.floor(rect.y * sy));
+            const w = Math.max(1, Math.min(bitmap.width - x, Math.ceil(rect.width * sx)));
+            const h = Math.max(1, Math.min(bitmap.height - y, Math.ceil(rect.height * sy)));
+
+            const data = ctx.getImageData(x, y, w, h).data;
+            const totalPixels = w * h;
+            const stride = Math.max(1, Math.floor(totalPixels / maxSamplesPerRect));
+            const pixels: Array<[number, number, number]> = [];
+            for (let p = 0; p < totalPixels && pixels.length < maxSamplesPerRect; p += stride) {
+              const offset = p * 4;
+              pixels.push([data[offset], data[offset + 1], data[offset + 2]]);
+            }
+            return { idx, pixels };
+          });
+        } finally {
+          bitmap.close();
+        }
+      },
+      {
+        pngBase64,
+        rects: targets.map((t) => ({ idx: t.idx, rect: t.rect })),
+      }
+    );
+
+    const sampleMap = new Map<number, Array<[number, number, number]>>(
+      pixelSamplesByIdx.map((entry) => [entry.idx, entry.pixels])
+    );
+
+    const results: ContrastSample[] = [];
+    for (const target of targets) {
+      const bgSamples = sampleMap.get(target.idx);
+      if (!bgSamples) continue;
+      const built = buildContrastSample({
+        selector: target.selector,
+        tag: target.tag,
+        role: target.role,
+        textSample: target.textSample,
+        fgColor: target.fgColor,
+        fontSize: target.fontSize,
+        fontWeight: target.fontWeight,
+        bgSamples,
+      });
+      if (built) results.push(built);
+    }
+
+    return results;
+  }
+
   async captureScreenshot(options: CaptureScreenshotOptions = {}): Promise<ScreenshotResult> {
     const viewportOnly = options.viewportOnly ?? false;
     const telemetry = await this.collectTelemetry();
@@ -729,6 +1012,10 @@ export class BrowserSession {
       });
     }
 
+    if (!telemetry.blockingOverlay) {
+      telemetry.contrastSamples = await this.measurePixelContrast().catch(() => []);
+    }
+
     return {
       base64: Buffer.from(screenshotBuffer).toString("base64"),
       mimeType: "image/jpeg",
@@ -762,10 +1049,35 @@ export class BrowserSession {
 }
 
 export function compactTelemetryForPrompt(telemetry: PageTelemetry) {
+  const { contrastSamples, ...rest } = telemetry;
+  const gradeOrder: Record<ContrastSample["wcag"], number> = {
+    FAIL: 0,
+    AA: 1,
+    AAA: 2,
+  };
+  const sortedSamples = (contrastSamples ?? [])
+    .slice()
+    .sort((a, b) => gradeOrder[a.wcag] - gradeOrder[b.wcag] || a.contrastRatio - b.contrastRatio);
+
   return {
-    ...telemetry,
+    ...rest,
     interactiveElements: telemetry.interactiveElements.slice(0, 4),
     totalInteractiveElements: telemetry.interactiveElements.length,
+    ...(sortedSamples.length > 0
+      ? {
+          realContrast: sortedSamples.slice(0, 6).map((c) => ({
+            selector: c.selector,
+            role: c.role,
+            text: c.textSample,
+            fg: c.fgColor,
+            bg: c.bgHex,
+            ratio: c.contrastRatio,
+            wcag: c.wcag,
+            large: c.isLargeText,
+            ...(c.bgVariance && c.bgVariance >= 0.08 ? { bgVariance: c.bgVariance } : {}),
+          })),
+        }
+      : {}),
   };
 }
 
