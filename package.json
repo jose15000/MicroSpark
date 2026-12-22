@@ -11,11 +11,11 @@
     "clean": "turbo run clean && rm -rf node_modules"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.2",
     "tsx": "^4.23.13",
     "turbo": "^2.4.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "@browserbasehq/stagehand": "^4.5.0"
   },
   "dependencies": {
     "@langchain/core": "^1.2.14",

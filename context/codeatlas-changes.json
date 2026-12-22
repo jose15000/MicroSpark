@@ -1,0 +1,358 @@
+{
+  "nodes": [
+    {
+      "graphType": "Code",
+      "id": "b8cc4a34-3f68-4ce4-bddb-06dcb1f04b50",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/index.ts",
+        "agentThought": "decision",
+        "description": "Exposta tool independente references (Closes #4), integração com Stagehand v4/modo mobile (4b0807b) e parâmetro opcional focus em references (dc3c508).",
+        "timestamp": "2026-12-21T02:36:35.348Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "7583088f-a588-4e3d-8c1b-105ea79b1c47",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "decision",
+        "description": "Criado gerenciador de sessão interativa com Stagehand v4, modo mobile (4b0807b) e detecção de overlays bloqueantes como preloaders/modais (c10ec38, #13).",
+        "timestamp": "2026-12-21T02:36:35.351Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "6f958923-f06a-4028-85c0-8b5789d7499e",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/designAgency.ts",
+        "agentThought": "decision",
+        "description": "Refatorada agência de auditoria visual para separar de references (d17a733), integrar captura interativa Stagehand v4 (4b0807b) e suportar veredito RECAPTURE contra overlays bloqueantes (c10ec38, #13).",
+        "timestamp": "2026-12-21T02:36:35.355Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "dc83ef2d-227a-4307-aacd-d72184f130da",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/referenceAgency.ts",
+        "agentThought": "decision",
+        "description": "Criada agência dedicada para análise de referências (d17a733), migrada para Stagehand v4 (4b0807b) e atualizada com parâmetro opcional focus (dc3c508).",
+        "timestamp": "2026-12-21T02:36:35.359Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "66000b2b-6c86-4ff2-ae6d-fbb382798fee",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/screenshotTool.ts",
+        "agentThought": "fix",
+        "description": "Criada tool de captura para agentes (d17a733), corrigido repasse direto da imagem ao agente multimodal (b8c1619) e adaptada para sessões Stagehand v4 (4b0807b).",
+        "timestamp": "2026-12-21T02:36:35.363Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "e89e1074-f876-4bde-8e11-c7c1ee6828b5",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/model.ts",
+        "agentThought": "decision",
+        "description": "Centralizada configuração de modelos multimodais (d17a733) e adicionado suporte a NVIDIA NIM além de Groq/OpenAI para contornar limites de ITPM em auditorias (4b0807b).",
+        "timestamp": "2026-12-21T02:36:35.366Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "d54d72ab-f740-43e2-8a2a-ca40c2a1ba6a",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Separados prompts de auditoria e referências (d17a733), adaptados para navegação interativa Stagehand v4 (4b0807b) e adicionadas instruções do veredito RECAPTURE (c10ec38, #13).",
+        "timestamp": "2026-12-21T02:36:35.369Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "d94e7e12-655f-4c3d-b254-3a7885115649",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Removidos prompts não utilizados DEV_SYSTEM_PROMPT e SUPERVISOR_SYSTEM_PROMPT após fechamento da issue #2 (mantendo apenas agente avaliador único).",
+        "timestamp": "2026-12-21T02:47:32.029Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "8e087ea6-2af4-4a67-84d2-aff3bfd08638",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/env.ts",
+        "agentThought": "fix",
+        "description": "Adicionado quiet: true em todas as chamadas dotenv.config(...) para evitar poluição do stdout no transporte stdio do MCP (Issue #8).",
+        "timestamp": "2026-12-21T02:58:04.028Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "157c1120-2efa-4b89-8cab-564490529417",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/registry/index.ts",
+        "agentThought": "fix",
+        "description": "Adicionado 'three' em dependencies e substituído Map manual por new Uniform(...) no FilmGrainEffect (Issue #7).",
+        "timestamp": "2026-12-21T02:58:04.037Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "718792c1-2d80-4f15-aa3a-56a91c9bc8c7",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/index.ts",
+        "agentThought": "fix",
+        "description": "Atualizada regex de defaultAmount em generate_shader_component para não depender do valor literal 0.05 (Issue #7).",
+        "timestamp": "2026-12-21T02:58:04.044Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "59ff466a-aedc-4953-84be-76d7de48d7e3",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "fix",
+        "description": "Corrigido normalizeUrl para usar http:// em localhost, 127.0.0.1, 0.0.0.0 e [::1] sem protocolo explícito (Issue #5).",
+        "timestamp": "2026-12-21T02:58:04.051Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "16b0bbdd-f027-4266-8087-5d14e0a72bc5",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/contrast.ts",
+        "agentThought": "decision",
+        "description": "Criado módulo puro de cálculo de contraste WCAG 2.1 (parseCssColor, relativeLuminance, compositeForeground, mediana e variância p90-p10) para Issue #12.",
+        "timestamp": "2026-12-21T03:18:34.822Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "1c22f19c-a045-4af9-a2fc-58194c5b74bb",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "decision",
+        "description": "Implementado measurePixelContrast() (pixelBehind), integrado em captureScreenshot() sem overlay bloqueante e exposto como realContrast compacto em compactTelemetryForPrompt() (Issue #12).",
+        "timestamp": "2026-12-21T03:18:34.829Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "9b13076f-b813-46f0-808b-31c90ea5902b",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/takeScreenshot.ts",
+        "agentThought": "decision",
+        "description": "Re-exportados tipos ContrastRole e ContrastSample a partir de browserSession.ts (Issue #12).",
+        "timestamp": "2026-12-21T03:18:34.834Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "422cfde6-cb50-41ed-9093-b08ad6160968",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Documentado uso obrigatório de DOM_TELEMETRY.realContrast no grounding do Design Director (Issue #12).",
+        "timestamp": "2026-12-21T03:18:34.839Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "12cf50fb-c6b7-497f-bf01-7f086dcfe2b4",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/functionalSnapshot.ts",
+        "agentThought": "decision",
+        "description": "Criado módulo puro de inventário funcional, normalização same-origin, diff com expectedChanges, guarda read-only e formatação de relatório (Issue #15).",
+        "timestamp": "2026-12-21T05:47:12.732Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "f8b2b36e-67e7-49b5-90e6-907f7102a3f0",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/qaAgency.ts",
+        "agentThought": "decision",
+        "description": "Criada qaAgency.ts com persona MicroSpark QA Tester (baseline sem LLM, verify com Stagehand read-only máx. 5 ações e fallback determinístico) (Issue #15).",
+        "timestamp": "2026-12-21T05:47:12.747Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "d4620042-5e98-463c-a50b-4d7eb82179a9",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "decision",
+        "description": "Adicionados ResponsiveChecks, setViewport(), captureMultiViewport() (#14), collectFunctionalSnapshot() e runSafeInteractiveChecks() (#15) em BrowserSession.",
+        "timestamp": "2026-12-21T05:47:12.764Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "f81b0816-d6bf-4931-9c58-f4083fecb24b",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/designAgency.ts",
+        "agentThought": "decision",
+        "description": "Integrado modo multi-viewport ('all' default, 1440/1280/375) e injeção opcional de FUNCTIONAL_INTEGRITY_DIFF na agência de design (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.774Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "a30b7c6c-6ce0-473d-987b-fff03237f638",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Adicionado QA_TESTER_SYSTEM_PROMPT e atualizadas instruções de MULTI_VIEWPORT_TELEMETRY e FUNCTIONAL_INTEGRITY_DIFF no Design Director (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.784Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "1c39014c-9508-4df4-a4dd-45caca1dee02",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/index.ts",
+        "agentThought": "decision",
+        "description": "Estendida tool audit (device='all', snapshots opcionais) e registrada nova tool verify_integrity (#14 e #15).",
+        "timestamp": "2026-12-21T05:47:12.797Z"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "b8cc4a34-3f68-4ce4-bddb-06dcb1f04b50",
+      "to": "packages/mcp/src/index.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "7583088f-a588-4e3d-8c1b-105ea79b1c47",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "6f958923-f06a-4028-85c0-8b5789d7499e",
+      "to": "packages/mcp/src/utils/designAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "dc83ef2d-227a-4307-aacd-d72184f130da",
+      "to": "packages/mcp/src/utils/referenceAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "66000b2b-6c86-4ff2-ae6d-fbb382798fee",
+      "to": "packages/mcp/src/utils/screenshotTool.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "e89e1074-f876-4bde-8e11-c7c1ee6828b5",
+      "to": "packages/mcp/src/utils/model.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "d54d72ab-f740-43e2-8a2a-ca40c2a1ba6a",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "d94e7e12-655f-4c3d-b254-3a7885115649",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "8e087ea6-2af4-4a67-84d2-aff3bfd08638",
+      "to": "packages/mcp/src/utils/env.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "157c1120-2efa-4b89-8cab-564490529417",
+      "to": "packages/mcp/src/registry/index.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "718792c1-2d80-4f15-aa3a-56a91c9bc8c7",
+      "to": "packages/mcp/src/index.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "59ff466a-aedc-4953-84be-76d7de48d7e3",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "16b0bbdd-f027-4266-8087-5d14e0a72bc5",
+      "to": "packages/mcp/src/utils/contrast.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "1c22f19c-a045-4af9-a2fc-58194c5b74bb",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "9b13076f-b813-46f0-808b-31c90ea5902b",
+      "to": "packages/mcp/src/utils/takeScreenshot.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "422cfde6-cb50-41ed-9093-b08ad6160968",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "12cf50fb-c6b7-497f-bf01-7f086dcfe2b4",
+      "to": "packages/mcp/src/utils/functionalSnapshot.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "f8b2b36e-67e7-49b5-90e6-907f7102a3f0",
+      "to": "packages/mcp/src/utils/qaAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "d4620042-5e98-463c-a50b-4d7eb82179a9",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "f81b0816-d6bf-4931-9c58-f4083fecb24b",
+      "to": "packages/mcp/src/utils/designAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "a30b7c6c-6ce0-473d-987b-fff03237f638",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "1c39014c-9508-4df4-a4dd-45caca1dee02",
+      "to": "packages/mcp/src/index.ts",
+      "type": "MODIFIES"
+    }
+  ]
+}

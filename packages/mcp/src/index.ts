@@ -10,7 +10,13 @@ import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { shadersRegistry } from "./registry/index.js";
 import { startAgency } from "./utils/designAgency.js";
 import { analyzeReference } from "./utils/referenceAgency.js";
-import { saveScreenshot } from "./utils/saveScreenshot.js";
+import { verifyFunctionalIntegrity } from "./utils/qaAgency.js";
+import { browserSessionManager } from "./utils/browserSessionManager.js";
+import {
+  BROWSER_TOOL_DESCRIPTION,
+  browserToolSchema,
+  executeBrowserAction,
+} from "./utils/browserTool.js";
 import { loadEnv } from "./utils/env.js";
 
 loadEnv();
@@ -111,22 +117,116 @@ server.resource(
 
 // Tools
 server.tool(
+  "browser",
+  BROWSER_TOOL_DESCRIPTION,
+  browserToolSchema,
+  async (args) => {
+    try {
+      const content = await executeBrowserAction(args);
+      return { content };
+    } catch (error: unknown) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: `Erro na tool browser (${args.action}): ${error instanceof Error ? error.message : String(error)}`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+server.tool(
   "audit",
-  "Tira um screenshot do site e gera as diretrizes e instruções do MicroSpark Design Analyst para revisar criticamente a implementação de front-end contra clichês de IA e direcionar melhorias estéticas.",
+  "Executa uma auditoria visual single-shot (sem loop de agente no modelo gratuito) baseada no Manifesto MicroSpark (DESIGN.md). Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
   {
     url: z
       .string()
-      .default("http://localhost:3000")
-      .describe("URL da página a ser capturada e auditada."),
+      .optional()
+      .describe("URL da página a auditar (obrigatório se `sessionId` não for informado)."),
+    sessionId: z
+      .string()
+      .optional()
+      .describe("ID da sessão aberta via tool `browser` com capturas e `interactionLog`."),
+    captureIds: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: IDs específicos de capturas da sessão (máx. 4 enviadas ao juiz)."),
+    findings: z
+      .string()
+      .optional()
+      .describe("Opcional: resumo das interações, estados e observações coletadas pelo modelo principal."),
+    closeSession: z
+      .boolean()
+      .optional()
+      .describe("Opcional: se true, encerra a sessão `browser` após ler as evidências."),
+    referencePath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho para um REFERENCE.md usado como referência visual do projeto."),
+    intent: z
+      .string()
+      .optional()
+      .describe("Opcional: breve descrição da identidade/objetivo do site para evitar sugestões que descaracterizem a marca."),
+    screenshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho onde salvar o(s) screenshot(s) enviado(s) ao juiz."),
+    device: z
+      .enum(["desktop", "mobile", "all"])
+      .optional()
+      .default("all")
+      .describe(
+        "Viewport no modo fallback por `url`: 'all' (1440x900 + dobra 1280x800 + mobile 375x844), 'desktop' (1440x900) ou 'mobile' (375x844)."
+      ),
+    saveSnapshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho JSON para salvar o inventário funcional atual (baseline antes de um redesign)."),
+    compareSnapshotPath: z
+      .string()
+      .optional()
+      .describe("Opcional: caminho JSON de um baseline anterior para injetar FUNCTIONAL_INTEGRITY_DIFF na auditoria."),
+    expectedChanges: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: termos de itens removidos intencionalmente para não gerar alerta de remoção."),
   },
-  async ({ url }) => {
+  async ({
+    url,
+    sessionId,
+    captureIds,
+    findings,
+    closeSession,
+    referencePath,
+    intent,
+    screenshotPath,
+    device,
+    saveSnapshotPath,
+    compareSnapshotPath,
+    expectedChanges,
+  }) => {
     try {
-      const agent = await startAgency(url);
+      const report = await startAgency(url, {
+        sessionId,
+        captureIds,
+        findings,
+        closeSession,
+        referencePath,
+        intent,
+        screenshotPath,
+        device,
+        saveSnapshotPath,
+        compareSnapshotPath,
+        expectedChanges,
+      });
       return {
         content: [
           {
             type: "text" as const,
-            text: typeof agent === "string" ? agent : JSON.stringify(agent, null, 2),
+            text: typeof report === "string" ? report : JSON.stringify(report, null, 2),
           },
         ],
       };
@@ -146,22 +246,121 @@ server.tool(
 
 
 server.tool(
-  "references",
-  "Tira um screenshot de um site de referência e o envia ao agente designer, que retorna um REFERENCE.md preenchido com as características de design identificadas.",
+  "verify_integrity",
+  "Valida integridade funcional antes/depois de redesigns em modo single-shot (persona MicroSpark QA Tester, sem runner determinístico): em 'baseline' salva inventário funcional JSON; em 'verify' envia diff + `interactionLog` + `findings` (da sessão `browser`) em 1 chamada única para o juiz QA.",
   {
-    url: z.string().describe("URL do site de referência."),
+    url: z
+      .string()
+      .optional()
+      .describe("URL da página a verificar (obrigatório se `sessionId` não for informado)."),
+    sessionId: z
+      .string()
+      .optional()
+      .describe("ID da sessão aberta via tool `browser` após explorar os controles com `readOnly: true`."),
+    captureIds: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: até 2 IDs de capturas da sessão como evidência visual de estado."),
+    findings: z
+      .string()
+      .optional()
+      .describe("Opcional: resumo das verificações interativas executadas pelo modelo principal."),
+    closeSession: z
+      .boolean()
+      .optional()
+      .describe("Opcional: se true, encerra a sessão `browser` após ler as evidências."),
+    mode: z
+      .enum(["baseline", "verify"])
+      .optional()
+      .default("verify")
+      .describe("'baseline' salva o inventário funcional em JSON; 'verify' compara e envia ao juiz QA."),
+    snapshotPath: z
+      .string()
+      .optional()
+      .describe("Caminho do arquivo JSON de baseline (obrigatório em 'baseline'; opcional em 'verify')."),
+    expectedChanges: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: termos de remoções intencionais justificadas no redesign."),
+  },
+  async ({
+    url,
+    sessionId,
+    captureIds,
+    findings,
+    closeSession,
+    mode,
+    snapshotPath,
+    expectedChanges,
+  }) => {
+    try {
+      const report = await verifyFunctionalIntegrity(url, {
+        sessionId,
+        captureIds,
+        findings,
+        closeSession,
+        mode,
+        snapshotPath,
+        expectedChanges,
+      });
+      return { content: [{ type: "text" as const, text: report }] };
+    } catch (error: unknown) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: `Erro ao verificar integridade funcional: ${error instanceof Error ? error.message : String(error)}`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+server.tool(
+  "references",
+  "Analisa um site de referência em modo single-shot e retorna um REFERENCE.md preenchido. Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
+  {
+    url: z
+      .string()
+      .optional()
+      .describe("URL do site de referência (obrigatório se `sessionId` não for informado)."),
+    sessionId: z
+      .string()
+      .optional()
+      .describe("ID da sessão aberta via tool `browser` com capturas e `interactionLog`."),
+    captureIds: z
+      .array(z.string())
+      .optional()
+      .describe("Opcional: IDs específicos de capturas da sessão (máx. 4 enviadas ao juiz)."),
+    findings: z
+      .string()
+      .optional()
+      .describe("Opcional: observações de layout, movimento e interação coletadas pelo modelo principal."),
+    closeSession: z
+      .boolean()
+      .optional()
+      .describe("Opcional: se true, encerra a sessão `browser` após ler as evidências."),
     screenshotPath: z
       .string()
       .optional()
-      .describe("Opcional: caminho onde salvar o screenshot capturado."),
+      .describe("Opcional: caminho onde salvar o(s) screenshot(s) capturado(s)."),
+    focus: z
+      .string()
+      .optional()
+      .describe("Opcional: seção, interação ou detalhe específico que o juiz deve priorizar no REFERENCE.md."),
   },
-  async ({ url, screenshotPath }) => {
+  async ({ url, sessionId, captureIds, findings, closeSession, screenshotPath, focus }) => {
     try {
-      const shot = await takeScreenshot(url);
-      if (!shot) throw new Error(`Não foi possível capturar ${url}.`);
-      if (screenshotPath) await saveScreenshot(shot, screenshotPath);
-
-      const referenceMd = await analyzeReference(url, shot);
+      const referenceMd = await analyzeReference(url, {
+        sessionId,
+        captureIds,
+        findings,
+        closeSession,
+        screenshotPath,
+        focus,
+      });
       return { content: [{ type: "text" as const, text: referenceMd }] };
     } catch (error: unknown) {
       return {
@@ -197,7 +396,7 @@ server.tool(
     let code = shader.code;
     if (defaultAmount !== undefined) {
       // Modifica o default dinamicamente no código retornado se o agente solicitar
-      code = code.replace(/amount = 0\.05/g, `amount = ${defaultAmount}`);
+      code = code.replace(/(amount\s*=\s*)-?\d+(?:\.\d+)?/g, `$1${defaultAmount}`);
     }
 
     return {
@@ -210,6 +409,9 @@ export {
   server,
   takeScreenshot,
   shadersRegistry,
+  verifyFunctionalIntegrity,
+  browserSessionManager,
+  executeBrowserAction,
 };
 
 export {
