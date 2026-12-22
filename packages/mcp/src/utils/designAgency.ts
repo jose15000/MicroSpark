@@ -1,8 +1,16 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { buildDesignerSystemPrompt } from "./prompts.js";
-import { invokeJudgeModel, type JudgeMessageContent } from "./model.js";
+import {
+  invokeJudgeWithTools,
+  type JudgeMessageContent,
+  type JudgeToolDefinition,
+} from "./model.js";
+import {
+  formatAuditSkillsCatalog,
+  listAuditSkills,
+  loadAuditSkillContent,
+} from "./auditSkills.js";
 import {
   BrowserSession,
   MULTI_VIEWPORT_PRESETS,
@@ -23,15 +31,6 @@ import {
   loadFunctionalSnapshot,
   saveFunctionalSnapshot,
 } from "./functionalSnapshot.js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const FALLBACK_MANIFESTO = `# Microspark Aesthetic Manifesto // Anti-AI Design System
-- Assimetria intencional em vez de 3 cards idênticos ou heros centralizados monótonos.
-- Tipografia monumental no H1 (text-7xl+) combinada com metadados monoespaçados.
-- Superfícies táteis, shaders WebGL ou ruído SVG em vez de blur-blobs e glassmorphism barrento.
-- Contraste real com bordas precisas de 1px em vez de sombras difusas pesadas.`;
 
 export interface AuditOptions {
   referencePath?: string;
@@ -54,29 +53,6 @@ interface JudgeCaptureItem {
   viewportOnly: boolean;
   shot: ScreenshotResult;
   note?: string;
-}
-
-let cachedManifesto: string | null = null;
-
-async function loadManifesto(): Promise<string> {
-  if (cachedManifesto) return cachedManifesto;
-
-  const candidates = [
-    path.resolve(__dirname, "../DESIGN.md"),
-    path.resolve(__dirname, "../../DESIGN.md"),
-    path.resolve(__dirname, "../../../DESIGN.md"),
-  ];
-
-  for (const candidate of candidates) {
-    try {
-      cachedManifesto = await fs.readFile(candidate, "utf-8");
-      return cachedManifesto;
-    } catch {
-      // tenta próximo caminho
-    }
-  }
-
-  return FALLBACK_MANIFESTO;
 }
 
 async function saveCaptures(captures: JudgeCaptureItem[], screenshotPath: string): Promise<void> {
@@ -231,8 +207,6 @@ export async function startAgency(
     }
   }
 
-  const manifesto = await loadManifesto();
-
   let referenceMd: string | undefined;
   if (options.referencePath) {
     try {
@@ -286,7 +260,7 @@ export async function startAgency(
       : "";
 
   const userText = `Audite: ${targetUrl}${intentLine}${overlayWarning}
-Evidências em modo single-shot (${captures.length} captura(s): ${captures.map((c) => `${c.label} ${c.width}x${c.height}`).join(", ")}).
+Evidências coletadas (${captures.length} captura(s): ${captures.map((c) => `${c.label} ${c.width}x${c.height}`).join(", ")}).
 
 DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${multiCaptureTelemetryBlock}${functionalDiffBlock}${interactionLogBlock}${findingsBlock}${
     animations
@@ -309,8 +283,35 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
     });
   }
 
-  return await invokeJudgeModel(
-    buildDesignerSystemPrompt(manifesto, referenceMd),
-    messageContent
+  const skills = listAuditSkills();
+  const loadSkillTool: JudgeToolDefinition = {
+    name: "load_skill",
+    description:
+      "Carrega sob demanda uma skill estética especializada para complementar a auditoria quando ela fizer sentido para o site auditado e não conflitar com REFERENCE.md ou intent.",
+    parameters: {
+      type: "object",
+      properties: {
+        skillId: {
+          type: "string",
+          enum: skills.map((s) => s.id),
+          description: "ID da skill a ser carregada.",
+        },
+      },
+      required: ["skillId"],
+      additionalProperties: false,
+    },
+    execute: async (args) => {
+      const skillId = typeof args.skillId === "string" ? args.skillId : "";
+      return await loadAuditSkillContent(skillId);
+    },
+  };
+
+  const result = await invokeJudgeWithTools(
+    buildDesignerSystemPrompt(formatAuditSkillsCatalog(), referenceMd),
+    messageContent,
+    [loadSkillTool],
+    { maxToolRounds: 2 }
   );
+
+  return result.text;
 }

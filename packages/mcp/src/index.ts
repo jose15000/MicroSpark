@@ -140,7 +140,7 @@ server.tool(
 
 server.tool(
   "audit",
-  "Executa uma auditoria visual single-shot (sem loop de agente no modelo gratuito) baseada no Manifesto MicroSpark (DESIGN.md). Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
+  "Executa uma auditoria visual grounded neutra por padrão (sem impor o manifesto a todo site), permitindo que o próprio juiz carregue skills estéticas sob demanda (ex.: `microspark-manifesto`) via `load_skill` quando aplicável. Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
   {
     url: z
       .string()
