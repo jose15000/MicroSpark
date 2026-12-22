@@ -9,7 +9,6 @@ export type {
   ContrastSample,
   ElementStyleSample,
   FunctionalSnapshot,
-  InteractionCheckResult,
   InteractiveElementHint,
   MultiViewportCapture,
   NavigateOptions,

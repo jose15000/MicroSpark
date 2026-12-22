@@ -1,6 +1,14 @@
+import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { ChatGroq } from "@langchain/groq";
 import { ChatOpenAI } from "@langchain/openai";
 import { loadEnv } from "./env.js";
+
+export type JudgeMessageContent =
+  | string
+  | Array<
+      | { type: "text"; text: string }
+      | { type: "image_url"; image_url: { url: string } }
+    >;
 
 export type StagehandProvider = "openai" | "anthropic" | "google" | "groq" | "cerebras";
 export type StagehandModelName = `${StagehandProvider}/${string}`;
@@ -84,14 +92,43 @@ export function getStagehandModelConfig(): StagehandModelConfig {
   return { modelName, apiKey };
 }
 
-/** Extrai o texto da última mensagem do resultado de um agente. */
-export function lastMessageText(result: any): string {
-  const content = result?.messages?.at(-1)?.content;
+/** Extrai o texto de uma resposta direta (AIMessage) ou objeto legado de agente. */
+export function extractMessageText(message: unknown): string {
+  if (typeof message === "string") return message;
+  const content = (message as { content?: unknown } | null)?.content;
   if (typeof content === "string") return content;
   if (Array.isArray(content)) {
     return content
-      .map((c: any) => (typeof c === "string" ? c : c?.text || JSON.stringify(c)))
+      .map((c: unknown) =>
+        typeof c === "string"
+          ? c
+          : (c as { text?: string } | null)?.text ?? JSON.stringify(c)
+      )
       .join("\n");
   }
-  return typeof result === "string" ? result : JSON.stringify(result, null, 2);
+  return JSON.stringify(message, null, 2);
+}
+
+/** Extrai o texto da última mensagem do resultado de um agente ou resposta direta. */
+export function lastMessageText(result: any): string {
+  const messages = result?.messages;
+  if (Array.isArray(messages) && messages.length > 0) {
+    return extractMessageText(messages.at(-1));
+  }
+  return extractMessageText(result);
+}
+
+/**
+ * Executa uma chamada única (single-shot, sem tools nem loop ReAct) ao modelo juiz.
+ */
+export async function invokeJudgeModel(
+  systemPrompt: string,
+  content: JudgeMessageContent
+): Promise<string> {
+  const judge = getAgencyModel();
+  const response = await judge.invoke([
+    new SystemMessage(systemPrompt),
+    new HumanMessage({ content }),
+  ]);
+  return extractMessageText(response);
 }

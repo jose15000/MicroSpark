@@ -44,14 +44,6 @@ export interface FunctionalSnapshot {
   headings: FunctionalHeading[];
 }
 
-export interface InteractionCheckResult {
-  target: string;
-  action: string;
-  engine: "stagehand" | "dom";
-  status: "PASS" | "BROKEN" | "SKIPPED";
-  evidence: string;
-}
-
 export interface FunctionalDiff {
   baselineUrl: string;
   baselineCapturedAt: string;
@@ -76,15 +68,6 @@ export interface FunctionalDiff {
     headings: FunctionalHeading[];
   };
   removalWarningsCount: number;
-}
-
-export interface IntegrityReport {
-  url: string;
-  diff?: FunctionalDiff;
-  interactions: InteractionCheckResult[];
-  brokenInteractionsCount: number;
-  removalWarningsCount: number;
-  status: "PASS" | "PASS_WITH_WARNINGS" | "REGRESSION";
 }
 
 export const DESTRUCTIVE_ACTION_REGEX =
@@ -128,41 +111,6 @@ export function normalizeHref(href: string, baseUrl?: string): string {
 function isLocalOrigin(hostname: string): boolean {
   const h = hostname.toLowerCase();
   return h === "localhost" || h === "127.0.0.1" || h === "0.0.0.0" || h === "::1" || h === "[::1]";
-}
-
-export function isSafeInteractiveCandidate(candidate: {
-  text?: string;
-  type?: string;
-  href?: string;
-  baseUrl?: string;
-}): boolean {
-  const type = (candidate.type ?? "").trim().toLowerCase();
-  if (type === "submit") return false;
-
-  const text = (candidate.text ?? "").trim();
-  if (text && DESTRUCTIVE_ACTION_REGEX.test(text)) return false;
-
-  if (candidate.href && candidate.baseUrl) {
-    const trimmedHref = candidate.href.trim().toLowerCase();
-    if (
-      trimmedHref.startsWith("mailto:") ||
-      trimmedHref.startsWith("tel:") ||
-      trimmedHref.startsWith("javascript:")
-    ) {
-      return false;
-    }
-    try {
-      const base = new URL(candidate.baseUrl);
-      const resolved = new URL(candidate.href, base);
-      if (resolved.origin !== base.origin) {
-        return false;
-      }
-    } catch {
-      // Relative or malformed href — let caller decide
-    }
-  }
-
-  return true;
 }
 
 function linkKey(link: FunctionalLink, baseUrl?: string): string {
@@ -311,16 +259,6 @@ export function compareFunctionalSnapshots(
   };
 }
 
-export function computeIntegrityStatus(
-  diff: FunctionalDiff | undefined,
-  interactions: InteractionCheckResult[]
-): IntegrityReport["status"] {
-  const brokenCount = interactions.filter((i) => i.status === "BROKEN").length;
-  if (brokenCount > 0) return "REGRESSION";
-  if ((diff?.removalWarningsCount ?? 0) > 0) return "PASS_WITH_WARNINGS";
-  return "PASS";
-}
-
 export async function saveFunctionalSnapshot(
   snapshot: FunctionalSnapshot,
   filePath: string
@@ -362,66 +300,4 @@ export function compactFunctionalDiffForPrompt(diff: FunctionalDiff) {
       headings: diff.added.headings.length,
     },
   };
-}
-
-export function formatIntegrityReportMarkdown(report: IntegrityReport): string {
-  const lines: string[] = [
-    "# Relatório de Integridade Funcional (MicroSpark QA)",
-    "",
-    `- **URL:** ${report.url}`,
-    `- **Status:** \`${report.status}\``,
-    `- **Interações quebradas (\`BROKEN\`):** ${report.brokenInteractionsCount}`,
-    `- **Avisos de remoção não justificados (\`REMOVAL_WARNING\`):** ${report.removalWarningsCount}`,
-    "",
-  ];
-
-  if (report.diff) {
-    const d = report.diff;
-    lines.push(
-      "## 1. Comparação com Baseline",
-      `- **Baseline:** ${d.baselineUrl} (${d.baselineCapturedAt})`,
-      `- **Preservados:** ${d.preserved.links} links, ${d.preserved.buttons} botões, ${d.preserved.forms} formulários, ${d.preserved.headings} headings`,
-      ""
-    );
-
-    if (d.removalWarningsCount > 0) {
-      lines.push("### Avisos de Remoção (`REMOVAL_WARNING`)");
-      for (const l of d.missing.links) {
-        lines.push(`- **link:** ${l.text || "(sem texto)"} → \`${l.href}\``);
-      }
-      for (const b of d.missing.buttons) {
-        lines.push(`- **button:** ${b.text || b.selector}`);
-      }
-      for (const f of d.missing.forms) {
-        lines.push(`- **form:** ${f.method.toUpperCase()} \`${f.action || "/"}\` (${f.fields.length} campos)`);
-      }
-      for (const h of d.missing.headings) {
-        lines.push(`- **${h.level}:** ${h.text}`);
-      }
-      lines.push("");
-    }
-
-    if (d.justifiedMissing.length > 0) {
-      lines.push("### Remoções Justificadas (`expectedChanges`)");
-      for (const item of d.justifiedMissing) {
-        lines.push(`- ${item}`);
-      }
-      lines.push("");
-    }
-  }
-
-  lines.push("## 2. Verificações Interativas Read-Only");
-  if (report.interactions.length === 0) {
-    lines.push("- Nenhuma interação executada.");
-  } else {
-    lines.push("| Controle | Ação | Engine | Status | Evidência |");
-    lines.push("| --- | --- | --- | --- | --- |");
-    for (const check of report.interactions) {
-      lines.push(
-        `| ${check.target.replace(/\|/g, "\\|")} | ${check.action} | ${check.engine} | \`${check.status}\` | ${check.evidence.replace(/\|/g, "\\|")} |`
-      );
-    }
-  }
-
-  return lines.join("\n");
 }

@@ -6,20 +6,17 @@ import {
   type ContrastSample,
 } from "./contrast.js";
 import {
-  isSafeInteractiveCandidate,
   type FunctionalButton,
   type FunctionalForm,
   type FunctionalHeading,
   type FunctionalLink,
   type FunctionalSnapshot,
-  type InteractionCheckResult,
 } from "./functionalSnapshot.js";
 
 export type {
   ContrastRole,
   ContrastSample,
   FunctionalSnapshot,
-  InteractionCheckResult,
 };
 
 export interface ElementStyleSample {
@@ -177,8 +174,11 @@ export interface CaptureScreenshotOptions {
 type BrowserHandle = Awaited<ReturnType<typeof localBrowser.launch>>;
 
 const DEFAULT_VIEWPORT = { width: 1440, height: 900 };
-const DEFAULT_DEVICE_SCALE_FACTOR = 2;
-const MAX_CSS_HEIGHT = 22000;
+const DEFAULT_DEVICE_SCALE_FACTOR = 1;
+const MAX_CSS_HEIGHT = 8000;
+const MAX_IMAGE_WIDTH = 1080;
+const MAX_IMAGE_PIXELS = 1_800_000;
+const MAX_IMAGE_BYTES = 2_500_000;
 
 export function normalizeUrl(url: string): string {
   const trimmed = url.trim();
@@ -1042,6 +1042,67 @@ export class BrowserSession {
     return results;
   }
 
+  private async downscaleJpegIfNeeded(
+    buffer: Buffer,
+    maxWidth: number,
+    maxPixels: number,
+    quality: number
+  ): Promise<Buffer> {
+    try {
+      const jpegBase64 = buffer.toString("base64");
+      const resizedBase64 = await this.page.evaluate<
+        string | null,
+        { jpegBase64: string; maxWidth: number; maxPixels: number; quality: number }
+      >(
+        async ({
+          jpegBase64: inputBase64,
+          maxWidth: widthLimit,
+          maxPixels: pixelLimit,
+          quality: jpegQuality,
+        }) => {
+          const binary = atob(inputBase64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const blob = new Blob([bytes], { type: "image/jpeg" });
+          const bitmap = await createImageBitmap(blob);
+          try {
+            const totalPixels = bitmap.width * bitmap.height;
+            const scale = Math.min(
+              1,
+              widthLimit / bitmap.width,
+              totalPixels > 0 ? Math.sqrt(pixelLimit / totalPixels) : 1
+            );
+            if (scale >= 1) {
+              return null;
+            }
+            const targetW = Math.max(1, Math.round(bitmap.width * scale));
+            const targetH = Math.max(1, Math.round(bitmap.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return null;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+            const dataUrl = canvas.toDataURL("image/jpeg", jpegQuality);
+            const prefix = "data:image/jpeg;base64,";
+            return dataUrl.startsWith(prefix) ? dataUrl.slice(prefix.length) : null;
+          } finally {
+            bitmap.close();
+          }
+        },
+        { jpegBase64, maxWidth, maxPixels, quality }
+      );
+      if (!resizedBase64) return buffer;
+      return Buffer.from(resizedBase64, "base64");
+    } catch {
+      return buffer;
+    }
+  }
+
   async captureScreenshot(options: CaptureScreenshotOptions = {}): Promise<ScreenshotResult> {
     const viewportOnly = options.viewportOnly ?? false;
     const telemetry = await this.collectTelemetry();
@@ -1058,32 +1119,37 @@ export class BrowserSession {
       );
     }
 
-    // Respect Groq vision limits and keep vision token footprint low (1440px CSS width)
+    // Respect Groq vision limits (<=33.1M px) and keep vision token footprint low
     const docHeight = Math.max(telemetry.documentHeight || 900, 900);
     const clipWidth = telemetry.viewport.width || DEFAULT_VIEWPORT.width;
 
-    let screenshotBuffer = await this.page.screenshot({
-      type: "jpeg",
-      quality: 82,
-      scale: "css",
-      ...(viewportOnly
-        ? { fullPage: false }
-        : docHeight > MAX_CSS_HEIGHT
-          ? { clip: { x: 0, y: 0, width: clipWidth, height: MAX_CSS_HEIGHT } }
-          : { fullPage: true }),
-    });
-
-    if (screenshotBuffer.length > 2_850_000) {
-      screenshotBuffer = await this.page.screenshot({
+    let screenshotBuffer: Buffer = Buffer.from(
+      await this.page.screenshot({
         type: "jpeg",
-        quality: 65,
+        quality: 82,
         scale: "css",
         ...(viewportOnly
           ? { fullPage: false }
           : docHeight > MAX_CSS_HEIGHT
             ? { clip: { x: 0, y: 0, width: clipWidth, height: MAX_CSS_HEIGHT } }
             : { fullPage: true }),
-      });
+      })
+    );
+
+    screenshotBuffer = await this.downscaleJpegIfNeeded(
+      screenshotBuffer,
+      Math.min(clipWidth, MAX_IMAGE_WIDTH),
+      MAX_IMAGE_PIXELS,
+      0.82
+    );
+
+    if (screenshotBuffer.length > MAX_IMAGE_BYTES) {
+      screenshotBuffer = await this.downscaleJpegIfNeeded(
+        screenshotBuffer,
+        Math.min(clipWidth, 960),
+        1_200_000,
+        0.68
+      );
     }
 
     if (!telemetry.blockingOverlay) {
@@ -1091,7 +1157,7 @@ export class BrowserSession {
     }
 
     return {
-      base64: Buffer.from(screenshotBuffer).toString("base64"),
+      base64: screenshotBuffer.toString("base64"),
       mimeType: "image/jpeg",
       telemetry,
     };
@@ -1320,227 +1386,6 @@ export class BrowserSession {
       },
       { pageUrl, capturedAt: new Date().toISOString() }
     );
-  }
-
-  /**
-   * Executa até `maxInteractions` (máx. 5) verificações interativas read-only determinísticas
-   * via DOM, bloqueando submits/ações destrutivas e registrando evidência observável.
-   */
-  async runSafeInteractiveChecks(
-    options: { maxInteractions?: number } = {}
-  ): Promise<InteractionCheckResult[]> {
-    const limit = Math.max(1, Math.min(5, options.maxInteractions ?? 5));
-    const baseUrl = await this.page.url();
-
-    interface Candidate {
-      selector: string;
-      tag: string;
-      role?: string;
-      type?: string;
-      text: string;
-      kind: "toggle" | "tab" | "summary" | "button" | "input";
-    }
-
-    const candidates = await this.page.evaluate<Candidate[]>(() => {
-      const cssEscape = (value: string): string =>
-        typeof CSS !== "undefined" && typeof CSS.escape === "function"
-          ? CSS.escape(value)
-          : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
-
-      const selectorFor = (el: Element): string => {
-        if (el.id) return `#${cssEscape(el.id)}`;
-        const parts: string[] = [];
-        let node: Element | null = el;
-        while (node && node.nodeType === 1 && parts.length < 4) {
-          let part = node.tagName.toLowerCase();
-          if (node.parentElement) {
-            const current = node;
-            const siblings = Array.from(node.parentElement.children).filter(
-              (child) => child.tagName === current.tagName
-            );
-            if (siblings.length > 1) {
-              part += `:nth-of-type(${siblings.indexOf(current) + 1})`;
-            }
-          }
-          parts.unshift(part);
-          node = node.parentElement;
-        }
-        return parts.join(" > ");
-      };
-
-      const isVisible = (el: Element): boolean => {
-        const s = window.getComputedStyle(el);
-        if (s.display === "none" || s.visibility === "hidden") return false;
-        const rect = el.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0;
-      };
-
-      const clean = (s: string | null | undefined): string =>
-        (s ?? "").trim().replace(/\s+/g, " ").slice(0, 60);
-
-      const list: Candidate[] = [];
-      const seen = new Set<Element>();
-      const push = (el: Element, kind: Candidate["kind"]) => {
-        if (seen.has(el) || !isVisible(el)) return;
-        seen.add(el);
-        list.push({
-          selector: selectorFor(el),
-          tag: el.tagName.toLowerCase(),
-          role: el.getAttribute("role") ?? undefined,
-          type: el.getAttribute("type") ?? undefined,
-          text: clean(
-            el.getAttribute("aria-label") ||
-              el.getAttribute("title") ||
-              el.getAttribute("placeholder") ||
-              el.textContent
-          ),
-          kind,
-        });
-      };
-
-      document.querySelectorAll("[aria-expanded], [aria-haspopup]").forEach((el) => push(el, "toggle"));
-      document.querySelectorAll('[role="tab"]').forEach((el) => push(el, "tab"));
-      document.querySelectorAll("summary").forEach((el) => push(el, "summary"));
-      document.querySelectorAll('button, [role="button"]').forEach((el) => push(el, "button"));
-      const firstInput = Array.from(
-        document.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), textarea')
-      ).find((el) => isVisible(el));
-      if (firstInput) push(firstInput, "input");
-
-      return list;
-    });
-
-    const results: InteractionCheckResult[] = [];
-    let executed = 0;
-
-    for (const candidate of candidates) {
-      if (executed >= limit) break;
-      if (
-        candidate.kind !== "input" &&
-        !isSafeInteractiveCandidate({
-          text: candidate.text,
-          type: candidate.type,
-          baseUrl,
-        })
-      ) {
-        results.push({
-          target: candidate.text || candidate.selector,
-          action: candidate.kind,
-          engine: "dom",
-          status: "SKIPPED",
-          evidence: "Bloqueado pela guarda read-only (submit ou ação potencialmente destrutiva).",
-        });
-        continue;
-      }
-
-      executed++;
-      const label = candidate.text || candidate.selector;
-
-      if (candidate.kind === "input") {
-        const focused = await this.page
-          .evaluate<boolean, string>((sel) => {
-            const el = document.querySelector(sel) as HTMLElement | null;
-            if (!el) return false;
-            el.focus();
-            return document.activeElement === el;
-          }, candidate.selector)
-          .catch(() => false);
-        results.push({
-          target: label,
-          action: "focus",
-          engine: "dom",
-          status: focused ? "PASS" : "BROKEN",
-          evidence: focused
-            ? "Campo recebeu foco corretamente (sem submit)."
-            : "Não foi possível focar o campo.",
-        });
-        continue;
-      }
-
-      const outcome = await this.page
-        .evaluate<
-          { clicked: boolean; changed: boolean; evidence: string },
-          { selector: string; kind: Candidate["kind"] }
-        >(
-          async ({ selector, kind }) => {
-            const el = document.querySelector(selector) as HTMLElement | null;
-            if (!el) return { clicked: false, changed: false, evidence: "Elemento não encontrado." };
-
-            const snap = () => ({
-              hash: window.location.hash,
-              ariaExpanded: el.getAttribute("aria-expanded"),
-              ariaSelected: el.getAttribute("aria-selected"),
-              detailsOpen: el.closest("details")?.open ?? null,
-              openDialogs: document.querySelectorAll("dialog[open], [role='dialog']:not([hidden])").length,
-              textLen: (document.body?.innerText ?? "").length,
-            });
-
-            const before = snap();
-            el.click();
-            await new Promise((resolve) => setTimeout(resolve, 200));
-            const after = snap();
-
-            const changes: string[] = [];
-            if (before.ariaExpanded !== after.ariaExpanded) {
-              changes.push(`aria-expanded: ${before.ariaExpanded} → ${after.ariaExpanded}`);
-            }
-            if (before.ariaSelected !== after.ariaSelected) {
-              changes.push(`aria-selected: ${before.ariaSelected} → ${after.ariaSelected}`);
-            }
-            if (before.detailsOpen !== after.detailsOpen) {
-              changes.push(`details.open: ${before.detailsOpen} → ${after.detailsOpen}`);
-            }
-            if (before.openDialogs !== after.openDialogs) {
-              changes.push(`dialogs: ${before.openDialogs} → ${after.openDialogs}`);
-            }
-            if (before.hash !== after.hash) {
-              changes.push(`hash: ${before.hash || "(vazio)"} → ${after.hash || "(vazio)"}`);
-            }
-            if (before.textLen !== after.textLen) {
-              changes.push(`texto visível alterado (${before.textLen} → ${after.textLen} chars)`);
-            }
-
-            // Restaurar toggle/details ao estado inicial para manter sessão limpa
-            if (
-              (kind === "summary" && before.detailsOpen !== after.detailsOpen) ||
-              (kind === "toggle" && before.ariaExpanded !== after.ariaExpanded)
-            ) {
-              el.click();
-              await new Promise((resolve) => setTimeout(resolve, 80));
-            }
-
-            return {
-              clicked: true,
-              changed: changes.length > 0,
-              evidence:
-                changes.length > 0
-                  ? changes.join("; ")
-                  : "Clique executado sem mudança de estado observável.",
-            };
-          },
-          { selector: candidate.selector, kind: candidate.kind }
-        )
-        .catch((err: unknown) => ({
-          clicked: false,
-          changed: false,
-          evidence: err instanceof Error ? err.message : String(err),
-        }));
-
-      const requiresChange =
-        candidate.kind === "toggle" || candidate.kind === "tab" || candidate.kind === "summary";
-      const status: InteractionCheckResult["status"] =
-        !outcome.clicked || (requiresChange && !outcome.changed) ? "BROKEN" : "PASS";
-
-      results.push({
-        target: label,
-        action: `click (${candidate.kind})`,
-        engine: "dom",
-        status,
-        evidence: outcome.evidence,
-      });
-    }
-
-    return results;
   }
 
   async close(): Promise<void> {
