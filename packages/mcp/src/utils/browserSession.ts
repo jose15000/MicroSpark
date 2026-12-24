@@ -105,6 +105,46 @@ export interface PageTelemetry {
   responsiveChecks?: ResponsiveChecks;
 }
 
+export interface DesignTokenCount {
+  value: string;
+  count: number;
+}
+
+export interface DesignTokenTypographySample {
+  fontFamily: string;
+  fontSize: string;
+  fontWeight: string;
+  lineHeight: string;
+  letterSpacing: string;
+}
+
+export interface DesignTokenTelemetry {
+  url: string;
+  title: string;
+  cssVariables: Array<{ name: string; value: string }>;
+  colors: {
+    backgrounds: DesignTokenCount[];
+    text: DesignTokenCount[];
+    borders: DesignTokenCount[];
+  };
+  typography: Record<string, DesignTokenTypographySample>;
+  surfaces: {
+    radii: DesignTokenCount[];
+    borders: DesignTokenCount[];
+    shadows: DesignTokenCount[];
+    backdropFilters: DesignTokenCount[];
+  };
+  spacing: {
+    containerMaxWidths: DesignTokenCount[];
+    paddings: DesignTokenCount[];
+    gaps: DesignTokenCount[];
+  };
+  motion: {
+    durations: DesignTokenCount[];
+    easings: DesignTokenCount[];
+  };
+}
+
 export interface ScreenshotResult {
   base64: string;
   mimeType: "image/jpeg" | "image/png";
@@ -1388,6 +1428,212 @@ export class BrowserSession {
     );
   }
 
+  async collectDesignTokens(): Promise<DesignTokenTelemetry> {
+    const pageUrl = await this.page.url();
+    return await this.page.evaluate<DesignTokenTelemetry, { pageUrl: string }>(
+      ({ pageUrl: currentUrl }): DesignTokenTelemetry => {
+        const rootStyle = window.getComputedStyle(document.documentElement);
+        const cssVarMap = new Map<string, string>();
+        const isRootSelector = (selectorText: string): boolean => {
+          return selectorText
+            .split(",")
+            .map((part) => part.trim())
+            .some((part) => part === ":root" || part === "html" || part === "body");
+        };
+
+        for (const sheet of Array.from(document.styleSheets)) {
+          if (cssVarMap.size >= 80) break;
+          let rules: CSSRuleList;
+          try {
+            rules = sheet.cssRules;
+          } catch {
+            // Folha cross-origin protegida por SecurityError
+            continue;
+          }
+          for (const rule of Array.from(rules)) {
+            if (cssVarMap.size >= 80) break;
+            if (typeof CSSStyleRule !== "undefined" && rule instanceof CSSStyleRule) {
+              if (!isRootSelector(rule.selectorText)) continue;
+              const style = rule.style;
+              for (let i = 0; i < style.length; i++) {
+                if (cssVarMap.size >= 80) break;
+                const prop = style.item(i);
+                if (!prop || !prop.startsWith("--") || cssVarMap.has(prop)) continue;
+                const computed = rootStyle.getPropertyValue(prop).trim() || style.getPropertyValue(prop).trim();
+                if (computed) {
+                  cssVarMap.set(prop, computed);
+                }
+              }
+            }
+          }
+        }
+
+        const tally = (map: Map<string, number>, raw: string) => {
+          const val = raw.trim();
+          if (!val) return;
+          map.set(val, (map.get(val) ?? 0) + 1);
+        };
+
+        const toSorted = (map: Map<string, number>, limit: number): DesignTokenCount[] =>
+          Array.from(map.entries())
+            .map(([value, count]) => ({ value, count }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, limit);
+
+        const isTransparent = (color: string): boolean => {
+          const normalized = color.trim().toLowerCase();
+          return (
+            !normalized ||
+            normalized === "transparent" ||
+            normalized === "rgba(0, 0, 0, 0)" ||
+            normalized === "rgb(0 0 0 / 0)"
+          );
+        };
+
+        const backgrounds = new Map<string, number>();
+        const textColors = new Map<string, number>();
+        const borderColors = new Map<string, number>();
+        const radii = new Map<string, number>();
+        const borders = new Map<string, number>();
+        const shadows = new Map<string, number>();
+        const backdropFilters = new Map<string, number>();
+        const containerMaxWidths = new Map<string, number>();
+        const paddings = new Map<string, number>();
+        const gaps = new Map<string, number>();
+        const durations = new Map<string, number>();
+        const easings = new Map<string, number>();
+
+        const containerTags = new Set(["MAIN", "SECTION", "HEADER", "FOOTER", "ARTICLE"]);
+        const paddingTags = new Set(["SECTION", "MAIN", "ARTICLE", "HEADER", "FOOTER", "NAV", "BUTTON", "INPUT"]);
+
+        const nodes = document.querySelectorAll("body *");
+        let visited = 0;
+        for (const node of Array.from(nodes)) {
+          if (visited >= 300) break;
+          const el = node as HTMLElement;
+          const s = window.getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          if (
+            s.display === "none" ||
+            s.visibility === "hidden" ||
+            rect.width <= 0 ||
+            rect.height <= 0
+          ) {
+            continue;
+          }
+          visited++;
+
+          if (!isTransparent(s.backgroundColor)) {
+            tally(backgrounds, s.backgroundColor);
+          }
+          if (!isTransparent(s.color)) {
+            tally(textColors, s.color);
+          }
+
+          const borderWidth = Number.parseFloat(s.borderTopWidth);
+          if (s.borderTopStyle !== "none" && Number.isFinite(borderWidth) && borderWidth > 0) {
+            if (!isTransparent(s.borderTopColor)) {
+              tally(borderColors, s.borderTopColor);
+            }
+            tally(borders, `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}`);
+          }
+
+          if (s.borderRadius) {
+            tally(radii, s.borderRadius);
+          }
+          if (s.boxShadow && s.boxShadow !== "none") {
+            tally(shadows, s.boxShadow);
+          }
+          if (s.backdropFilter && s.backdropFilter !== "none") {
+            tally(backdropFilters, s.backdropFilter);
+          }
+
+          const className = typeof el.className === "string" ? el.className.toLowerCase() : "";
+          const isContainer =
+            containerTags.has(el.tagName) ||
+            className.includes("container") ||
+            className.includes("wrapper");
+          if (isContainer && s.maxWidth && s.maxWidth !== "none" && s.maxWidth !== "100%") {
+            tally(containerMaxWidths, s.maxWidth);
+          }
+
+          if (paddingTags.has(el.tagName) && s.padding && s.padding !== "0px") {
+            tally(paddings, s.padding);
+          }
+
+          if (s.gap && s.gap !== "normal" && s.gap !== "0px") {
+            tally(gaps, s.gap);
+          }
+
+          if (s.transitionDuration && s.transitionDuration !== "0s") {
+            tally(durations, s.transitionDuration);
+            if (s.transitionTimingFunction) {
+              tally(easings, s.transitionTimingFunction);
+            }
+          }
+        }
+
+        const typography: Record<string, DesignTokenTypographySample> = {};
+        const semanticTags = ["body", "h1", "h2", "h3", "h4", "p", "a", "button", "code", "label", "input"];
+        for (const tag of semanticTags) {
+          const candidates = document.querySelectorAll(tag);
+          for (const candidate of Array.from(candidates)) {
+            const el = candidate as HTMLElement;
+            const s = window.getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            if (
+              s.display === "none" ||
+              s.visibility === "hidden" ||
+              rect.width <= 0 ||
+              rect.height <= 0
+            ) {
+              continue;
+            }
+            typography[tag] = {
+              fontFamily: s.fontFamily,
+              fontSize: s.fontSize,
+              fontWeight: s.fontWeight,
+              lineHeight: s.lineHeight,
+              letterSpacing: s.letterSpacing,
+            };
+            break;
+          }
+        }
+
+        return {
+          url: window.location.href || currentUrl,
+          title: document.title || "",
+          cssVariables: Array.from(cssVarMap.entries()).map(([name, value]) => ({
+            name,
+            value,
+          })),
+          colors: {
+            backgrounds: toSorted(backgrounds, 12),
+            text: toSorted(textColors, 12),
+            borders: toSorted(borderColors, 12),
+          },
+          typography,
+          surfaces: {
+            radii: toSorted(radii, 8),
+            borders: toSorted(borders, 8),
+            shadows: toSorted(shadows, 8),
+            backdropFilters: toSorted(backdropFilters, 8),
+          },
+          spacing: {
+            containerMaxWidths: toSorted(containerMaxWidths, 8),
+            paddings: toSorted(paddings, 8),
+            gaps: toSorted(gaps, 8),
+          },
+          motion: {
+            durations: toSorted(durations, 8),
+            easings: toSorted(easings, 8),
+          },
+        };
+      },
+      { pageUrl }
+    );
+  }
+
   async close(): Promise<void> {
     if (this.closed) return;
     this.closed = true;
@@ -1443,6 +1689,35 @@ export function compactAnimationsForPrompt(animations: AnimationTelemetry) {
     cssAnimationsSample: animations.cssAnimations.slice(0, 3),
     cssTransitionsSample: animations.cssTransitions.slice(0, 3),
     canvases: animations.canvases.slice(0, 3),
+  };
+}
+
+export function compactDesignTokensForPrompt(tokens: DesignTokenTelemetry) {
+  return {
+    url: tokens.url,
+    title: tokens.title,
+    cssVariables: tokens.cssVariables.slice(0, 40),
+    colors: {
+      backgrounds: tokens.colors.backgrounds.slice(0, 8),
+      text: tokens.colors.text.slice(0, 8),
+      borders: tokens.colors.borders.slice(0, 8),
+    },
+    typography: tokens.typography,
+    surfaces: {
+      radii: tokens.surfaces.radii.slice(0, 6),
+      borders: tokens.surfaces.borders.slice(0, 6),
+      shadows: tokens.surfaces.shadows.slice(0, 6),
+      backdropFilters: tokens.surfaces.backdropFilters.slice(0, 6),
+    },
+    spacing: {
+      containerMaxWidths: tokens.spacing.containerMaxWidths.slice(0, 6),
+      paddings: tokens.spacing.paddings.slice(0, 6),
+      gaps: tokens.spacing.gaps.slice(0, 6),
+    },
+    motion: {
+      durations: tokens.motion.durations.slice(0, 5),
+      easings: tokens.motion.easings.slice(0, 5),
+    },
   };
 }
 

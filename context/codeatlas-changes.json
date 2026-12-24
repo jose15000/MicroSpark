@@ -241,6 +241,61 @@
         "description": "Estendida tool audit (device='all', snapshots opcionais) e registrada nova tool verify_integrity (#14 e #15).",
         "timestamp": "2026-12-21T05:47:12.797Z"
       }
+    },
+    {
+      "graphType": "Code",
+      "id": "85074836-1662-4627-8eba-b85c05bec403",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/browserSession.ts",
+        "agentThought": "decision",
+        "description": "Adicionadas interfaces DesignTokenCount, DesignTokenTypographySample e DesignTokenTelemetry, método determinístico BrowserSession.collectDesignTokens() (CSS vars :root/html/body com tratamento de SecurityError cross-origin, histograma de cores/superfícies/espaçamento/motion e tipografia semântica) e helper compactDesignTokensForPrompt() para suportar extração de tokens sem custo extra de LLM.",
+        "timestamp": "2026-12-23T02:48:39.247Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "49955cc0-5e57-421e-b7b8-35aff98ad2dc",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/prompts.ts",
+        "agentThought": "decision",
+        "description": "Adicionados DesignSystemPromptMode, DesignSystemTokenFormat e buildDesignSystemPrompt() (8 seções obrigatórias, estilos agnósticos por padrão, regras anti-alucinação em extract e blocos css/tailwind/json/all). Atualizado buildDesignerSystemPrompt() para aceitar designSystemMd opcional e priorizá-lo sobre skills conflitantes.",
+        "timestamp": "2026-12-23T02:48:39.268Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "c4782b49-44c8-450f-ab59-67174498968f",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/designSystemAgency.ts",
+        "agentThought": "decision",
+        "description": "Criado novo módulo designSystemAgency.ts com generateDesignSystem() (modos híbridos create/extract/evolve com inferência automática, reuso de browserSessionManager/BrowserSession, invokeJudgeModel em extract e invokeJudgeWithTools com load_skill em create/evolve) e helper determinístico extractTokenBlock() para persistência opcional via outputPath/tokensOutputPath.",
+        "timestamp": "2026-12-23T02:48:39.275Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "9bc3aa99-0a1f-4f15-9f6d-850f3debed95",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/utils/designAgency.ts",
+        "agentThought": "decision",
+        "description": "Adicionado designSystemPath opcional em AuditOptions, leitura do arquivo DESIGN_SYSTEM.md, atualização da descrição de load_skill e repasse de designSystemMd para buildDesignerSystemPrompt() para validar aderência aos tokens e regras do projeto na auditoria.",
+        "timestamp": "2026-12-23T02:48:39.281Z"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "7353d2fb-5c15-4706-b43c-137caf442e65",
+      "type": "code_change",
+      "data": {
+        "file": "packages/mcp/src/index.ts",
+        "agentThought": "decision",
+        "description": "Registrada a nova tool MCP design_system com schema Zod completo, adicionado designSystemPath ao schema e chamada da tool audit, e exportado generateDesignSystem no barrel do @microspark/mcp.",
+        "timestamp": "2026-12-23T02:48:39.289Z"
+      }
     }
   ],
   "edges": [
@@ -351,6 +406,31 @@
     },
     {
       "from": "1c39014c-9508-4df4-a4dd-45caca1dee02",
+      "to": "packages/mcp/src/index.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "85074836-1662-4627-8eba-b85c05bec403",
+      "to": "packages/mcp/src/utils/browserSession.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "49955cc0-5e57-421e-b7b8-35aff98ad2dc",
+      "to": "packages/mcp/src/utils/prompts.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "c4782b49-44c8-450f-ab59-67174498968f",
+      "to": "packages/mcp/src/utils/designSystemAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "9bc3aa99-0a1f-4f15-9f6d-850f3debed95",
+      "to": "packages/mcp/src/utils/designAgency.ts",
+      "type": "MODIFIES"
+    },
+    {
+      "from": "7353d2fb-5c15-4706-b43c-137caf442e65",
       "to": "packages/mcp/src/index.ts",
       "type": "MODIFIES"
     }

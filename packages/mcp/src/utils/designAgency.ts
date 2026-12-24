@@ -34,6 +34,7 @@ import {
 
 export interface AuditOptions {
   referencePath?: string;
+  designSystemPath?: string;
   intent?: string;
   screenshotPath?: string;
   device?: "desktop" | "mobile" | "all";
@@ -217,6 +218,16 @@ export async function startAgency(
     }
   }
 
+  let designSystemMd: string | undefined;
+  if (options.designSystemPath) {
+    try {
+      designSystemMd = await fs.readFile(path.resolve(options.designSystemPath), "utf-8");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      throw new Error(`Não foi possível ler designSystemPath (${options.designSystemPath}): ${msg}`);
+    }
+  }
+
   const primary = captures[0];
   const shot = primary.shot;
 
@@ -287,7 +298,7 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
   const loadSkillTool: JudgeToolDefinition = {
     name: "load_skill",
     description:
-      "Carrega sob demanda uma skill estética especializada para complementar a auditoria quando ela fizer sentido para o site auditado e não conflitar com REFERENCE.md ou intent.",
+      "Carrega sob demanda uma skill estética especializada para complementar a auditoria quando ela fizer sentido para o site auditado e não conflitar com DESIGN_SYSTEM.md, REFERENCE.md ou intent.",
     parameters: {
       type: "object",
       properties: {
@@ -307,7 +318,7 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
   };
 
   const result = await invokeJudgeWithTools(
-    buildDesignerSystemPrompt(formatAuditSkillsCatalog(), referenceMd),
+    buildDesignerSystemPrompt(formatAuditSkillsCatalog(), referenceMd, designSystemMd),
     messageContent,
     [loadSkillTool],
     { maxToolRounds: 2 }

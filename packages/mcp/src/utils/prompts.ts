@@ -2,16 +2,21 @@ export const DESIGNER_SYSTEM_PROMPT = `Você é o Diretor de Design Sênior do M
 
 export function buildDesignerSystemPrompt(
   skillsCatalog: string,
-  referenceMd?: string
+  referenceMd?: string,
+  designSystemMd?: string
 ): string {
   const referenceBlock = referenceMd
     ? `\n\n## Referência Visual do Projeto (REFERENCE.md)\nUse esta referência como norte de direção estética desta auditoria:\n\n${referenceMd.trim()}`
     : "";
 
+  const designSystemBlock = designSystemMd
+    ? `\n\n## Design System do Projeto (DESIGN_SYSTEM.md)\nEste é o contrato visual explícito do projeto. Avalie a aderência real e aponte desvios (paleta, tipografia, raios, bordas, sombras, motion e regras "Nunca faça") ancorados em \`DOM_TELEMETRY\` e \`realContrast\`. Priorize este Design System sobre qualquer skill opcional:\n\n${designSystemMd.trim()}`
+    : "";
+
   return `# MicroSpark Design Director — Auditoria Visual Grounded
 
 Você é o Diretor de Design Sênior do MicroSpark.
-Você opera de forma **neutra e agnóstica de estilo por padrão**, avaliando o site nos próprios termos da sua categoria, proposta, paleta (light ou dark), \`intent\` e eventual \`REFERENCE.md\`.
+Você opera de forma **neutra e agnóstica de estilo por padrão**, avaliando o site nos próprios termos da sua categoria, proposta, paleta (light ou dark), \`intent\`, eventual \`DESIGN_SYSTEM.md\` e eventual \`REFERENCE.md\`.
 **NÃO** imponha dark mode, \`h1\` \`text-7xl+\`, shaders WebGL, ruído SVG ou brutalismo industrial a interfaces cuja proposta é outra (ex.: dashboards SaaS funcionais, sites light-mode minimalistas/corporativos, e-commerces tradicionais ou apps utilitários).
 
 ## Evidências Recebidas
@@ -25,7 +30,7 @@ Você tem acesso à tool \`load_skill(skillId)\` para carregar **sob demanda** g
 
 ${skillsCatalog.trim()}
 
-**Regra de uso:** Chame \`load_skill\` **somente** quando a skill combinar claramente com o tipo de site, estética visível e \`intent\`, e **não** conflitar com \`REFERENCE.md\`. Se nenhuma skill se aplicar, **não chame nenhuma tool** e emita a auditoria neutra diretamente.${referenceBlock}
+**Regra de uso:** Chame \`load_skill\` **somente** quando a skill combinar claramente com o tipo de site, estética visível e \`intent\`, e **não** conflitar com \`DESIGN_SYSTEM.md\` nem \`REFERENCE.md\`. Se nenhuma skill se aplicar ou houver contrato explícito conflitante, **não chame nenhuma tool** e emita a auditoria diretamente.${referenceBlock}${designSystemBlock}
 
 ## Rigor sobre Evidências e Protocolo \`RECAPTURE\`
 - Baseie cada achado de interação/animação exclusivamente em comportamento realmente registrado em \`INTERACTION_LOG\`, \`MAIN_AGENT_FINDINGS\`, \`ANIMATION_TELEMETRY\` ou visível nos screenshots. Nunca invente interações não testadas.
@@ -133,4 +138,104 @@ Sua função é **exclusivamente** validar integridade funcional e comportamento
 
 ## 3. Ações Recomendadas
 - Liste apenas regressões reais (\`BROKEN\`) e remoções não justificadas (\`REMOVAL_WARNING\`). Se \`PASS\`, confirme que nenhuma regressão foi detectada.`;
+
+export type DesignSystemPromptMode = "create" | "extract" | "evolve";
+export type DesignSystemTokenFormat = "css" | "tailwind" | "json" | "all";
+
+export interface BuildDesignSystemPromptOptions {
+  mode: DesignSystemPromptMode;
+  tokenFormat: DesignSystemTokenFormat;
+  skillsCatalog?: string;
+  referenceMd?: string;
+  existingDesignSystemMd?: string;
+}
+
+function tokenFormatInstructions(tokenFormat: DesignSystemTokenFormat): string {
+  switch (tokenFormat) {
+    case "css":
+      return `Inclua um único bloco \`\`\`css contendo variáveis semânticas em \`:root { ... }\`.`;
+    case "tailwind":
+      return `Inclua um único bloco \`\`\`css contendo tokens Tailwind v4 em \`@theme { ... }\`.`;
+    case "json":
+      return `Inclua um único bloco \`\`\`json no formato W3C Design Tokens (\`$value\`, \`$type\`, \`$description\`).`;
+    case "all":
+      return `Inclua três blocos claramente rotulados nesta ordem:
+1. CSS Custom Properties (\`\`\`css com \`:root { ... }\`)
+2. Tailwind v4 Theme (\`\`\`css com \`@theme { ... }\`)
+3. W3C Design Tokens (\`\`\`json com \`$value\`/\`$type\`)`;
+  }
+}
+
+export function buildDesignSystemPrompt(options: BuildDesignSystemPromptOptions): string {
+  const { mode, tokenFormat, skillsCatalog, referenceMd, existingDesignSystemMd } = options;
+
+  const modeRules =
+    mode === "extract"
+      ? `## Regras do Modo \`extract\` (Engenharia Reversa Fiel)
+- Ancore **cada valor** em \`DESIGN_TOKEN_TELEMETRY\`, \`DOM_TELEMETRY\`, \`ANIMATION_TELEMETRY\` e screenshots anexos.
+- **Zero fabricação**: não invente cores, fontes, sombras ou curvas não suportadas pelas evidências.
+- Se um papel semântico não existir na página analisada, marque explicitamente como \`[não observado]\`.`
+      : mode === "evolve"
+        ? `## Regras do Modo \`evolve\` (Evolução com Preservação)
+- Preserve a identidade e os tokens sólidos já presentes em \`DESIGN_TOKEN_TELEMETRY\` e/ou no \`DESIGN_SYSTEM.md\` existente.
+- Corrija inconsistências (contraste, escala, redundância de cores/raios) e aplique a direção do briefing/\`REFERENCE.md\` de forma coesa.`
+        : `## Regras do Modo \`create\` (Síntese Autoral)
+- Sintetize um Design System coeso, autêntico e pronto para implementação por agentes de código.
+- Defina metas explícitas de contraste WCAG (AA/AAA), hierarquia clara e regras práticas que impeçam padrões genéricos e inconsistência visual.`;
+
+  const skillsSection =
+    skillsCatalog && mode !== "extract"
+      ? `\n\n## Skills Opcionais (\`load_skill\`)
+Você tem acesso à tool \`load_skill(skillId)\` para carregar **sob demanda** guias estéticos especializados quando fizerem sentido para o projeto:
+
+${skillsCatalog.trim()}
+
+**Regra de uso:** Chame \`load_skill\` **somente** quando a skill combinar claramente com o briefing/direção do projeto e **não** conflitar com \`REFERENCE.md\` ou com o \`DESIGN_SYSTEM.md\` existente.`
+      : "";
+
+  const referenceBlock = referenceMd
+    ? `\n\n## Referência Visual (REFERENCE.md)\nUse esta referência como norte de direção estética:\n\n${referenceMd.trim()}`
+    : "";
+
+  const existingBlock = existingDesignSystemMd
+    ? `\n\n## Design System Atual (DESIGN_SYSTEM.md)\nUse este documento como base a ser preservada e evoluída:\n\n${existingDesignSystemMd.trim()}`
+    : "";
+
+  return `# MicroSpark Design System Architect
+
+Você é o Arquiteto de Design System Sênior do MicroSpark.
+Você opera de forma **agnóstica de estilo por padrão**: **NÃO** imponha dark mode, brutalismo industrial, shaders WebGL ou \`h1\` \`text-7xl+\` a menos que isso seja pedido no briefing, venha da \`REFERENCE.md\` ou seja observado no modo \`extract\`.
+
+${modeRules}${skillsSection}${referenceBlock}${existingBlock}
+
+## Formato Obrigatório de Saída (em Português)
+Retorne **exclusivamente** o conteúdo completo do arquivo \`DESIGN_SYSTEM.md\` usando exatamente estas 8 seções:
+
+# DESIGN SYSTEM — <Nome / Domínio>
+
+## 1. Identidade, Direção & Regras Inegociáveis
+- Princípios de direção visual e tom do produto.
+- Lista objetiva de regras **"Nunca faça"** específicas deste projeto.
+
+## 2. Tokens de Cor & Contraste
+- Tabela Markdown: \`Token | Papel Semântico | Valor | Uso | Meta WCAG\` (e indicação \`[não observado]\` quando aplicável em \`extract\`).
+
+## 3. Tipografia & Escala
+- Famílias (\`display\`, \`body\`, \`mono\`), pesos, escala tipográfica, \`line-height\` e \`letter-spacing\`.
+
+## 4. Espaçamento, Grid & Ritmo
+- Unidade base, larguras máximas de container, paddings recorrentes, gaps e ritmo de composição.
+
+## 5. Superfícies, Bordas & Elevação
+- Raios (\`border-radius\`), bordas, sombras, texturas ou \`backdrop-filter\`.
+
+## 6. Motion & Microinterações
+- Durações, curvas (\`cubic-bezier\`), propriedades animadas e comportamento de \`hover\` / \`focus-visible\` / \`disabled\` / \`reduced-motion\`.
+
+## 7. Anatomia de Componentes-Chave
+- Diretrizes concretas para Botões, Cards/Containers, Inputs/Forms e Navegação.
+
+## 8. Tokens Executáveis
+${tokenFormatInstructions(tokenFormat)}`;
+}
 

@@ -28,23 +28,6 @@
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "type": "file",
-      "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-        "name": "saveScreenshot.ts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts#saveScreenshot",
-      "type": "function",
-      "data": {
-        "name": "saveScreenshot"
-      }
-    },
-    {
-      "graphType": "Code",
       "id": "/home/jooj/Documents/MicroSpark/packages/mcp/tsup.config.ts",
       "type": "file",
       "data": {
@@ -63,500 +46,59 @@
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
       "type": "file",
       "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-        "name": "contrast.ts"
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+        "name": "auditSkills.ts"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#RgbaColor",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#AuditSkillMetadata",
       "type": "interface",
       "data": {
-        "name": "RgbaColor"
+        "name": "AuditSkillMetadata"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#ContrastSample",
-      "type": "interface",
-      "data": {
-        "name": "ContrastSample"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadManifesto",
       "type": "function",
       "data": {
-        "name": "clampChannel"
+        "name": "loadManifesto"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#listAuditSkills",
       "type": "function",
       "data": {
-        "name": "parseChannel"
+        "name": "listAuditSkills"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#getAuditSkill",
       "type": "function",
       "data": {
-        "name": "parseAlpha"
+        "name": "getAuditSkill"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadAuditSkillContent",
       "type": "function",
       "data": {
-        "name": "parseCssColor"
+        "name": "loadAuditSkillContent"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#formatAuditSkillsCatalog",
       "type": "function",
       "data": {
-        "name": "rgbToHex"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
-      "type": "function",
-      "data": {
-        "name": "srgbToLinear"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "type": "function",
-      "data": {
-        "name": "relativeLuminance"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "type": "function",
-      "data": {
-        "name": "compositeForeground"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
-      "type": "function",
-      "data": {
-        "name": "contrastRatio"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
-      "type": "function",
-      "data": {
-        "name": "isLargeText"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
-      "type": "function",
-      "data": {
-        "name": "wcagGrade"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "function",
-      "data": {
-        "name": "percentile"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "type": "function",
-      "data": {
-        "name": "computeMedianRgbAndVariance"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
-      "type": "function",
-      "data": {
-        "name": "parseFontWeight"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "type": "function",
-      "data": {
-        "name": "buildContrastSample"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "type": "file",
-      "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-        "name": "env.ts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "function",
-      "data": {
-        "name": "hasApiKey"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "type": "function",
-      "data": {
-        "name": "loadEnv"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "type": "file",
-      "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-        "name": "index.ts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts#startMcpServer",
-      "type": "function",
-      "data": {
-        "name": "startMcpServer"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "type": "file",
-      "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-        "name": "browserSession.ts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "type": "class",
-      "data": {
-        "name": "BrowserSession"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.open",
-        "className": "BrowserSession",
-        "methodName": "open"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.navigate",
-        "className": "BrowserSession",
-        "methodName": "navigate"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.waitForFonts",
-        "className": "BrowserSession",
-        "methodName": "waitForFonts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.gradualScroll",
-        "className": "BrowserSession",
-        "methodName": "gradualScroll"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.focusHashSection",
-        "className": "BrowserSession",
-        "methodName": "focusHashSection"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.collectTelemetry",
-        "className": "BrowserSession",
-        "methodName": "collectTelemetry"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.collectAnimations",
-        "className": "BrowserSession",
-        "methodName": "collectAnimations"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.measurePixelContrast",
-        "className": "BrowserSession",
-        "methodName": "measurePixelContrast"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.downscaleJpegIfNeeded",
-        "className": "BrowserSession",
-        "methodName": "downscaleJpegIfNeeded"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.captureScreenshot",
-        "className": "BrowserSession",
-        "methodName": "captureScreenshot"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.captureStructured",
-        "className": "BrowserSession",
-        "methodName": "captureStructured"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.setViewport",
-        "className": "BrowserSession",
-        "methodName": "setViewport"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.captureMultiViewport",
-        "className": "BrowserSession",
-        "methodName": "captureMultiViewport"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.collectFunctionalSnapshot",
-        "className": "BrowserSession",
-        "methodName": "collectFunctionalSnapshot"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
-      "type": "method",
-      "data": {
-        "name": "BrowserSession.close",
-        "className": "BrowserSession",
-        "methodName": "close"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ElementStyleSample",
-      "type": "interface",
-      "data": {
-        "name": "ElementStyleSample"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#InteractiveElementHint",
-      "type": "interface",
-      "data": {
-        "name": "InteractiveElementHint"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BlockingOverlayInfo",
-      "type": "interface",
-      "data": {
-        "name": "BlockingOverlayInfo"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ResponsiveChecks",
-      "type": "interface",
-      "data": {
-        "name": "ResponsiveChecks"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ViewportCaptureSpec",
-      "type": "interface",
-      "data": {
-        "name": "ViewportCaptureSpec"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#MultiViewportCapture",
-      "type": "interface",
-      "data": {
-        "name": "MultiViewportCapture"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#PageTelemetry",
-      "type": "interface",
-      "data": {
-        "name": "PageTelemetry"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ScreenshotResult",
-      "type": "interface",
-      "data": {
-        "name": "ScreenshotResult"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#AnimationTelemetry",
-      "type": "interface",
-      "data": {
-        "name": "AnimationTelemetry"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSessionOptions",
-      "type": "interface",
-      "data": {
-        "name": "BrowserSessionOptions"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateOptions",
-      "type": "interface",
-      "data": {
-        "name": "NavigateOptions"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateResult",
-      "type": "interface",
-      "data": {
-        "name": "NavigateResult"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#CaptureScreenshotOptions",
-      "type": "interface",
-      "data": {
-        "name": "CaptureScreenshotOptions"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
-      "type": "function",
-      "data": {
-        "name": "normalizeUrl"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
-      "type": "function",
-      "data": {
-        "name": "isNetworkError"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactTelemetryForPrompt",
-      "type": "function",
-      "data": {
-        "name": "compactTelemetryForPrompt"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactAnimationsForPrompt",
-      "type": "function",
-      "data": {
-        "name": "compactAnimationsForPrompt"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
-      "type": "function",
-      "data": {
-        "name": "openBrowserSession"
+        "name": "formatAuditSkillsCatalog"
       }
     },
     {
@@ -783,51 +325,172 @@
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
       "type": "file",
       "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-        "name": "designAgency.ts"
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+        "name": "contrast.ts"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#AuditOptions",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#RgbaColor",
       "type": "interface",
       "data": {
-        "name": "AuditOptions"
+        "name": "RgbaColor"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#JudgeCaptureItem",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#ContrastSample",
       "type": "interface",
       "data": {
-        "name": "JudgeCaptureItem"
+        "name": "ContrastSample"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#loadManifesto",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
       "type": "function",
       "data": {
-        "name": "loadManifesto"
+        "name": "clampChannel"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "function",
       "data": {
-        "name": "saveCaptures"
+        "name": "parseChannel"
       }
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
       "type": "function",
       "data": {
-        "name": "startAgency"
+        "name": "parseAlpha"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "type": "function",
+      "data": {
+        "name": "parseCssColor"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "type": "function",
+      "data": {
+        "name": "rgbToHex"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
+      "type": "function",
+      "data": {
+        "name": "srgbToLinear"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "type": "function",
+      "data": {
+        "name": "relativeLuminance"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "type": "function",
+      "data": {
+        "name": "compositeForeground"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
+      "type": "function",
+      "data": {
+        "name": "contrastRatio"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
+      "type": "function",
+      "data": {
+        "name": "isLargeText"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
+      "type": "function",
+      "data": {
+        "name": "wcagGrade"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "function",
+      "data": {
+        "name": "percentile"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "type": "function",
+      "data": {
+        "name": "computeMedianRgbAndVariance"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
+      "type": "function",
+      "data": {
+        "name": "parseFontWeight"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "type": "function",
+      "data": {
+        "name": "buildContrastSample"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+        "name": "env.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "function",
+      "data": {
+        "name": "hasApiKey"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "type": "function",
+      "data": {
+        "name": "loadEnv"
       }
     },
     {
@@ -1010,6 +673,14 @@
     },
     {
       "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#JudgeToolDefinition",
+      "type": "interface",
+      "data": {
+        "name": "JudgeToolDefinition"
+      }
+    },
+    {
+      "graphType": "Code",
       "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#getAgencyModel",
       "type": "function",
       "data": {
@@ -1050,19 +721,10 @@
     },
     {
       "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
-      "type": "file",
-      "data": {
-        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
-        "name": "prompts.ts"
-      }
-    },
-    {
-      "graphType": "Code",
-      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignerSystemPrompt",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
       "type": "function",
       "data": {
-        "name": "buildDesignerSystemPrompt"
+        "name": "invokeJudgeWithTools"
       }
     },
     {
@@ -1125,6 +787,23 @@
     },
     {
       "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+        "name": "saveScreenshot.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts#saveScreenshot",
+      "type": "function",
+      "data": {
+        "name": "saveScreenshot"
+      }
+    },
+    {
+      "graphType": "Code",
       "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
       "type": "file",
       "data": {
@@ -1139,6 +818,539 @@
       "data": {
         "name": "takeScreenshot"
       }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+        "name": "index.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts#startMcpServer",
+      "type": "function",
+      "data": {
+        "name": "startMcpServer"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+        "name": "browserSession.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "type": "class",
+      "data": {
+        "name": "BrowserSession"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.open",
+        "className": "BrowserSession",
+        "methodName": "open"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.navigate",
+        "className": "BrowserSession",
+        "methodName": "navigate"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.waitForFonts",
+        "className": "BrowserSession",
+        "methodName": "waitForFonts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.gradualScroll",
+        "className": "BrowserSession",
+        "methodName": "gradualScroll"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.focusHashSection",
+        "className": "BrowserSession",
+        "methodName": "focusHashSection"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.collectTelemetry",
+        "className": "BrowserSession",
+        "methodName": "collectTelemetry"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.collectAnimations",
+        "className": "BrowserSession",
+        "methodName": "collectAnimations"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.measurePixelContrast",
+        "className": "BrowserSession",
+        "methodName": "measurePixelContrast"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.downscaleJpegIfNeeded",
+        "className": "BrowserSession",
+        "methodName": "downscaleJpegIfNeeded"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.captureScreenshot",
+        "className": "BrowserSession",
+        "methodName": "captureScreenshot"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.captureStructured",
+        "className": "BrowserSession",
+        "methodName": "captureStructured"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.setViewport",
+        "className": "BrowserSession",
+        "methodName": "setViewport"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.captureMultiViewport",
+        "className": "BrowserSession",
+        "methodName": "captureMultiViewport"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.collectFunctionalSnapshot",
+        "className": "BrowserSession",
+        "methodName": "collectFunctionalSnapshot"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.collectDesignTokens",
+        "className": "BrowserSession",
+        "methodName": "collectDesignTokens"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
+      "type": "method",
+      "data": {
+        "name": "BrowserSession.close",
+        "className": "BrowserSession",
+        "methodName": "close"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ElementStyleSample",
+      "type": "interface",
+      "data": {
+        "name": "ElementStyleSample"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#InteractiveElementHint",
+      "type": "interface",
+      "data": {
+        "name": "InteractiveElementHint"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BlockingOverlayInfo",
+      "type": "interface",
+      "data": {
+        "name": "BlockingOverlayInfo"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ResponsiveChecks",
+      "type": "interface",
+      "data": {
+        "name": "ResponsiveChecks"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ViewportCaptureSpec",
+      "type": "interface",
+      "data": {
+        "name": "ViewportCaptureSpec"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#MultiViewportCapture",
+      "type": "interface",
+      "data": {
+        "name": "MultiViewportCapture"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#PageTelemetry",
+      "type": "interface",
+      "data": {
+        "name": "PageTelemetry"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenCount",
+      "type": "interface",
+      "data": {
+        "name": "DesignTokenCount"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenTypographySample",
+      "type": "interface",
+      "data": {
+        "name": "DesignTokenTypographySample"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenTelemetry",
+      "type": "interface",
+      "data": {
+        "name": "DesignTokenTelemetry"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ScreenshotResult",
+      "type": "interface",
+      "data": {
+        "name": "ScreenshotResult"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#AnimationTelemetry",
+      "type": "interface",
+      "data": {
+        "name": "AnimationTelemetry"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSessionOptions",
+      "type": "interface",
+      "data": {
+        "name": "BrowserSessionOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateOptions",
+      "type": "interface",
+      "data": {
+        "name": "NavigateOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateResult",
+      "type": "interface",
+      "data": {
+        "name": "NavigateResult"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#CaptureScreenshotOptions",
+      "type": "interface",
+      "data": {
+        "name": "CaptureScreenshotOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
+      "type": "function",
+      "data": {
+        "name": "normalizeUrl"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
+      "type": "function",
+      "data": {
+        "name": "isNetworkError"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactTelemetryForPrompt",
+      "type": "function",
+      "data": {
+        "name": "compactTelemetryForPrompt"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactAnimationsForPrompt",
+      "type": "function",
+      "data": {
+        "name": "compactAnimationsForPrompt"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactDesignTokensForPrompt",
+      "type": "function",
+      "data": {
+        "name": "compactDesignTokensForPrompt"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
+      "type": "function",
+      "data": {
+        "name": "openBrowserSession"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+        "name": "designAgency.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#AuditOptions",
+      "type": "interface",
+      "data": {
+        "name": "AuditOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#JudgeCaptureItem",
+      "type": "interface",
+      "data": {
+        "name": "JudgeCaptureItem"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "type": "function",
+      "data": {
+        "name": "saveCaptures"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "type": "function",
+      "data": {
+        "name": "startAgency"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+        "name": "designSystemAgency.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#DesignSystemOptions",
+      "type": "interface",
+      "data": {
+        "name": "DesignSystemOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#DesignSystemCaptureItem",
+      "type": "interface",
+      "data": {
+        "name": "DesignSystemCaptureItem"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#resolveMode",
+      "type": "function",
+      "data": {
+        "name": "resolveMode"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#findFencedBlocks",
+      "type": "function",
+      "data": {
+        "name": "findFencedBlocks"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#extractTokenBlock",
+      "type": "function",
+      "data": {
+        "name": "extractTokenBlock"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#writeTextFile",
+      "type": "function",
+      "data": {
+        "name": "writeTextFile"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#readOptionalFile",
+      "type": "function",
+      "data": {
+        "name": "readOptionalFile"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#saveCaptures",
+      "type": "function",
+      "data": {
+        "name": "saveCaptures"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "type": "function",
+      "data": {
+        "name": "generateDesignSystem"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "type": "file",
+      "data": {
+        "path": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+        "name": "prompts.ts"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#BuildDesignSystemPromptOptions",
+      "type": "interface",
+      "data": {
+        "name": "BuildDesignSystemPromptOptions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignerSystemPrompt",
+      "type": "function",
+      "data": {
+        "name": "buildDesignerSystemPrompt"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#tokenFormatInstructions",
+      "type": "function",
+      "data": {
+        "name": "tokenFormatInstructions"
+      }
+    },
+    {
+      "graphType": "Code",
+      "id": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignSystemPrompt",
+      "type": "function",
+      "data": {
+        "name": "buildDesignSystemPrompt"
+      }
     }
   ],
   "edges": [
@@ -1146,26 +1358,6 @@
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/IshaderRegistry.ts",
       "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/IshaderRegistry.ts#IShaderRegistry",
       "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts#saveScreenshot",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "to": "node:fs/promises",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "to": "node:path",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
-      "type": "IMPORTS"
     },
     {
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/tsup.config.ts",
@@ -1178,883 +1370,58 @@
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#RgbaColor",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#AuditSkillMetadata",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#ContrastSample",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadManifesto",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#listAuditSkills",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#getAuditSkill",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadAuditSkillContent",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadAuditSkillContent",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#getAuditSkill",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadAuditSkillContent",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#loadContent",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts#formatAuditSkillsCatalog",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "node:fs",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "node:path",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "node:url",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/dotenv@18.0.5/node_modules/dotenv/dist/index.d.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts#startMcpServer",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@modelcontextprotocol+sdk@1.30.0_@cfworker+json-schema@4.1.8_zod@4.6.4/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.d.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@modelcontextprotocol+sdk@1.30.0_@cfworker+json-schema@4.1.8_zod@4.6.4/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.d.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/zod@4.6.4/node_modules/zod/index.d.cts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
       "to": "node:fs/promises",
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
       "to": "node:path",
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
       "to": "node:url",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/index.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/referenceAgency.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/qaAgency.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserTool.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasOpaqueBackground",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#parseDurationMs",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasPositiveDuration",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasPositiveDuration",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#getClippedTextRect",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#role",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ElementStyleSample",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#InteractiveElementHint",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BlockingOverlayInfo",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ResponsiveChecks",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ViewportCaptureSpec",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#MultiViewportCapture",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#PageTelemetry",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ScreenshotResult",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#AnimationTelemetry",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSessionOptions",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateOptions",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateResult",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#CaptureScreenshotOptions",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactTelemetryForPrompt",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactAnimationsForPrompt",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
-      "type": "DEFINES"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
-      "type": "CALLS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@browserbasehq+stagehand@4.5.0/node_modules/@browserbasehq/stagehand/dist/index.d.mts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts",
       "type": "IMPORTS"
     },
     {
@@ -2563,153 +1930,333 @@
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#AuditOptions",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#RgbaColor",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#JudgeCaptureItem",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#ContrastSample",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#loadManifesto",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
       "type": "DEFINES"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.getSession",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.addCapture",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.closeSession",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseAlpha",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#toHex",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#srgbToLinear",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#loadManifesto",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
       "type": "CALLS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "node:fs/promises",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#clampChannel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#percentile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseCssColor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#computeMedianRgbAndVariance",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#compositeForeground",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#relativeLuminance",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#contrastRatio",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#parseFontWeight",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#isLargeText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#rgbToHex",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#buildContrastSample",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts#wcagGrade",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#loadEnv",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts#hasApiKey",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "to": "node:fs",
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
       "to": "node:path",
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
       "to": "node:url",
       "type": "IMPORTS"
     },
     {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
-      "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts",
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/dotenv@18.0.5/node_modules/dotenv/dist/index.d.ts",
       "type": "IMPORTS"
     },
     {
@@ -2934,6 +2481,11 @@
     },
     {
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#JudgeToolDefinition",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
       "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#getAgencyModel",
       "type": "DEFINES"
     },
@@ -2979,6 +2531,41 @@
     },
     {
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeModel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#getAgencyModel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeModel",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#extractMessageText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#execute",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#invokeJudgeWithTools",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts#extractMessageText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
       "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@langchain+core@1.2.13_@opentelemetry+api@1.9.1_openai@7.74.1_zod@4.6.4_/node_modules/@langchain/core/dist/messages/index.d.ts",
       "type": "IMPORTS"
     },
@@ -2996,11 +2583,6 @@
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
       "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
       "type": "IMPORTS"
-    },
-    {
-      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
-      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignerSystemPrompt",
-      "type": "DEFINES"
     },
     {
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/qaAgency.ts",
@@ -3168,6 +2750,26 @@
       "type": "IMPORTS"
     },
     {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts#saveScreenshot",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "to": "node:fs/promises",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "to": "node:path",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
+      "type": "IMPORTS"
+    },
+    {
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
       "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts#takeScreenshot",
       "type": "DEFINES"
@@ -3196,27 +2798,1109 @@
       "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
       "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
       "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts#startMcpServer",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@modelcontextprotocol+sdk@1.30.0_@cfworker+json-schema@4.1.8_zod@4.6.4/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.d.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@modelcontextprotocol+sdk@1.30.0_@cfworker+json-schema@4.1.8_zod@4.6.4/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.d.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/zod@4.6.4/node_modules/zod/index.d.cts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "node:fs/promises",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "node:path",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "node:url",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/index.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/referenceAgency.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/qaAgency.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserTool.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.waitForFonts",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.gradualScroll",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.focusHashSection",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#pick",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasOpaqueBackground",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#parseDurationMs",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasPositiveDuration",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#hasPositiveDuration",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#getClippedTextRect",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#role",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectTelemetry",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.downscaleJpegIfNeeded",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.measurePixelContrast",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#resolve",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.navigate",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.setViewport",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#selectorFor",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cssEscape",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isVisible",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#cleanText",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isRootSelector",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isTransparent",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isTransparent",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isTransparent",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#tally",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#toSorted",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ElementStyleSample",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#InteractiveElementHint",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BlockingOverlayInfo",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ResponsiveChecks",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ViewportCaptureSpec",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#MultiViewportCapture",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#PageTelemetry",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenCount",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenTypographySample",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#DesignTokenTelemetry",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#ScreenshotResult",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#AnimationTelemetry",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSessionOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#NavigateResult",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#CaptureScreenshotOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#normalizeUrl",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#isNetworkError",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactTelemetryForPrompt",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactAnimationsForPrompt",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#compactDesignTokensForPrompt",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#openBrowserSession",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/node_modules/.pnpm/@browserbasehq+stagehand@4.5.0/node_modules/@browserbasehq/stagehand/dist/index.d.mts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#AuditOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#JudgeCaptureItem",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.getSession",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.addCapture",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.closeSession",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureMultiViewport",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#saveCaptures",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectFunctionalSnapshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts#startAgency",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "node:fs/promises",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "node:path",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#DesignSystemOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#DesignSystemCaptureItem",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#resolveMode",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#findFencedBlocks",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#extractTokenBlock",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#extractTokenBlock",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#findFencedBlocks",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#extractTokenBlock",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#findFencedBlocks",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#writeTextFile",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#readOptionalFile",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#saveCaptures",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#resolveMode",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.getSession",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureScreenshot",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.addCapture",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#saveCaptures",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts#BrowserSessionManager.closeSession",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.open",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.captureStructured",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#saveCaptures",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectDesignTokens",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.collectAnimations",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts#BrowserSession.close",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#readOptionalFile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#readOptionalFile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#writeTextFile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#extractTokenBlock",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#generateDesignSystem",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts#writeTextFile",
+      "type": "CALLS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "node:fs/promises",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "node:path",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts",
+      "type": "IMPORTS"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#BuildDesignSystemPromptOptions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignerSystemPrompt",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#tokenFormatInstructions",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignSystemPrompt",
+      "type": "DEFINES"
+    },
+    {
+      "from": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#buildDesignSystemPrompt",
+      "to": "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts#tokenFormatInstructions",
+      "type": "CALLS"
     }
   ],
   "mtimes": {
     "/home/jooj/Documents/MicroSpark/packages/cli/src/index.ts": 1789253072601.3298,
     "/home/jooj/Documents/MicroSpark/packages/cli/tsup.config.ts": 1789253072601.3298,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts": 1797960295377.6853,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/index.ts": 1797993800585.0073,
     "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/IshaderRegistry.ts": 1789515611826.1746,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/index.ts": 1797821839311.3708,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts": 1797960226668.6848,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts": 1797960258629.685,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserTool.ts": 1797960258646.685,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts": 1797823028238.319,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts": 1797960295360.6853,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts": 1797821839306.3708,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts": 1797960226658.6848,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts": 1797960226680.6848,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts": 1797960258686.685,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/qaAgency.ts": 1797960295372.6853,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/referenceAgency.ts": 1797960295367.6853,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts": 1796163289942.0686,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts": 1797960226675.6848,
-    "/home/jooj/Documents/MicroSpark/packages/mcp/tsup.config.ts": 1797362857978.4812
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/registry/index.ts": 1797970077866.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/auditSkills.ts": 1797971472052.8254,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSession.ts": 1797993800544.007,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserSessionManager.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/browserTool.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/contrast.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designAgency.ts": 1797993800577.0073,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/designSystemAgency.ts": 1797993800572.0073,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/env.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/functionalSnapshot.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/model.ts": 1797971977067.247,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/prompts.ts": 1797993800563.0073,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/qaAgency.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/referenceAgency.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/saveScreenshot.ts": 1797970074467.9946,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/src/utils/takeScreenshot.ts": 1797970077867.0066,
+    "/home/jooj/Documents/MicroSpark/packages/mcp/tsup.config.ts": 1797970077868.0066
   }
 }
