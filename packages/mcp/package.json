@@ -13,7 +13,8 @@
   },
   "files": [
     "dist",
-    "DESIGN.md"
+    "DESIGN.md",
+    "skills"
   ],
   "scripts": {
     "build": "tsup",

@@ -24,6 +24,20 @@ export interface ReferenceOptions {
   closeSession?: boolean;
 }
 
+export interface ReferenceCaptureImage {
+  label: string;
+  width: number;
+  height: number;
+  viewportOnly: boolean;
+  mimeType: string;
+  base64: string;
+}
+
+export interface AnalyzeReferenceResult {
+  markdown: string;
+  captures: ReferenceCaptureImage[];
+}
+
 interface ReferenceCaptureItem {
   label: string;
   width: number;
@@ -42,7 +56,7 @@ interface ReferenceCaptureItem {
 export async function analyzeReference(
   url?: string,
   options: ReferenceOptions = {}
-): Promise<string> {
+): Promise<AnalyzeReferenceResult> {
   if (!options.sessionId && !url) {
     throw new Error("Informe 'sessionId' ou 'url' para analisar uma referência.");
   }
@@ -167,5 +181,17 @@ Return ONLY the filled REFERENCE.md.`;
     });
   }
 
-  return await invokeJudgeModel(REFERENCE_ANALYST_SYSTEM_PROMPT, messageContent);
+  const markdown = await invokeJudgeModel(REFERENCE_ANALYST_SYSTEM_PROMPT, messageContent);
+
+  return {
+    markdown,
+    captures: captures.map((cap) => ({
+      label: cap.label,
+      width: cap.width,
+      height: cap.height,
+      viewportOnly: cap.viewportOnly,
+      mimeType: cap.shot.mimeType,
+      base64: cap.shot.base64,
+    })),
+  };
 }

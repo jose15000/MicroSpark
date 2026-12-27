@@ -69,14 +69,14 @@ export interface ResponsiveChecks {
 export type ViewportPresetName = "desktop" | "laptop" | "mobile";
 
 export interface ViewportCaptureSpec {
-  name: ViewportPresetName;
+  name: ViewportPresetName | "desktop-fold";
   width: number;
   height: number;
   viewportOnly: boolean;
 }
 
 export interface MultiViewportCapture {
-  name: ViewportPresetName;
+  name: ViewportPresetName | "desktop-fold";
   width: number;
   height: number;
   viewportOnly: boolean;
@@ -84,6 +84,7 @@ export interface MultiViewportCapture {
 }
 
 export const MULTI_VIEWPORT_PRESETS: ViewportCaptureSpec[] = [
+  { name: "desktop-fold", width: 1440, height: 900, viewportOnly: true },
   { name: "desktop", width: 1440, height: 900, viewportOnly: false },
   { name: "laptop", width: 1280, height: 800, viewportOnly: true },
   { name: "mobile", width: 375, height: 844, viewportOnly: false },
@@ -216,8 +217,8 @@ type BrowserHandle = Awaited<ReturnType<typeof localBrowser.launch>>;
 const DEFAULT_VIEWPORT = { width: 1440, height: 900 };
 const DEFAULT_DEVICE_SCALE_FACTOR = 1;
 const MAX_CSS_HEIGHT = 8000;
-const MAX_IMAGE_WIDTH = 1080;
-const MAX_IMAGE_PIXELS = 1_800_000;
+const MAX_IMAGE_WIDTH = 1440;
+const MAX_IMAGE_PIXELS = 2_400_000;
 const MAX_IMAGE_BYTES = 2_500_000;
 
 export function normalizeUrl(url: string): string {

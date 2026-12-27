@@ -45,6 +45,7 @@ export interface AuditOptions {
   captureIds?: string[];
   findings?: string;
   closeSession?: boolean;
+  skills?: string[];
 }
 
 interface JudgeCaptureItem {
@@ -294,33 +295,55 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
     });
   }
 
-  const skills = listAuditSkills();
-  const loadSkillTool: JudgeToolDefinition = {
-    name: "load_skill",
-    description:
-      "Carrega sob demanda uma skill estética especializada para complementar a auditoria quando ela fizer sentido para o site auditado e não conflitar com DESIGN_SYSTEM.md, REFERENCE.md ou intent.",
-    parameters: {
-      type: "object",
-      properties: {
-        skillId: {
-          type: "string",
-          enum: skills.map((s) => s.id),
-          description: "ID da skill a ser carregada.",
-        },
-      },
-      required: ["skillId"],
-      additionalProperties: false,
-    },
-    execute: async (args) => {
-      const skillId = typeof args.skillId === "string" ? args.skillId : "";
-      return await loadAuditSkillContent(skillId);
-    },
-  };
+  const allSkills = listAuditSkills();
+  const requestedSkillIds = Array.from(
+    new Set((options.skills ?? []).map((id) => id.trim()).filter(Boolean))
+  );
+  const preloadedSkillSections: string[] = [];
+  for (const skillId of requestedSkillIds) {
+    const content = await loadAuditSkillContent(skillId);
+    preloadedSkillSections.push(`### Skill: ${skillId}\n\n${content}`);
+  }
+  const preloadedSkillsMd =
+    preloadedSkillSections.length > 0 ? preloadedSkillSections.join("\n\n---\n\n") : undefined;
+
+  const remainingSkills = allSkills.filter((s) => !requestedSkillIds.includes(s.id));
+  const judgeTools: JudgeToolDefinition[] =
+    remainingSkills.length > 0
+      ? [
+          {
+            name: "load_skill",
+            description:
+              "Carrega sob demanda uma skill estética especializada para complementar a auditoria quando ela fizer sentido para o site auditado e não conflitar com DESIGN_SYSTEM.md, REFERENCE.md ou intent.",
+            parameters: {
+              type: "object",
+              properties: {
+                skillId: {
+                  type: "string",
+                  enum: remainingSkills.map((s) => s.id),
+                  description: "ID da skill a ser carregada.",
+                },
+              },
+              required: ["skillId"],
+              additionalProperties: false,
+            },
+            execute: async (args) => {
+              const skillId = typeof args.skillId === "string" ? args.skillId : "";
+              return await loadAuditSkillContent(skillId);
+            },
+          },
+        ]
+      : [];
 
   const result = await invokeJudgeWithTools(
-    buildDesignerSystemPrompt(formatAuditSkillsCatalog(), referenceMd, designSystemMd),
+    buildDesignerSystemPrompt(
+      formatAuditSkillsCatalog(),
+      referenceMd,
+      designSystemMd,
+      preloadedSkillsMd
+    ),
     messageContent,
-    [loadSkillTool],
+    judgeTools,
     { maxToolRounds: 2 }
   );
 

@@ -9,8 +9,13 @@ import { fileURLToPath } from "node:url";
 import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { shadersRegistry } from "./registry/index.js";
 import { startAgency } from "./utils/designAgency.js";
-import { generateDesignSystem } from "./utils/designSystemAgency.js";
+import { loadDesignSystemGrillSkill } from "./utils/designSystemSkill.js";
 import { analyzeReference } from "./utils/referenceAgency.js";
+import {
+  REFERENCE_AGGREGATOR_IDS,
+  formatReferenceSearchResult,
+  searchReferenceAggregators,
+} from "./utils/referenceAggregators.js";
 import { verifyFunctionalIntegrity } from "./utils/qaAgency.js";
 import { browserSessionManager } from "./utils/browserSessionManager.js";
 import {
@@ -65,6 +70,25 @@ server.resource(
       };
     }
   }
+);
+
+server.resource(
+  "Design System via Grill",
+  "microspark://skills/design-system-grill",
+  {
+    description:
+      "Skill de criação de design system por interrogatório grill-me (máx. 10 perguntas), gerando DESIGN.md com ledger de decisões auditável e tokens no formato do projeto.",
+    mimeType: "text/markdown",
+  },
+  async (uri) => ({
+    contents: [
+      {
+        uri: uri.href,
+        mimeType: "text/markdown",
+        text: await loadDesignSystemGrillSkill(),
+      },
+    ],
+  })
 );
 
 // Shader Resources (Permite ao agente descobrir quais shaders anti-slop existem)
@@ -170,7 +194,9 @@ server.tool(
     designSystemPath: z
       .string()
       .optional()
-      .describe("Opcional: caminho para um DESIGN_SYSTEM.md para validar aderência aos tokens e regras do projeto."),
+      .describe(
+        "Opcional: caminho para um DESIGN.md (ou DESIGN_SYSTEM.md) para validar aderência aos tokens e regras do projeto."
+      ),
     intent: z
       .string()
       .optional()
@@ -198,6 +224,12 @@ server.tool(
       .array(z.string())
       .optional()
       .describe("Opcional: termos de itens removidos intencionalmente para não gerar alerta de remoção."),
+    skills: z
+      .array(z.string())
+      .optional()
+      .describe(
+        "Opcional: IDs de skills estéticas a pré-carregar obrigatoriamente na auditoria (ex.: ['microspark-manifesto'])."
+      ),
   },
   async ({
     url,
@@ -213,6 +245,7 @@ server.tool(
     saveSnapshotPath,
     compareSnapshotPath,
     expectedChanges,
+    skills,
   }) => {
     try {
       const report = await startAgency(url, {
@@ -228,6 +261,7 @@ server.tool(
         saveSnapshotPath,
         compareSnapshotPath,
         expectedChanges,
+        skills,
       });
       return {
         content: [
@@ -327,40 +361,88 @@ server.tool(
 
 server.tool(
   "references",
-  "Analisa um site de referência em modo single-shot e retorna um REFERENCE.md preenchido. Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
+  "Busca referências reais em agregadores (Godly, Minimal Gallery, Httpster ao vivo; links prontos para Awwwards, SiteInspire, Land-book, Lapa Ninja, Landing.love e Mobbin) e analisa um site em modo single-shot retornando REFERENCE.md medido + screenshot(s) reais para o agente gerador enxergar a referência. `action` é inferido como 'search' quando `query`/`sources` forem informados sem `url`/`sessionId`; caso contrário 'analyze'.",
   {
+    action: z
+      .enum(["analyze", "search"])
+      .optional()
+      .describe("Opcional: 'search' para buscar em agregadores ou 'analyze' para extrair REFERENCE.md + imagens de uma URL/sessão."),
+    query: z
+      .string()
+      .optional()
+      .describe("Modo 'search': termos de busca, gênero ou direção estética (ex.: 'editorial typography dark', 'minimal portfolio')."),
+    sources: z
+      .array(z.enum(REFERENCE_AGGREGATOR_IDS))
+      .optional()
+      .describe("Modo 'search': agregadores a consultar. Se omitido, busca nos 3 abertos (godly, minimal-gallery, httpster) e lista links manuais dos demais."),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(15)
+      .optional()
+      .default(6)
+      .describe("Modo 'search': quantidade máxima de referências retornadas."),
     url: z
       .string()
       .optional()
-      .describe("URL do site de referência (obrigatório se `sessionId` não for informado)."),
+      .describe("Modo 'analyze': URL do site de referência (obrigatório se `sessionId` não for informado)."),
     sessionId: z
       .string()
       .optional()
-      .describe("ID da sessão aberta via tool `browser` com capturas e `interactionLog`."),
+      .describe("Modo 'analyze': ID da sessão aberta via tool `browser` com capturas e `interactionLog`."),
     captureIds: z
       .array(z.string())
       .optional()
-      .describe("Opcional: IDs específicos de capturas da sessão (máx. 4 enviadas ao juiz)."),
+      .describe("Modo 'analyze': IDs específicos de capturas da sessão (máx. 4 enviadas ao juiz)."),
     findings: z
       .string()
       .optional()
-      .describe("Opcional: observações de layout, movimento e interação coletadas pelo modelo principal."),
+      .describe("Modo 'analyze': observações de layout, movimento e interação coletadas pelo modelo principal."),
     closeSession: z
       .boolean()
       .optional()
-      .describe("Opcional: se true, encerra a sessão `browser` após ler as evidências."),
+      .describe("Modo 'analyze': se true, encerra a sessão `browser` após ler as evidências."),
     screenshotPath: z
       .string()
       .optional()
-      .describe("Opcional: caminho onde salvar o(s) screenshot(s) capturado(s)."),
+      .describe("Modo 'analyze': caminho onde salvar o(s) screenshot(s) capturado(s)."),
     focus: z
       .string()
       .optional()
-      .describe("Opcional: seção, interação ou detalhe específico que o juiz deve priorizar no REFERENCE.md."),
+      .describe("Modo 'analyze': seção, interação ou detalhe específico que o juiz deve priorizar no REFERENCE.md."),
+    includeImages: z
+      .boolean()
+      .optional()
+      .default(true)
+      .describe("Modo 'analyze': quando true, inclui o(s) screenshot(s) capturado(s) como bloco(s) de imagem junto do REFERENCE.md."),
   },
-  async ({ url, sessionId, captureIds, findings, closeSession, screenshotPath, focus }) => {
+  async ({
+    action,
+    query,
+    sources,
+    limit,
+    url,
+    sessionId,
+    captureIds,
+    findings,
+    closeSession,
+    screenshotPath,
+    focus,
+    includeImages,
+  }) => {
     try {
-      const referenceMd = await analyzeReference(url, {
+      const effectiveAction =
+        action ?? (!url && !sessionId && (query || (sources && sources.length > 0)) ? "search" : "analyze");
+
+      if (effectiveAction === "search") {
+        const result = await searchReferenceAggregators({ query, sources, limit });
+        return {
+          content: [{ type: "text" as const, text: formatReferenceSearchResult(result) }],
+        };
+      }
+
+      const result = await analyzeReference(url, {
         sessionId,
         captureIds,
         findings,
@@ -368,14 +450,30 @@ server.tool(
         screenshotPath,
         focus,
       });
-      return { content: [{ type: "text" as const, text: referenceMd }] };
+
+      const content: Array<
+        | { type: "text"; text: string }
+        | { type: "image"; data: string; mimeType: string }
+      > = [{ type: "text" as const, text: result.markdown }];
+
+      if (includeImages) {
+        for (const cap of result.captures) {
+          content.push({
+            type: "image" as const,
+            data: cap.base64,
+            mimeType: cap.mimeType,
+          });
+        }
+      }
+
+      return { content };
     } catch (error: unknown) {
       return {
         isError: true,
         content: [
           {
             type: "text" as const,
-            text: `Erro ao analisar referência: ${error instanceof Error ? error.message : String(error)}`,
+            text: `Erro na tool references: ${error instanceof Error ? error.message : String(error)}`,
           },
         ],
       };
@@ -385,107 +483,19 @@ server.tool(
 
 server.tool(
   "design_system",
-  "Gera, extrai ou evolui um DESIGN_SYSTEM.md híbrido (regras para LLMs + tokens executáveis em CSS, Tailwind v4 @theme ou W3C JSON). Sem url/sessionId opera em 'create'; com url/sessionId sem briefing opera em 'extract'; com ambos opera em 'evolve'.",
-  {
-    mode: z
-      .enum(["create", "extract", "evolve"])
-      .optional()
-      .describe("Opcional: força o modo ('create', 'extract' ou 'evolve'). Inferido automaticamente se omitido."),
-    brief: z
-      .string()
-      .optional()
-      .describe("Briefing, direção estética, público ou objetivos do Design System."),
-    brandName: z
-      .string()
-      .optional()
-      .describe("Opcional: nome da marca ou produto."),
-    referencePath: z
-      .string()
-      .optional()
-      .describe("Opcional: caminho para um REFERENCE.md usado como direção visual."),
-    existingDesignSystemPath: z
-      .string()
-      .optional()
-      .describe("Opcional: caminho para um DESIGN_SYSTEM.md existente a preservar/evoluir."),
-    url: z
-      .string()
-      .optional()
-      .describe("Opcional: URL de um site/app para extrair tokens reais via browser."),
-    sessionId: z
-      .string()
-      .optional()
-      .describe("Opcional: ID de uma sessão aberta via tool `browser`."),
-    captureIds: z
-      .array(z.string())
-      .optional()
-      .describe("Opcional: IDs específicos de capturas da sessão (máx. 4)."),
-    findings: z
-      .string()
-      .optional()
-      .describe("Opcional: observações coletadas pelo agente principal durante a navegação."),
-    closeSession: z
-      .boolean()
-      .optional()
-      .describe("Opcional: se true, encerra a sessão `browser` após ler as evidências."),
-    tokenFormat: z
-      .enum(["css", "tailwind", "json", "all"])
-      .optional()
-      .default("css")
-      .describe("Formato dos tokens executáveis na seção 8: 'css' (:root), 'tailwind' (@theme), 'json' (W3C DTCG) ou 'all'."),
-    outputPath: z
-      .string()
-      .optional()
-      .describe("Opcional: caminho onde gravar o DESIGN_SYSTEM.md gerado."),
-    tokensOutputPath: z
-      .string()
-      .optional()
-      .describe("Opcional: caminho onde gravar o bloco de tokens extraído."),
-    screenshotPath: z
-      .string()
-      .optional()
-      .describe("Opcional: caminho onde salvar o(s) screenshot(s) capturado(s)."),
-  },
-  async ({
-    mode,
-    brief,
-    brandName,
-    referencePath,
-    existingDesignSystemPath,
-    url,
-    sessionId,
-    captureIds,
-    findings,
-    closeSession,
-    tokenFormat,
-    outputPath,
-    tokensOutputPath,
-    screenshotPath,
-  }) => {
+  "Carrega a skill interna design-system-grill para criar um design system por interrogatório grill-me (máx. 10 perguntas, uma por vez), gerando DESIGN.md com ledger de decisões auditável e tokens no formato do projeto. Chame esta tool sempre que pedirem design system, identidade visual, tema ou tokens para um projeto sem sistema (ou quando o brief vier apenas com adjetivos vagos como premium, clean ou moderno) e siga rigorosamente as instruções retornadas diretamente com o usuário.",
+  {},
+  async () => {
     try {
-      const designSystemMd = await generateDesignSystem({
-        mode,
-        brief,
-        brandName,
-        referencePath,
-        existingDesignSystemPath,
-        url,
-        sessionId,
-        captureIds,
-        findings,
-        closeSession,
-        tokenFormat,
-        outputPath,
-        tokensOutputPath,
-        screenshotPath,
-      });
-      return { content: [{ type: "text" as const, text: designSystemMd }] };
+      const skillContent = await loadDesignSystemGrillSkill();
+      return { content: [{ type: "text" as const, text: skillContent }] };
     } catch (error: unknown) {
       return {
         isError: true,
         content: [
           {
             type: "text" as const,
-            text: `Erro ao gerar design system: ${error instanceof Error ? error.message : String(error)}`,
+            text: `Erro ao carregar skill design-system-grill: ${error instanceof Error ? error.message : String(error)}`,
           },
         ],
       };
@@ -536,8 +546,14 @@ export {
 } from "./utils/designAgency.js";
 
 export {
-  generateDesignSystem,
-} from "./utils/designSystemAgency.js";
+  loadDesignSystemGrillSkill,
+} from "./utils/designSystemSkill.js";
+
+export {
+  searchReferenceAggregators,
+  formatReferenceSearchResult,
+  REFERENCE_AGGREGATOR_IDS,
+} from "./utils/referenceAggregators.js";
 
 
 export async function startMcpServer(): Promise<void> {

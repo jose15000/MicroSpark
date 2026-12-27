@@ -49,7 +49,7 @@ const AUDIT_SKILLS: AuditSkillMetadata[] = [
     description:
       "Diretrizes de estética editorial, brutalismo industrial, dark mode de alto contraste, tipografia monumental e superfícies táteis/WebGL.",
     whenToUse:
-      "Carregue SOMENTE quando o site auditado buscar (ou declarar em `intent`) estética dark, editorial, brutalista industrial ou autoral alinhada ao MicroSpark, ou quando for uma landing page/portfólio criativo dark sem `REFERENCE.md` conflitante. NÃO carregue para dashboards SaaS funcionais, sites light-mode minimalistas/corporativos, e-commerces tradicionais, apps utilitários ou quando `REFERENCE.md` definir outra direção estética.",
+      "Carregue em landing pages ou portfólios dark/técnicos/editoriais/autorais — mesmo quando houver `DESIGN_SYSTEM.md` — para reforçar o senso crítico contra AI slop. Só deixe de carregar quando `DESIGN_SYSTEM.md` ou `REFERENCE.md` especificar explicitamente uma estética incompatível (ex.: dashboard SaaS funcional, site light-mode corporativo/minimalista, e-commerce tradicional ou app utilitário).",
     loadContent: loadManifesto,
   },
 ];
