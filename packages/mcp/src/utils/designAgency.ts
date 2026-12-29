@@ -11,6 +11,7 @@ import {
   listAuditSkills,
   loadAuditSkillContent,
 } from "./auditSkills.js";
+import { loadRecipe } from "./recipeRegistry.js";
 import {
   BrowserSession,
   MULTI_VIEWPORT_PRESETS,
@@ -46,6 +47,7 @@ export interface AuditOptions {
   findings?: string;
   closeSession?: boolean;
   skills?: string[];
+  recipeId?: string;
 }
 
 interface JudgeCaptureItem {
@@ -295,9 +297,21 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
     });
   }
 
+  let recipeMd: string | undefined;
+  let recipeAuditSkillId: string | undefined;
+  if (options.recipeId?.trim()) {
+    const loadedRecipe = await loadRecipe(options.recipeId.trim(), { includeReferences: false });
+    recipeMd = loadedRecipe.content;
+    recipeAuditSkillId = loadedRecipe.metadata.auditSkill;
+  }
+
   const allSkills = listAuditSkills();
   const requestedSkillIds = Array.from(
-    new Set((options.skills ?? []).map((id) => id.trim()).filter(Boolean))
+    new Set(
+      [...(options.skills ?? []), ...(recipeAuditSkillId ? [recipeAuditSkillId] : [])]
+        .map((id) => id.trim())
+        .filter(Boolean)
+    )
   );
   const preloadedSkillSections: string[] = [];
   for (const skillId of requestedSkillIds) {
@@ -340,7 +354,8 @@ DOM_TELEMETRY:${JSON.stringify(compactTelemetryForPrompt(shot.telemetry))}${mult
       formatAuditSkillsCatalog(),
       referenceMd,
       designSystemMd,
-      preloadedSkillsMd
+      preloadedSkillsMd,
+      recipeMd
     ),
     messageContent,
     judgeTools,

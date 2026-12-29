@@ -14,7 +14,9 @@
   "files": [
     "dist",
     "DESIGN.md",
-    "skills"
+    "skills",
+    "recipes",
+    "references"
   ],
   "scripts": {
     "build": "tsup",

@@ -10,6 +10,11 @@ import { takeScreenshot } from "./utils/takeScreenshot.js";
 import { shadersRegistry } from "./registry/index.js";
 import { startAgency } from "./utils/designAgency.js";
 import { loadDesignSystemGrillSkill } from "./utils/designSystemSkill.js";
+import {
+  formatRecipesList,
+  listRecipes,
+  loadRecipe,
+} from "./utils/recipeRegistry.js";
 import { analyzeReference } from "./utils/referenceAgency.js";
 import {
   REFERENCE_AGGREGATOR_IDS,
@@ -91,6 +96,50 @@ server.resource(
   })
 );
 
+server.resource(
+  "Receita: Processo em Cenas",
+  "microspark://recipes/processo-em-cenas",
+  {
+    description:
+      "Contrato estrutural, brief de direção de asset e referências medidas para sites narrativos guiados por scroll (processo de transformação em 3 a 5 etapas).",
+    mimeType: "text/markdown",
+  },
+  async (uri) => {
+    const recipe = await loadRecipe("processo-em-cenas", { includeReferences: true });
+    return {
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "text/markdown",
+          text: recipe.combinedMarkdown,
+        },
+      ],
+    };
+  }
+);
+
+server.resource(
+  "recipe",
+  new ResourceTemplate("microspark://recipes/{recipeId}", { list: undefined }),
+  {
+    description: "Recupera uma receita do catálogo pelo seu ID (contrato + brief + referências).",
+    mimeType: "text/markdown",
+  },
+  async (uri, { recipeId }) => {
+    const id = Array.isArray(recipeId) ? recipeId[0] : recipeId;
+    const recipe = await loadRecipe(id, { includeReferences: true });
+    return {
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "text/markdown",
+          text: recipe.combinedMarkdown,
+        },
+      ],
+    };
+  }
+);
+
 // Shader Resources (Permite ao agente descobrir quais shaders anti-slop existem)
 for (const shader of Object.values(shadersRegistry)) {
   server.resource(
@@ -165,7 +214,7 @@ server.tool(
 
 server.tool(
   "audit",
-  "Executa uma auditoria visual grounded neutra por padrão (sem impor o manifesto a todo site), permitindo que o próprio juiz carregue skills estéticas sob demanda (ex.: `microspark-manifesto`) via `load_skill` quando aplicável. Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
+  "Executa uma auditoria visual grounded, agnóstica de estilo e adversarial contra AI slop estrutural (dark e light) por padrão, com Reality Checks (Boxitis, Metrônomo Estrutural e Logo Swap Test) apoiados em `structuralSignals` do DOM. Permite carregar skills estéticas sob demanda (ex.: `microspark-manifesto`) via `load_skill`. Prefira explorar antes com a tool `browser` e passar `sessionId` + `findings`; se apenas `url` for informada, faz captura estruturada rápida e fecha o browser antes de chamar o juiz.",
   {
     url: z
       .string()
@@ -230,6 +279,12 @@ server.tool(
       .describe(
         "Opcional: IDs de skills estéticas a pré-carregar obrigatoriamente na auditoria (ex.: ['microspark-manifesto'])."
       ),
+    recipeId: z
+      .string()
+      .optional()
+      .describe(
+        "Opcional: ID de uma receita do catálogo (ex.: 'processo-em-cenas') para cobrar o contrato da receita e pré-carregar a auditoria específica do gênero."
+      ),
   },
   async ({
     url,
@@ -246,6 +301,7 @@ server.tool(
     compareSnapshotPath,
     expectedChanges,
     skills,
+    recipeId,
   }) => {
     try {
       const report = await startAgency(url, {
@@ -262,6 +318,7 @@ server.tool(
         compareSnapshotPath,
         expectedChanges,
         skills,
+        recipeId,
       });
       return {
         content: [
@@ -482,6 +539,43 @@ server.tool(
 );
 
 server.tool(
+  "get_recipe",
+  "Retorna uma receita estrutural do catálogo Oak/MicroSpark (contrato obrigatório, custos declarados, tells de falha, brief de direção de asset e referências medidas do gênero). Sem `recipeId` (ou com 'list'), lista as receitas disponíveis.",
+  {
+    recipeId: z
+      .string()
+      .optional()
+      .describe("ID da receita (ex.: 'processo-em-cenas'). Omita ou use 'list' para listar o catálogo."),
+    includeReferences: z
+      .boolean()
+      .optional()
+      .default(true)
+      .describe("Quando true, anexa o repertório de exemplares medidos do gênero à receita."),
+  },
+  async ({ recipeId, includeReferences }) => {
+    try {
+      if (!recipeId || recipeId.trim() === "" || recipeId.trim().toLowerCase() === "list") {
+        const recipes = await listRecipes();
+        return { content: [{ type: "text" as const, text: formatRecipesList(recipes) }] };
+      }
+
+      const recipe = await loadRecipe(recipeId, { includeReferences });
+      return { content: [{ type: "text" as const, text: recipe.combinedMarkdown }] };
+    } catch (error: unknown) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: `Erro ao carregar receita: ${error instanceof Error ? error.message : String(error)}`,
+          },
+        ],
+      };
+    }
+  }
+);
+
+server.tool(
   "design_system",
   "Carrega a skill interna design-system-grill para criar um design system por interrogatório grill-me (máx. 10 perguntas, uma por vez), gerando DESIGN.md com ledger de decisões auditável e tokens no formato do projeto. Chame esta tool sempre que pedirem design system, identidade visual, tema ou tokens para um projeto sem sistema (ou quando o brief vier apenas com adjetivos vagos como premium, clean ou moderno) e siga rigorosamente as instruções retornadas diretamente com o usuário.",
   {},
@@ -548,6 +642,13 @@ export {
 export {
   loadDesignSystemGrillSkill,
 } from "./utils/designSystemSkill.js";
+
+export {
+  listRecipes,
+  loadRecipe,
+  formatRecipesList,
+  getRecipeAuditSkillId,
+} from "./utils/recipeRegistry.js";
 
 export {
   searchReferenceAggregators,

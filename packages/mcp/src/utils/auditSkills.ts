@@ -11,6 +11,10 @@ const FALLBACK_MANIFESTO = `# Microspark Aesthetic Manifesto // Anti-AI Design S
 - Superfícies táteis, shaders WebGL ou ruído SVG em vez de blur-blobs e glassmorphism barrento.
 - Contraste real com bordas precisas de 1px em vez de sombras difusas pesadas.`;
 
+const FALLBACK_CAMPANHA_NARRATIVA = `# Auditoria de Gênero — Campanha / Narrativa por Scroll
+- Floor: artefato central quebrado/vazio no estado parado ou reduced-motion, ausência de saída direta para conversão na 1ª dobra, ou loader bloqueando a dobra reprovam sem waiver.
+- Reflex: scroll excessivo (>150vh/cena), cena sem transformação real, inconsistência de luz/câmera entre cenas, vídeo sem poster e pin travado no mobile exigem waiver com custo nomeado.`;
+
 export interface AuditSkillMetadata {
   id: string;
   name: string;
@@ -20,26 +24,45 @@ export interface AuditSkillMetadata {
 }
 
 let cachedManifesto: string | null = null;
+let cachedCampanhaNarrativa: string | null = null;
 
-async function loadManifesto(): Promise<string> {
-  if (cachedManifesto) return cachedManifesto;
-
-  const candidates = [
-    path.resolve(__dirname, "../DESIGN.md"),
-    path.resolve(__dirname, "../../DESIGN.md"),
-    path.resolve(__dirname, "../../../DESIGN.md"),
-  ];
-
+async function loadSkillFile(candidates: string[], fallback: string): Promise<string> {
   for (const candidate of candidates) {
     try {
-      cachedManifesto = await fs.readFile(candidate, "utf-8");
-      return cachedManifesto;
+      return await fs.readFile(candidate, "utf-8");
     } catch {
       // tenta próximo caminho
     }
   }
+  return fallback;
+}
 
-  return FALLBACK_MANIFESTO;
+async function loadManifesto(): Promise<string> {
+  if (cachedManifesto) return cachedManifesto;
+
+  cachedManifesto = await loadSkillFile(
+    [
+      path.resolve(__dirname, "../DESIGN.md"),
+      path.resolve(__dirname, "../../DESIGN.md"),
+      path.resolve(__dirname, "../../../DESIGN.md"),
+    ],
+    FALLBACK_MANIFESTO
+  );
+  return cachedManifesto;
+}
+
+async function loadCampanhaNarrativaSkill(): Promise<string> {
+  if (cachedCampanhaNarrativa) return cachedCampanhaNarrativa;
+
+  cachedCampanhaNarrativa = await loadSkillFile(
+    [
+      path.resolve(__dirname, "../skills/audit-campanha-narrativa.md"),
+      path.resolve(__dirname, "../../skills/audit-campanha-narrativa.md"),
+      path.resolve(__dirname, "../../../skills/audit-campanha-narrativa.md"),
+    ],
+    FALLBACK_CAMPANHA_NARRATIVA
+  );
+  return cachedCampanhaNarrativa;
 }
 
 const AUDIT_SKILLS: AuditSkillMetadata[] = [
@@ -51,6 +74,15 @@ const AUDIT_SKILLS: AuditSkillMetadata[] = [
     whenToUse:
       "Carregue em landing pages ou portfólios dark/técnicos/editoriais/autorais — mesmo quando houver `DESIGN_SYSTEM.md` — para reforçar o senso crítico contra AI slop. Só deixe de carregar quando `DESIGN_SYSTEM.md` ou `REFERENCE.md` especificar explicitamente uma estética incompatível (ex.: dashboard SaaS funcional, site light-mode corporativo/minimalista, e-commerce tradicional ou app utilitário).",
     loadContent: loadManifesto,
+  },
+  {
+    id: "campanha-narrativa",
+    name: "Auditoria de Gênero: Campanha / Narrativa por Scroll",
+    description:
+      "Regras específicas para sites narrativos guiados por scroll (processo-em-cenas): estado parado/fallback, saída direta na 1ª dobra, teto de scroll, peso de mídia e coerência entre cenas.",
+    whenToUse:
+      "Carregue quando a página for um site narrativo guiado por scroll, produto em cenas (processo-em-cenas) ou campanha com seções pinned/vídeo/canvas central.",
+    loadContent: loadCampanhaNarrativaSkill,
   },
 ];
 

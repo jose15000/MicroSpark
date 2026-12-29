@@ -90,6 +90,25 @@ export const MULTI_VIEWPORT_PRESETS: ViewportCaptureSpec[] = [
   { name: "mobile", width: 375, height: 844, viewportOnly: false },
 ];
 
+export interface StructuralSignals {
+  boxedContainerCount: number;
+  pillBadgeCount: number;
+  symmetricCardGridCount: number;
+  wrappedFlexOrphanCount: number;
+  repeatedTexts: Array<{ text: string; count: number }>;
+  repeatedSectionHeaderCount: number;
+  numberedStepListCount: number;
+}
+
+export interface NarrativeSignals {
+  scrollDepthRatio: number;
+  stickyOrPinnedCount: number;
+  videoCount: number;
+  videosWithoutPoster: number;
+  mediaTransferKB: number;
+  directSkipLinks: Array<{ text: string; href: string }>;
+}
+
 export interface PageTelemetry {
   url: string;
   title: string;
@@ -104,6 +123,8 @@ export interface PageTelemetry {
   elements: Record<string, ElementStyleSample | null>;
   contrastSamples?: ContrastSample[];
   responsiveChecks?: ResponsiveChecks;
+  structuralSignals?: StructuralSignals;
+  narrativeSignals?: NarrativeSignals;
 }
 
 export interface DesignTokenCount {
@@ -645,11 +666,284 @@ export class BrowserSession {
           ...(h1Rect ? { h1Rect } : {}),
         };
 
+        const isTransparentColor = (color: string): boolean => {
+          const c = (color || "").trim().toLowerCase();
+          return !c || c === "transparent" || c === "rgba(0, 0, 0, 0)" || c === "rgba(0,0,0,0)";
+        };
+
+        const hasVisibleBorder = (st: CSSStyleDeclaration): boolean => {
+          const bw = parseFloat(st.borderTopWidth || "0");
+          return bw >= 1 && st.borderTopStyle !== "none" && !isTransparentColor(st.borderTopColor);
+        };
+
+        const hasVisibleBox = (st: CSSStyleDeclaration, parentBg?: string): boolean => {
+          if (hasVisibleBorder(st)) return true;
+          const radius = parseFloat(st.borderTopLeftRadius || "0");
+          const hasShadow = !!st.boxShadow && st.boxShadow !== "none";
+          if (hasShadow && radius >= 6) return true;
+          if (parentBg && !isTransparentColor(st.backgroundColor) && st.backgroundColor !== parentBg) {
+            return true;
+          }
+          return false;
+        };
+
+        let boxedContainerCount = 0;
+        let pillBadgeCount = 0;
+        let symmetricCardGridCount = 0;
+        let wrappedFlexOrphanCount = 0;
+        let repeatedSectionHeaderCount = 0;
+        let numberedStepListCount = 0;
+        const repeatedTextMap = new Map<string, number>();
+
+        try {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+
+          const boxCandidates = document.querySelectorAll("section, article, div, li, aside");
+          for (let i = 0; i < boxCandidates.length; i++) {
+            const el = boxCandidates[i] as HTMLElement;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            const st = window.getComputedStyle(el);
+            if (st.display === "none" || st.visibility === "hidden" || parseFloat(st.opacity || "1") === 0) {
+              continue;
+            }
+            if (rect.width >= 160 && rect.width < vw * 0.96 && rect.height >= 80 && rect.height < vh * 0.95) {
+              const radius = parseFloat(st.borderTopLeftRadius || "0");
+              const hasShadow = !!st.boxShadow && st.boxShadow !== "none";
+              if (hasVisibleBorder(st) || (hasShadow && radius >= 6)) {
+                boxedContainerCount++;
+              }
+            }
+          }
+
+          const pillCandidates = document.querySelectorAll("span, div, a");
+          for (let i = 0; i < pillCandidates.length; i++) {
+            const el = pillCandidates[i] as HTMLElement;
+            const rect = el.getBoundingClientRect();
+            if (rect.height < 18 || rect.height > 38 || rect.width < 40 || rect.width > 460) continue;
+            const text = (el.textContent || "").trim();
+            if (!text) continue;
+            const st = window.getComputedStyle(el);
+            if (st.display === "none" || st.visibility === "hidden" || parseFloat(st.opacity || "1") === 0) {
+              continue;
+            }
+            const radius = parseFloat(st.borderTopLeftRadius || "0");
+            if (radius >= Math.min(rect.height / 2, 16) && (hasVisibleBorder(st) || !isTransparentColor(st.backgroundColor))) {
+              pillBadgeCount++;
+            }
+          }
+
+          const layoutContainers = document.querySelectorAll("div, ul, ol, section");
+          for (let i = 0; i < layoutContainers.length; i++) {
+            const el = layoutContainers[i] as HTMLElement;
+            const st = window.getComputedStyle(el);
+            if (st.display !== "grid" && st.display !== "flex") continue;
+            const parentBg = st.backgroundColor;
+            const visibleChildren: Array<{ rect: DOMRect; st: CSSStyleDeclaration }> = [];
+            for (let j = 0; j < el.children.length; j++) {
+              const child = el.children[j] as HTMLElement;
+              const rect = child.getBoundingClientRect();
+              if (rect.width <= 0 || rect.height <= 0) continue;
+              const cst = window.getComputedStyle(child);
+              if (cst.display === "none" || cst.visibility === "hidden" || parseFloat(cst.opacity || "1") === 0) {
+                continue;
+              }
+              visibleChildren.push({ rect, st: cst });
+            }
+
+            if (visibleChildren.length >= 3) {
+              const cardLike = visibleChildren.filter((c) => hasVisibleBox(c.st, parentBg));
+              if (cardLike.length >= 3) {
+                const refW = cardLike[0].rect.width;
+                const refH = cardLike[0].rect.height;
+                const similarCount = cardLike.filter(
+                  (c) =>
+                    refW > 0 &&
+                    refH > 0 &&
+                    Math.abs(c.rect.width - refW) / refW <= 0.2 &&
+                    Math.abs(c.rect.height - refH) / refH <= 0.2
+                ).length;
+                if (similarCount >= 3) {
+                  symmetricCardGridCount++;
+                }
+              }
+            }
+
+            if (st.display === "flex" && st.flexWrap === "wrap" && visibleChildren.length >= 4) {
+              const rows = new Map<number, number>();
+              for (const child of visibleChildren) {
+                const rowKey = Math.round(child.rect.top / 8);
+                rows.set(rowKey, (rows.get(rowKey) ?? 0) + 1);
+              }
+              const sortedRowCounts = Array.from(rows.entries())
+                .sort((a, b) => a[0] - b[0])
+                .map((entry) => entry[1]);
+              if (
+                sortedRowCounts.length >= 2 &&
+                sortedRowCounts[sortedRowCounts.length - 1] === 1 &&
+                sortedRowCounts[sortedRowCounts.length - 2] >= 3
+              ) {
+                wrappedFlexOrphanCount++;
+              }
+            }
+          }
+
+          const repeatCandidates = document.querySelectorAll("a, button, code");
+          for (let i = 0; i < repeatCandidates.length; i++) {
+            const el = repeatCandidates[i] as HTMLElement;
+            const rect = el.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) continue;
+            const normalized = (el.textContent || "").replace(/\s+/g, " ").trim();
+            if (normalized.length < 8 || normalized.length > 60) continue;
+            repeatedTextMap.set(normalized, (repeatedTextMap.get(normalized) ?? 0) + 1);
+          }
+
+          const sections = document.querySelectorAll("section");
+          for (let i = 0; i < sections.length; i++) {
+            const sec = sections[i] as HTMLElement;
+            const srect = sec.getBoundingClientRect();
+            if (srect.width <= 0 || srect.height <= 0) continue;
+            const h2 = sec.querySelector("h2");
+            if (!h2) continue;
+            const prev = h2.previousElementSibling as HTMLElement | null;
+            const next = h2.nextElementSibling as HTMLElement | null;
+            const hasEyebrow =
+              !!prev &&
+              (() => {
+                const pst = window.getComputedStyle(prev);
+                const ptxt = (prev.textContent || "").trim();
+                const isUpper = pst.textTransform === "uppercase";
+                const isMono = /mono/i.test(pst.fontFamily || "");
+                return ptxt.length >= 2 && ptxt.length <= 64 && (isUpper || isMono);
+              })();
+            const hasIntroPara = !!next && next.tagName.toLowerCase() === "p";
+            if (hasEyebrow && hasIntroPara) {
+              repeatedSectionHeaderCount++;
+            }
+          }
+
+          const stepContainers = document.querySelectorAll("ol, ul, div");
+          const stepRegex = /^(?:passo\s*|step\s*)?0?[1-3](?:\b|\s|$)/i;
+          for (let i = 0; i < stepContainers.length; i++) {
+            const el = stepContainers[i] as HTMLElement;
+            const children = Array.from(el.children) as HTMLElement[];
+            if (children.length < 3 || children.length > 4) continue;
+            let matched = 0;
+            const seenNums = new Set<string>();
+            for (let j = 0; j < children.length; j++) {
+              const txt = (children[j].textContent || "").replace(/\s+/g, " ").trim().slice(0, 24);
+              const m = txt.match(stepRegex);
+              if (m) {
+                const num = m[0].replace(/\D/g, "").replace(/^0/, "");
+                if (num === "1" || num === "2" || num === "3") {
+                  seenNums.add(num);
+                  matched++;
+                }
+              }
+            }
+            if (matched >= 3 && seenNums.has("1") && seenNums.has("2") && seenNums.has("3")) {
+              numberedStepListCount++;
+            }
+          }
+        } catch {
+          // sinais estruturais são best-effort e nunca bloqueiam a coleta
+        }
+
+        const repeatedTexts = Array.from(repeatedTextMap.entries())
+          .filter(([, count]) => count >= 3)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([text, count]) => ({ text, count }));
+
+        const structuralSignals: StructuralSignals = {
+          boxedContainerCount,
+          pillBadgeCount,
+          symmetricCardGridCount,
+          wrappedFlexOrphanCount,
+          repeatedTexts,
+          repeatedSectionHeaderCount,
+          numberedStepListCount,
+        };
+
+        const viewportHeight = Math.max(window.innerHeight, 1);
+        const docHeight = document.body?.scrollHeight ?? 0;
+        const scrollDepthRatio = Number((docHeight / viewportHeight).toFixed(2));
+
+        let stickyOrPinnedCount = 0;
+        const layoutNodes = document.querySelectorAll("section, div, main, article, figure");
+        for (let i = 0; i < Math.min(layoutNodes.length, 400); i++) {
+          const el = layoutNodes[i];
+          const cs = window.getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity || "1") === 0) {
+            continue;
+          }
+          if (cs.position === "sticky" || cs.position === "fixed") {
+            const rect = el.getBoundingClientRect();
+            if (rect.height >= viewportHeight * 0.5 && rect.width >= window.innerWidth * 0.3) {
+              stickyOrPinnedCount++;
+            }
+          }
+        }
+
+        const videos = Array.from(document.querySelectorAll("video"));
+        const videoCount = videos.length;
+        const videosWithoutPoster = videos.filter((v) => !(v.getAttribute("poster") || "").trim()).length;
+
+        let mediaTransferBytes = 0;
+        if (typeof performance !== "undefined" && typeof performance.getEntriesByType === "function") {
+          const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
+          for (const entry of resources) {
+            const isMediaType =
+              entry.initiatorType === "img" ||
+              entry.initiatorType === "video" ||
+              entry.initiatorType === "media";
+            const isMediaExt = /\.(webp|avif|png|jpe?g|mp4|webm)(\?|$)/i.test(entry.name || "");
+            if (isMediaType || isMediaExt) {
+              mediaTransferBytes += entry.transferSize || entry.encodedBodySize || 0;
+            }
+          }
+        }
+        const mediaTransferKB = Math.round(mediaTransferBytes / 1024);
+
+        const skipTextRegex =
+          /card[aá]pio|menu|pre[cç]o|comprar|pedir|pular|skip|cat[aá]logo|loja|ver produtos|ir para/i;
+        const directSkipLinks: Array<{ text: string; href: string }> = [];
+        const anchors = Array.from(document.querySelectorAll("a[href]"));
+        for (const a of anchors) {
+          if (directSkipLinks.length >= 6) break;
+          const rect = a.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0 || rect.top >= viewportHeight || rect.bottom <= 0) {
+            continue;
+          }
+          const cs = window.getComputedStyle(a);
+          if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity || "1") === 0) {
+            continue;
+          }
+          const rawHref = (a.getAttribute("href") || "").trim();
+          const label = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
+          if (!label) continue;
+          const isHashAnchor = rawHref.startsWith("#") && rawHref.length > 1;
+          const hasSkipLabel = skipTextRegex.test(label);
+          if (isHashAnchor || hasSkipLabel) {
+            directSkipLinks.push({ text: label, href: rawHref });
+          }
+        }
+
+        const narrativeSignals: NarrativeSignals = {
+          scrollDepthRatio,
+          stickyOrPinnedCount,
+          videoCount,
+          videosWithoutPoster,
+          mediaTransferKB,
+          directSkipLinks,
+        };
+
         return {
           url: currentUrl,
           title: document.title || "",
           viewport: { width: window.innerWidth, height: window.innerHeight },
-          documentHeight: document.body?.scrollHeight ?? 0,
+          documentHeight: docHeight,
           sectionCount: document.querySelectorAll("section").length,
           canvasCount: document.querySelectorAll("canvas").length,
           svgCount: document.querySelectorAll("svg").length,
@@ -658,6 +952,8 @@ export class BrowserSession {
           interactiveElements,
           elements,
           responsiveChecks,
+          structuralSignals,
+          narrativeSignals,
         };
       },
       { pageUrl, customSelectors: selectors }
@@ -1648,7 +1944,7 @@ export class BrowserSession {
 }
 
 export function compactTelemetryForPrompt(telemetry: PageTelemetry) {
-  const { contrastSamples, ...rest } = telemetry;
+  const { contrastSamples, narrativeSignals, ...rest } = telemetry;
   const gradeOrder: Record<ContrastSample["wcag"], number> = {
     FAIL: 0,
     AA: 1,
@@ -1658,8 +1954,16 @@ export function compactTelemetryForPrompt(telemetry: PageTelemetry) {
     .slice()
     .sort((a, b) => gradeOrder[a.wcag] - gradeOrder[b.wcag] || a.contrastRatio - b.contrastRatio);
 
+  const includeNarrativeSignals =
+    narrativeSignals !== undefined &&
+    (narrativeSignals.scrollDepthRatio >= 2.5 ||
+      narrativeSignals.stickyOrPinnedCount > 0 ||
+      narrativeSignals.videoCount > 0 ||
+      narrativeSignals.directSkipLinks.length > 0);
+
   return {
     ...rest,
+    ...(includeNarrativeSignals ? { narrativeSignals } : {}),
     interactiveElements: telemetry.interactiveElements.slice(0, 4),
     totalInteractiveElements: telemetry.interactiveElements.length,
     ...(sortedSamples.length > 0
